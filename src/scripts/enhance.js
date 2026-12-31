@@ -159,9 +159,21 @@ function initHeroVisual() {
   paint();
 }
 
+/* ------------------------------------------------------------------ */
+/* Forms: an address is needed before a lead can be sent                */
+/* ------------------------------------------------------------------ */
+
+// On Webflow no field was required, so an empty form could be submitted.
+function initRequiredEmail() {
+  document.querySelectorAll("form[action=\"/api/forms\"] input[type=\"email\"]").forEach((input) => {
+    input.required = true;
+  });
+}
+
 function start() {
   initTestimonials();
   initHeroVisual();
+  initRequiredEmail();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

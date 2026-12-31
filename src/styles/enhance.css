@@ -747,3 +747,13 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Articles: the title is a real h1                                    */
+/* ------------------------------------------------------------------ */
+
+/* it was a paragraph; these keep the heading looking exactly like it did */
+h1.home-hero-heading.blogs {
+  margin-top: 0;
+  font-weight: 500;
+}
