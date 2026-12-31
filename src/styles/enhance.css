@@ -513,3 +513,173 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero illustration in layers                                         */
+/* ------------------------------------------------------------------ */
+
+/* the tilted cards and their glow may reach past the edge on narrow screens */
+.hv-host {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* --hv-x and --hv-y follow the pointer (-1 to 1), --hv-s follows the scroll (0 to 1) */
+.hv {
+  --hv-x: 0;
+  --hv-y: 0;
+  --hv-s: 0;
+  width: 100%;
+}
+
+.hv-scene {
+  position: relative;
+  aspect-ratio: 1560 / 698;
+  perspective: 1700px;
+  perspective-origin: 50% 40%;
+}
+
+/* soft light on the floor under the cards */
+.hv-scene::before {
+  content: "";
+  position: absolute;
+  inset: 62% 4% -12%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(22, 4, 44, 0.55) 0%, rgba(22, 4, 44, 0) 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* glow behind the finished record, where the eye should end up */
+.hv-scene::after {
+  content: "";
+  position: absolute;
+  inset: -6% -5% -6% 66%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(214, 170, 255, 0.5) 0%, rgba(193, 137, 248, 0) 68%);
+  pointer-events: none;
+}
+
+.hv-layer {
+  position: absolute;
+  z-index: 1;
+  translate: calc(var(--hv-x) * var(--hv-shift, 0px)) calc(var(--hv-y) * var(--hv-shift, 0px) * 0.6 - var(--hv-s) * var(--hv-rise, 0px));
+  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: translate;
+}
+
+.hv-layer img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  animation: hv-float var(--hv-time, 9s) ease-in-out var(--hv-delay, 0s) infinite alternate;
+}
+
+.hv-layer .hv-shadow {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin-top: var(--hv-drop, 4%);
+  opacity: var(--hv-dark, 0.5);
+  filter: brightness(0) blur(var(--hv-blur, 12px));
+}
+
+.hv-layer .hv-art {
+  position: relative;
+}
+
+.hv-records {
+  --hv-shift: -7px;
+  --hv-rise: 14px;
+  --hv-time: 10s;
+  transform: rotateY(9deg) translateZ(-50px);
+  transform-origin: 100% 50%;
+  --hv-drop: 3.2%;
+  --hv-blur: 9px;
+  --hv-dark: 0.5;
+}
+
+.hv-steps {
+  --hv-shift: 5px;
+  --hv-rise: 30px;
+  --hv-time: 8s;
+  --hv-delay: -3s;
+  --hv-drop: 4.4%;
+  --hv-blur: 12px;
+  --hv-dark: 0.55;
+}
+
+.hv-golden {
+  --hv-shift: 15px;
+  --hv-rise: 52px;
+  --hv-time: 9s;
+  --hv-delay: -5s;
+  z-index: 2;
+  transform: rotateY(-9deg) translateZ(40px);
+  transform-origin: 0% 50%;
+  --hv-drop: 6%;
+  --hv-blur: 18px;
+  --hv-dark: 0.62;
+}
+
+.hv-badge {
+  --hv-shift: 24px;
+  --hv-rise: 70px;
+  --hv-time: 6s;
+  --hv-delay: -2s;
+  z-index: 3;
+  transform: translateZ(110px);
+  --hv-drop: 14%;
+  --hv-blur: 7px;
+  --hv-dark: 0.4;
+}
+
+@keyframes hv-float {
+  from {
+    transform: translateY(-0.7%);
+  }
+  to {
+    transform: translateY(0.7%);
+  }
+}
+
+@media (max-width: 767px) {
+  .hv-scene {
+    perspective: 900px;
+  }
+
+  .hv-records {
+    transform: rotateY(7deg) translateZ(-16px);
+    --hv-blur: 4px;
+  }
+
+  .hv-steps {
+    --hv-blur: 5px;
+  }
+
+  .hv-golden {
+    transform: rotateY(-7deg) translateZ(12px);
+    --hv-blur: 7px;
+  }
+
+  .hv-badge {
+    --hv-blur: 3px;
+    transform: translateZ(34px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .hv {
+    width: 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-layer {
+    translate: none;
+    transition: none;
+  }
+
+  .hv-layer img {
+    animation: none;
+  }
+}

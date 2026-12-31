@@ -1,0 +1,33 @@
+---
+// The hero illustration, cut into four layers so that it can have depth:
+// each layer sits at its own distance, casts its own shadow and moves a little
+// differently when the pointer or the page moves (src/scripts/enhance.js).
+// Each layer is drawn twice: once blurred and black as its shadow, once sharp on top.
+// (A drop-shadow filter on the tilted layer itself makes browsers render it blurred.)
+// The layer files are made by tools/split-hero.mjs from the original drawing,
+// and the positions below are the ones that script prints.
+const layers = [
+  { name: 'records', left: '0%', top: '0%', width: '28.59%', w: 446, h: 698 },
+  { name: 'steps', left: '35.641%', top: '6.734%', width: '28.59%', w: 446, h: 605 },
+  { name: 'golden', left: '71.282%', top: '0%', width: '28.59%', w: 446, h: 698 },
+  { name: 'badge', left: '93.654%', top: '0%', width: '6.346%', w: 99, h: 98 },
+];
+---
+
+<div
+  class="image-86 bottom-space-03 hv"
+  role="img"
+  aria-label="Four versions of the same customer record go through matching suggestions, quality checks and merge rules and come out as one verified record."
+  data-hv
+>
+  <div class="hv-scene">
+    {
+      layers.map((layer) => (
+        <div class={`hv-layer hv-${layer.name}`} style={`left:${layer.left};top:${layer.top};width:${layer.width}`}>
+          <img class="hv-shadow" src={`/assets/hero/${layer.name}.svg`} width={layer.w} height={layer.h} alt="" decoding="async" />
+          <img class="hv-art" src={`/assets/hero/${layer.name}.svg`} width={layer.w} height={layer.h} alt="" decoding="async" />
+        </div>
+      ))
+    }
+  </div>
+</div>

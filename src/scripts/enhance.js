@@ -109,8 +109,59 @@ function initTestimonials() {
   });
 }
 
+/* ------------------------------------------------------------------ */
+/* Hero illustration: layers follow the pointer and the scroll          */
+/* ------------------------------------------------------------------ */
+
+function initHeroVisual() {
+  const hero = document.querySelector("[data-hv]");
+  if (!hero || reducedMotion.matches) return;
+  const area = hero.closest("section") || hero;
+
+  let visible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+    }).observe(area);
+  }
+
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const paint = () => {
+    frame = 0;
+    const rect = area.getBoundingClientRect();
+    const scrolled = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+    hero.style.setProperty("--hv-x", x.toFixed(3));
+    hero.style.setProperty("--hv-y", y.toFixed(3));
+    hero.style.setProperty("--hv-s", scrolled.toFixed(3));
+  };
+  const request = () => {
+    if (visible && !frame) frame = requestAnimationFrame(paint);
+  };
+
+  window.addEventListener("scroll", request, { passive: true });
+
+  // only where there is a real pointer; on touch screens the layers follow the scroll alone
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    area.addEventListener("pointermove", (event) => {
+      const rect = area.getBoundingClientRect();
+      x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      request();
+    });
+    area.addEventListener("pointerleave", () => {
+      x = 0;
+      y = 0;
+      request();
+    });
+  }
+  paint();
+}
+
 function start() {
   initTestimonials();
+  initHeroVisual();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
