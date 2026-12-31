@@ -1,0 +1,132 @@
+<h3>Company Profile</h3>
+<p>‍</p>
+<p>JA Frate is a family-owned, asset-based regional LTL and truckload carrier headquartered in Crystal Lake, Illinois. Founded in 1971 and led today by second-generation president Jill Jennings-Dinsmore, the carrier moves more than 10,000 shipments per month across Chicagoland, southern Wisconsin, and northern Indiana, with a published on-time rate above 99%.</p>
+<p>‍</p>
+<h3>The Challenges</h3>
+<p>‍</p>
+<p>IIn the spring of 2025, JA Frate's commercial operations team began what should have been a three-day customer profitability review. Ten weeks later, it was still running.</p>
+<p>‍</p>
+<p>The reason was hidden in plain sight. JA Frate's largest customer by shipment volume, a regional furniture manufacturer, appeared across the carrier's systems as 47 separate party records with no shared identifier.</p>
+<p>‍</p>
+<p>The transportation management system held shipper, consignee, and bill-to records for every load. A daily broker feed used different naming conventions, and electronic data interchange feeds from larger shippers used yet others. No customer master linked them, and the fallout showed up in three places.</p>
+<p>‍</p>
+<h5>Pricing logic broke at the customer level</h5>
+<p>‍</p>
+<p>Volume tier discounts trigger off cumulative shipment counts. But if one customer booked through three brokers and one direct channel under four different names, no tier ever fired and the customer paid published rates on every load.</p>
+<p>‍</p>
+<h5>Sales credit was a recurring fight</h5>
+<p>‍</p>
+<p>When freight came through a broker channel, the direct-account sales rep got no commission credit even though the underlying customer was the same business.</p>
+<p>‍</p>
+<h5>Concentration risk was invisible</h5>
+<p>‍</p>
+<p>JA Frate's true largest customer concentration was not the same customer the aged receivables report flagged. The carrier was carrying more exposure to its top accounts than its risk models showed.</p>
+<p>‍</p>
+<div class="w-embed"><div style="background-color: #0A0A0F; padding: 60px 40px;">
+  <div style="display: flex; align-items: stretch; max-width: 900px; margin: 0 auto;">
+    <div style="width: 6px; background-color: #D7AEFF; border-radius: 3px; flex-shrink: 0;"></div>
+    <div style="padding-left: 40px;">
+      <p style="color: #E8E6F0; font-size: 26px; line-height: 1.55; font-weight: 400; margin: 0 0 36px 0;">
+        A customer service rep flagged it for me back in February. The same shipper kept calling about a different invoice each week, but the system showed her as a brand-new customer every time. When we dug in, this 'new' customer had moved 1,200 shipments through us in 18 months, just split across four party records. That was the day I stopped trying to fix this in Excel.
+      </p>
+      <p style="color: #FFFFFF; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">Curtis Bauer</p>
+      <p style="color: #8A8794; font-size: 17px; margin: 0;">Director of Commercial Operations, JA Frate</p>
+    </div>
+  </div>
+</div></div>
+<p>‍</p>
+<p>JA Frate had tried twice before. A quarterly Excel VLOOKUP caught obvious cases but broke on punctuation. A desktop deduplication tool the operations team had picked up at a trucking conference had no concept of party role and sometimes linked unrelated entities.</p>
+<p>‍</p>
+<p>By March 2025, the issue had reached the president, who asked for a permanent fix.</p>
+<p>‍</p>
+<h3>The Solution</h3>
+<p>‍</p>
+<p>JA Frate ran a five-week vendor evaluation. The team built a gold-standard test set of 750 record pairs they had manually verified, and each candidate tool ran against the same 1.2 million-record extract from five years of TMS, broker, and EDI history.</p>
+<p>‍</p>
+<p>JA Frate selected MatchLogic on the Server tier, with the Workflow Scheduler powering a nightly batch pipeline against the customer master. Five capabilities drove the selection.</p>
+<p>‍</p>
+<h5>Fuzzy matching built for messy business names</h5>
+<p>‍</p>
+<p>MatchLogic's fuzzy matching engine, anchored by Jaro-Winkler distance, handled the routine variations in trucking party data without falsely linking unrelated companies. Every match decision carried a traceable rule the operations team could audit.</p>
+<p>‍</p>
+<h5>Party-role context in every match decision</h5>
+<p>‍</p>
+<p>The platform let the team build rules that flagged candidate matches where the party-role mix (a parent showing up as shipper while a subsidiary appeared as consignee) suggested a possible business affiliate rather than the same entity.</p>
+<p>‍</p>
+<h5>Configurable confidence tiers</h5>
+<p>‍</p>
+<p>The team defined three tiers: auto-link on tax ID plus a 90% name match; review queue on name plus state plus address similarity; periodic batch review for lower-confidence candidates.</p>
+<p>‍</p>
+<h5>An unattended overnight workflow</h5>
+<p>‍</p>
+<p>The Workflow Scheduler ran a nightly job that ingested deltas from each source, scored candidate matches, and wrote unified entity IDs back to the master. The pipeline ran without supervision.</p>
+<p>‍</p>
+<h5>On-premise deployment</h5>
+<p>‍</p>
+<p>Two of JA Frate's largest customers had contractual restrictions on processing their shipping data off-site. Running MatchLogic on a server inside the carrier's data center avoided renegotiating those contracts before the project could start.</p>
+<p>‍</p>
+<div class="w-embed"><div style="background-color: #0A0A0F; padding: 60px 40px;">
+  <div style="display: flex; align-items: stretch; max-width: 900px; margin: 0 auto;">
+    <div style="width: 6px; background-color: #D7AEFF; border-radius: 3px; flex-shrink: 0;"></div>
+    <div style="padding-left: 40px;">
+      <p style="color: #E8E6F0; font-size: 26px; line-height: 1.55; font-weight: 400; margin: 0 0 36px 0;">
+        The audit trail was the moment we knew this was working. When our FP&amp;A director got a question from leadership about how a customer ended up in a particular profitability bucket, she could pull up the match decision behind that customer's unified record and explain exactly why three party records were linked. We had never had that level of confidence in our own customer numbers before.
+      </p>
+      <p style="color: #FFFFFF; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">Curtis Bauer</p>
+      <p style="color: #8A8794; font-size: 17px; margin: 0;">Director of Commercial Operations, JA Frate</p>
+    </div>
+  </div>
+</div></div>
+<p>‍</p>
+<h2>Implementation</h2>
+<p>‍</p>
+<p>The seven-week rollout moved through three phases.</p>
+<p>‍</p>
+<h5>Phase one: profiling</h5>
+<p>‍</p>
+<p>MatchLogic's solutions team ran the visual profiler against extracts from the TMS, broker staging tables, and EDI history. The profiler found that 34% of party name fields had inconsistent legal suffixes, 19% of addresses used non-USPS abbreviations, and 11% of records had truncated company names from a 32-character field limit.</p>
+<p>‍</p>
+<h5>Phase two: rule configuration and validation</h5>
+<p>‍</p>
+<p>The team built and validated the three-tier match definitions against the 750-pair gold-standard set. MatchLogic identified 47% more true relationships than the prior approach, with one false positive in the 750-pair validated set.</p>
+<p>‍</p>
+<h5>Phase three: production operationalization</h5>
+<p>‍</p>
+<p>The Workflow Scheduler runs a nightly 02:00 job that pulls deltas, runs the cleansing pipeline, scores candidates, and writes unified IDs to the master. The morning profitability dashboard refreshes before the sales team logs in.</p>
+<p>‍</p>
+<h3>Results</h3>
+<p>‍</p>
+<h5>1.2 million customer records collapsed to 42,000 unified customer entities</h5>
+<p>‍</p>
+<p>The 28-to-1 collapse came from the structure of freight data. The same end customer routinely appeared across the TMS as shipper, consignee, and bill-to on different loads, then again through any broker channel, often with subtle naming differences.</p>
+<p>‍</p>
+<p>Joint-venture entities and parent-subsidiary distinctions accounted for most of the candidates that required human review. Every legacy party ID was preserved in the master record and linked to the unified entity ID, so downstream systems kept operating without re-coding while still reporting against the unified view.</p>
+<p>‍</p>
+<h5>$3.4 million in annual pricing leakage identified</h5>
+<p>‍</p>
+<p>Once unified IDs flowed through the data warehouse, the profitability analysis that originally took ten weeks completed in two days. The exercise found 312 customer accounts whose true shipment volume qualified for the next volume discount tier but were billed at the lower rate, and 88 accounts whose unified volume no longer justified the discounts they were receiving. The commercial team has prioritized the 312 retention conversations for the next pricing cycle, with the goal of converting recognized leakage into customer-perceived value through service tier upgrades rather than pure rate increases.</p>
+<p>‍</p>
+<div class="w-embed"><div style="background-color: #0A0A0F; padding: 60px 40px;">
+  <div style="display: flex; align-items: stretch; max-width: 900px; margin: 0 auto;">
+    <div style="width: 6px; background-color: #D7AEFF; border-radius: 3px; flex-shrink: 0;"></div>
+    <div style="padding-left: 40px;">
+      <p style="color: #E8E6F0; font-size: 26px; line-height: 1.55; font-weight: 400; margin: 0 0 36px 0;">
+        The pricing finding was a wake-up call. We had been writing pricing memos for two years based on numbers that did not reflect reality. The conversations we are having with those 312 customers are some of the most productive we have had in years.
+      </p>
+      <p style="color: #FFFFFF; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">Curtis Bauer</p>
+      <p style="color: #8A8794; font-size: 17px; margin: 0;">Director of Commercial Operations, JA Frate</p>
+    </div>
+  </div>
+</div></div>
+<p>‍</p>
+<h5>True customer concentration revealed for the first time</h5>
+<p>‍</p>
+<p>Once the master was unified, the actual concentration of revenue across JA Frate's top accounts became visible. The top 20 customers, previously reported as 28% of annual revenue, were actually 41% under the unified view.</p>
+<p>‍</p>
+<p>The commercial team has restructured its key-account retention program around the corrected number, with dedicated relationship managers now assigned to the 20 unified accounts that previously appeared as more than 60 fragmented entities. The finance team has also re-baselined credit risk exposure at the unified entity level, which shifted the carrier's reinsurance and bad-debt reserve modeling for fiscal 2026.</p>
+<p>‍</p>
+<h5>Commercial operations capacity redirected to strategic analytics</h5>
+<p>‍</p>
+<p>Two analysts on Curtis Bauer's team had previously spent more than half of their working hours reconciling customer records across the three source systems by hand. That work no longer exists. The recovered capacity now supports a monthly customer health scorecard and a structured top-50 account review process the commercial leadership had wanted for years, but had not been able to staff before the master was unified.</p>
+<p>‍</p>
+<p>JA Frate now prices, credits sales, and models risk against one version of its customer base instead of four. The nightly pipeline keeps the master current as new TMS, broker, and EDI activity arrives, so unification is a standing capability rather than a one-time cleanup. For a family-owned carrier competing against national networks, knowing exactly who its customers are has become a commercial advantage in its own right.</p>

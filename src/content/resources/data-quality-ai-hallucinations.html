@@ -1,0 +1,255 @@
+<p>An AI hallucination is an output that is stated confidently and is false. In enterprise deployments, most hallucinations are not invented from nothing. They are inherited from the data the system was given, where duplicate records, contradictory field values, and unresolved entities hand the model several incompatible versions of the same fact and no basis for choosing between them.</p>
+<p>That distinction decides who owns the fix. A model that invents a citation has a model problem. A model that reports three different exposure figures for the same counterparty has a data problem, and no amount of prompt engineering will correct it.</p>
+<p>The controls that prevent this are not new. Profiling, <a href="/resources/data-cleansing-guide">data cleansing</a>, entity resolution, and survivorship rules have been available for twenty years and deferred for nearly as long.</p>
+<p>AI did not create the problem. It removed the margin that used to hide it.</p>
+<p>‍</p>
+<h2><strong>What Actually Causes AI Hallucinations</strong></h2>
+<p>Three distinct failure modes get filed under the same word, and only one of them is a defect in the model.</p>
+<p>Fabrication is the one everybody pictures. The system invents a fact, a case, or a customer that does not exist. It is embarrassing and it is catchable, because a lookup disproves it in seconds.</p>
+<p>Misgrounding is subtler. The system cites a real source that does not actually support the claim it is attached to. The citation checks out, the reasoning does not, and a busy reader accepts both.</p>
+<p>The third mode is the enterprise one, and it is the one nobody buys a tool for. The retrieved sources disagree with each other. The model has to pick, it picks, and it does not tell you it picked.</p>
+<p>The scale of the problem is easier to accept once you look at what happens under good conditions. Stanford RegLab and HAI researchers ran the first preregistered evaluation of commercial legal AI tools and found that products from LexisNexis and Thomson Reuters <a href="https://reglab.stanford.edu/publications/hallucination-free-assessing-the-reliability-of-leading-ai-legal-research-tools/">hallucinated between 17% and 33% of the time</a>. Those tools retrieve from curated, professionally maintained caselaw.</p>
+<p>Enterprise data is not curated caselaw. It was never assembled with a single-answer system in mind, and nobody ever told it that one was coming.</p>
+<h2><strong>Why Retrieval Does Not Fix This</strong></h2>
+<p>Retrieval-augmented generation is sold as the answer to hallucination, and the premise is sound: replace the model's hazy memory with your own records. What the pitch leaves out is where the failure surface goes. It moves from the vendor's training corpus into your record layer, which is a place most enterprises have never audited for internal consistency.</p>
+<p>Researchers studying this have a name for it. A survey of knowledge conflicts in large language models <a href="https://arxiv.org/abs/2403.08319">separates the failure into three types</a>: conflict between the model's memory and the retrieved context, conflict between the retrieved passages themselves, and conflict inside the model's own memory. The middle one, inter-context conflict, is what a duplicate customer record looks like from inside a retriever.</p>
+<p>The follow-up work is not reassuring. On a benchmark built specifically to test how models handle contradictory sources, <a href="https://arxiv.org/abs/2506.08500">models frequently failed to resolve the conflicts appropriately</a>. Prompting them to reason explicitly about the contradiction improved matters and did not close the gap.</p>
+<p>The system does not abstain. It answers.</p>
+<p>Which means the accuracy of your assistant is now a function of the referential integrity of your customer master. That is an uncomfortable sentence for most data teams, and it is a true one.</p>
+<h3><strong>How Data Defects Become AI Failures</strong></h3>
+<p>The mapping from a familiar data quality defect to an AI failure is direct enough to be predicted in advance, which is what makes it worth auditing before deployment rather than after.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Data defect</th>
+      <th>What retrieval returns</th>
+      <th>What the model does</th>
+      <th>What the user sees</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Duplicate customer records with different addresses</td>
+      <td>Several passages describing one entity differently</td>
+      <td>Selects one, or blends fields across them</td>
+      <td>A specific, confident, wrong answer</td>
+    </tr>
+    <tr>
+      <td>Unmerged supplier records after an acquisition</td>
+      <td>Partial spend filed under each name variant</td>
+      <td>Sums only the subset it retrieved</td>
+      <td>Understated exposure, no warning</td>
+    </tr>
+    <tr>
+      <td>Superseded records never reconciled</td>
+      <td>Current and stale values side by side</td>
+      <td>Favors whichever passage reads as more authoritative</td>
+      <td>Outdated information presented as current</td>
+    </tr>
+    <tr>
+      <td>Inconsistent entity naming across systems</td>
+      <td>Nothing relevant; the record is missed</td>
+      <td>Falls back on parametric memory</td>
+      <td>Fabrication</td>
+    </tr>
+    <tr>
+      <td>No survivorship rule on conflicting fields</td>
+      <td>Contradictory values with equal apparent authority</td>
+      <td>Picks silently</td>
+      <td>No indication a conflict existed</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2><strong>The Duplicate Record Blind Spot</strong></h2>
+<p>Consider a specialty chemicals manufacturer with 6,200 employees running three ERP systems retained after two acquisitions. The data team stands up a procurement assistant over 2.4 million supplier, contract, and purchase order records covering eleven years.</p>
+<p>A category manager asks the assistant what the company spends annually with one of its solvent suppliers. The assistant returns $4.1 million. Procurement's own reconciliation, done by hand over two weeks, puts the figure at $11.3 million.</p>
+<p>The model did not hallucinate in any sense the vendor would recognize. It retrieved a supplier record, read the spend attached to it, and reported that number accurately.</p>
+<p>The supplier simply existed four times: once per ERP, plus a fourth record created by a typo during vendor onboarding in 2019. Retrieval found one of the four.</p>
+<p>Running entity resolution across the same corpus collapsed 2.4 million records into roughly 88,000 distinct supplier entities, a ratio that surprised nobody who had worked in the ERPs and shocked everybody who had not. Validation against a labeled set of 5,000 supplier pairs produced two false positives. The <a href="/resources/data-matching-guide">data matching</a> work was not novel.</p>
+<p>It had simply never been prioritized, because reporting had tolerated the mess for a decade.</p>
+<p>That tolerance is the whole point. A 3% duplicate rate across 2.4 million records is roughly 72,000 contradictions sitting in the corpus.</p>
+<p>A dashboard aggregates over them and lands within a few points of the truth. An assistant answering one question about one supplier retrieves exactly one of them.</p>
+<p>Reporting is forgiving because it averages. Retrieval is unforgiving because it selects. Most enterprise data was built for the first and is now being handed to the second.</p>
+<h2><strong>What AI-Ready Data Actually Means</strong></h2>
+<p>Gartner <a href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk">predicts that organizations will abandon 60% of AI projects through 2026</a> where those projects are not supported by AI-ready data, and its survey of 248 data management leaders found 63% either did not have or were not sure they had the right data management practices for AI. The number worth sitting with is the second one. Most organizations funding AI cannot say whether their foundation holds.</p>
+<p>AI-ready is a higher bar than report-ready in three specific ways, and none of them are about volume.</p>
+<p>The first is resolution. Aggregation hides duplicates; retrieval exposes them. Any system that answers a question about a single entity requires that the entity actually be single.</p>
+<p>The second is cadence. Governance that runs on a quarterly audit cycle cannot underwrite a system that answers questions every few seconds. Quality has to be enforced where records enter, not reviewed after they accumulate.</p>
+<p>That is a different operating model, and it is why <a href="/resources/entity-resolution-guide">entity resolution</a> has moved from a deferred master data project to a precondition for the AI roadmap.</p>
+<p>The third is explainability of the record, not just the model. When an answer is wrong, someone has to trace it back to the record that produced it and explain why that record won. If the merge that created the record cannot be reconstructed, the investigation stops there.</p>
+<h2><strong>Where AI Belongs in Data Quality</strong></h2>
+<p>There is an obvious objection to everything above. If AI cannot be trusted on messy data, why would anyone trust AI to clean it?</p>
+<p>The objection is fair, and the answer is a boundary rather than a reassurance. What matters is not whether AI is involved. What matters is whether the AI is allowed to write values into records.</p>
+<p>An AI that edits records directly inherits every problem described in this article and adds a worse one. A value changes, the change is plausible, and nobody can reconstruct the reason. That is silent corruption, and it scales at machine speed.</p>
+<p>An AI that proposes configuration does not carry that risk. It reads the data, works out what each column actually holds even when the column is named cust_ref_2, and drafts a cleansing plan or a match definition.</p>
+<p>A person reviews the plan, edits it, and approves it. A deterministic engine then executes the approved rules. Every value that changes traces back to a rule a human signed.</p>
+<p>That is the line MatchLogic draws through its two engines. MatchCore runs fuzzy and deterministic matching rules that can be read, weighted, and tuned by the people responsible for the result. MatchSense applies pre-trained entity resolution that groups records without requiring anyone to assemble labeled training data, and it reports the attributes and scores behind each grouping.</p>
+<p>The cleansing and match definition recommenders sit on the proposal side of that line. They study a dataset, name what each field contains, and return a step-by-step plan with a plain-language reason and a confidence rating attached to every step.</p>
+<p>Nothing runs until someone approves it. In air-gapped environments the models run locally, and the recommenders can be switched off entirely without losing the engine underneath.</p>
+<h3><strong>Two Ways to Use AI Here</strong></h3>
+<p>The difference between the two patterns is not a matter of degree. They fail differently, they audit differently, and only one of them survives a regulator asking why a record changed.</p>
+<div class="w-embed"><table class="ml-table">
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>AI that writes records</th>
+      <th>AI that proposes configuration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>What it changes</td>
+      <td>Field values, directly</td>
+      <td>A rule set, pending approval</td>
+    </tr>
+    <tr>
+      <td>Human role</td>
+      <td>Samples the output afterwards</td>
+      <td>Approves before anything runs</td>
+    </tr>
+    <tr>
+      <td>Auditability</td>
+      <td>The value changed; the reason is gone</td>
+      <td>Every change traces to an approved rule</td>
+    </tr>
+    <tr>
+      <td>Reproducibility</td>
+      <td>Results can drift between runs</td>
+      <td>Same rules, same result, every run</td>
+    </tr>
+    <tr>
+      <td>Worst-case failure</td>
+      <td>Silent corruption at scale</td>
+      <td>A rejected suggestion</td>
+    </tr>
+    <tr>
+      <td>Regulated deployment</td>
+      <td>Difficult to defend</td>
+      <td>Defensible</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2><strong>Compliance Makes This Non-Optional</strong></h2>
+<p>For regulated industries the argument stops being about accuracy and starts being about exposure. EU AI Act Article 10 requires that training, validation, and testing data for high-risk systems be <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-10">relevant, sufficiently representative, and to the best extent possible free of errors and complete</a>, with obligations for high-risk systems beginning to apply from August 2026. Credit scoring, employment screening, and biometric identification all sit inside that scope.</p>
+<p>Read that requirement as a data engineer rather than a lawyer and it describes a deduplicated, standardized, entity-resolved dataset with documented provenance. It is a data quality mandate wearing regulatory clothing.</p>
+<p>The same logic lands harder in healthcare and banking, where the records feeding a model are protected health information or customer financial data. Sending them to a third-party cleaning service to make them AI-ready reintroduces the residency problem the compliance team spent years closing.</p>
+<p>On-premise processing keeps the records inside the network, which is the only version of this a HIPAA or SOX control owner will sign. MatchLogic was built on-premise for that reason, and the recommenders run locally when the environment is air-gapped.</p>
+<h2><strong>Five Steps to AI-Ready Data</strong></h2>
+<p>None of this requires a new category of tool. It requires doing the unglamorous work in the right order, before the assistant goes live rather than after it embarrasses someone in a QBR.</p>
+<ol role="list"><li><strong>Profile before promising anything. </strong>Measure the actual duplicate rate, null rate, and format variance in the systems the AI will read from. <a href="/resources/data-profiling-tools">Data profiling tools</a> give you the baseline in minutes, and the baseline is usually worse than the sponsor believes.</li><li><strong>Standardize the fields that matching depends on. </strong>Names, addresses, and identifiers carry most of the matching signal, and they carry most of the format chaos. Normalize them before comparison, not during it.</li><li><strong>Resolve entities and eliminate duplicates. </strong>This is the step that removes inter-context conflict from the corpus. <a href="/resources/data-deduplication-guide">Data deduplication</a> at this stage is not a hygiene exercise. It is the difference between one answer and four.</li><li><strong>Define survivorship explicitly. </strong>When two records disagree, something decides which value wins. That decision should be a documented rule with an owner, not an accident of whichever passage the retriever ranked first.</li><li><strong>Monitor continuously rather than quarterly. </strong>New records arrive dirty and existing records decay. A <a href="/resources/data-quality-program">data quality program</a> that runs at reporting cadence cannot support a system that answers questions hourly.</li></ol>
+<p>Steps three and four are where most programs stall, because they require somebody to make a decision about which system is authoritative. That decision is political, not technical, and no amount of tooling will make it for you.</p>
+<h2><strong>Conclusion</strong></h2>
+<p>The phrase "garbage in, garbage out" was always a little too comfortable, because garbage out is visible. What comes out of a language model reading a dirty database is not visibly garbage. It is fluent, sourced, specific, and wrong, and it arrives with a confidence score that the underlying data has not earned.</p>
+<p>The organizations that get value from enterprise AI over the next two years will not be the ones with better prompts. They will be the ones who did the entity resolution work first, while everyone else was still tuning the retriever.</p>
+<h2><strong>Frequently Asked Questions</strong></h2>
+<h3><strong>Does bad data cause AI hallucinations?</strong></h3>
+<p>Yes, and in enterprise deployments it is the most common cause. When a system retrieves duplicate or contradictory records for the same entity, the model has to choose between them and typically does so without flagging the conflict. The output is confident, traceable to a real record, and still wrong.</p>
+<h3><strong>Does retrieval-augmented generation eliminate hallucinations?</strong></h3>
+<p>No. Stanford RegLab researchers tested commercial legal AI tools built on retrieval and found hallucination rates between 17% and 33%, despite vendor claims of hallucination-free citations. Retrieval reduces fabrication but it cannot repair a corpus that contradicts itself.</p>
+<h3><strong>What is AI-ready data?</strong></h3>
+<p>AI-ready data is data that supports a single correct answer about a single entity. In practice that means duplicates resolved, formats standardized, survivorship rules documented, and quality enforced continuously rather than audited quarterly. It is a higher bar than report-ready data, because reporting averages over defects that retrieval exposes.</p>
+<h3><strong>Why do duplicate records break AI assistants?</strong></h3>
+<p>Because retrieval selects rather than aggregates. If one customer exists as four records with different addresses and different balances, the assistant retrieves one of the four and answers from it. Researchers call this inter-context conflict, and models resolve it unreliably.</p>
+<h3><strong>Can you use AI to clean data for AI?</strong></h3>
+<p>Yes, provided the AI proposes and a human approves. An AI that writes values directly into records creates changes nobody can explain later. An AI that reads the data and drafts a cleansing plan or a match definition, which a person then reviews and approves before a deterministic engine executes it, keeps every change traceable to a rule someone signed.</p>
+<h3><strong>What does the EU AI Act require about data quality?</strong></h3>
+<p>Article 10 requires that training, validation, and testing data for high-risk AI systems be relevant, sufficiently representative, and to the best extent possible free of errors and complete, with documented governance over how the data was collected and prepared. Obligations for high-risk systems begin to apply from August 2026.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does bad data cause AI hallucinations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and in enterprise deployments it is the most common cause. When a system retrieves duplicate or contradictory records for the same entity, the model has to choose between them and typically does so without flagging the conflict. The output is confident, traceable to a real record, and still wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does retrieval-augmented generation eliminate hallucinations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Stanford RegLab researchers tested commercial legal AI tools built on retrieval and found hallucination rates between 17% and 33%, despite vendor claims of hallucination-free citations. Retrieval reduces fabrication but it cannot repair a corpus that contradicts itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is AI-ready data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI-ready data is data that supports a single correct answer about a single entity. In practice that means duplicates resolved, formats standardized, survivorship rules documented, and quality enforced continuously rather than audited quarterly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do duplicate records break AI assistants?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because retrieval selects rather than aggregates. If one customer exists as four records with different addresses and different balances, the assistant retrieves one of the four and answers from it. Researchers call this inter-context conflict, and models resolve it unreliably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use AI to clean data for AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, provided the AI proposes and a human approves. An AI that reads the data and drafts a cleansing plan or match definition, which a person reviews and approves before a deterministic engine executes it, keeps every change traceable to a rule someone signed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the EU AI Act require about data quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Article 10 requires that training, validation, and testing data for high-risk AI systems be relevant, sufficiently representative, and to the best extent possible free of errors and complete, with documented governance over how the data was collected and prepared."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Five Steps to AI-Ready Data",
+      "step": [
+        { "@type": "HowToStep", "name": "Profile before promising anything", "text": "Measure the actual duplicate rate, null rate, and format variance in the systems the AI will read from." },
+        { "@type": "HowToStep", "name": "Standardize the fields that matching depends on", "text": "Normalize names, addresses, and identifiers before comparison rather than during it." },
+        { "@type": "HowToStep", "name": "Resolve entities and eliminate duplicates", "text": "Remove inter-context conflict from the corpus so one entity returns one answer." },
+        { "@type": "HowToStep", "name": "Define survivorship explicitly", "text": "Document which value wins when two records disagree, and assign an owner to that rule." },
+        { "@type": "HowToStep", "name": "Monitor continuously rather than quarterly", "text": "Enforce quality where records enter, at the cadence the AI system answers questions." }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Garbage In, Hallucinations Out: Data Quality in the Age of AI",
+      "description": "AI hallucinations often start in your data, not your model. Learn how duplicate records and unresolved entities produce confidently wrong output at scale.",
+      "author": { "@type": "Organization", "name": "MatchLogic" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MatchLogic",
+        "url": "https://matchlogic.io"
+      },
+      "mainEntityOfPage": "https://matchlogic.io/resources/data-quality-ai-hallucinations"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://matchlogic.io" },
+        { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://matchlogic.io/blog" },
+        { "@type": "ListItem", "position": 3, "name": "Garbage In, Hallucinations Out", "item": "https://matchlogic.io/resources/data-quality-ai-hallucinations" }
+      ]
+    }
+  ]
+}
+</script></div>
+<p>‍</p>

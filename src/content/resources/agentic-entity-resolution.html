@@ -1,0 +1,170 @@
+<p>Agentic entity resolution is the use of an AI agent, connected through the Model Context Protocol (MCP), to direct entity resolution and matching work: the agent proposes and sequences workflows while the platform executes and reports. Vendors increasingly describe their tools as AI-ready because they ship an MCP server. The label hides a real split: some servers let an agent operate the platform, and others only let it read the documentation.</p>
+<p>The two kinds are not versions of the same feature. They serve different users and change different things in production.</p>
+<p>This blog defines both classes, shows how to tell them apart during an evaluation, and explains where each fits in an <a href="/resources/entity-resolution-guide">entity resolution</a> program.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><strong>"AI-ready" now means two different things.</strong> A documentation server assists developers; a workflow server lets an agent operate the platform itself.</li>
+    <li><strong>A documentation MCP server reaches vendor docs only.</strong> It generates code and explains errors but changes nothing inside the product.</li>
+    <li><strong>A workflow MCP server runs real matching operations.</strong> In a well-designed one, the agent proposes, a human confirms, and the model never accesses the records.</li>
+    <li><strong>One demo request settles the classification.</strong> Ask the assistant to run a small deduplication pass and watch whether anything can execute, and what approval stands in front of it.</li>
+    <li><strong>MatchCore ships a workflow-class server.</strong> Any LLM proposes, you confirm, and the data stays inside your on-premise environment.</li>
+  </ul>
+</section></div>
+<h2>What Does "Agentic Entity Resolution" Mean?</h2>
+<p>Agentic entity resolution means an AI agent directs entity resolution and <a href="/resources/data-matching-guide">data matching</a> operations rather than a human clicking through the tool: the agent translates a plain-language goal into a sequenced workflow the platform can execute. The <a href="https://modelcontextprotocol.io">Model Context Protocol</a>, an open standard <a href="https://www.anthropic.com/news/model-context-protocol">introduced by Anthropic in November 2024</a>, made this practical by giving assistants a uniform way to discover and call a platform's tools.</p>
+<p>The term is already stretched. Because any MCP server earns the AI-ready badge, a tool whose server only answers documentation questions gets described in the same words as one whose server runs production matching workflows.</p>
+<p>For a buyer, the difference decides whether the feature affects operations or only onboarding. That is worth establishing before it shapes a shortlist.</p>
+<h2>What Is a Documentation MCP Server?</h2>
+<p>A documentation MCP server gives an AI assistant structured access to a vendor's documentation, SDK references, and sample material, typically served from pre-fetched content. Connected to a client such as Claude Desktop or an agent framework, it answers product questions, generates integration code, and diagnoses error codes without the developer searching the docs manually.</p>
+<p>This is genuinely useful. Integration work moves faster when the assistant answers from current, official material instead of guessing from training data, and the pattern carries no data risk because the server never connects to the customer's deployment at all.</p>
+<p>The limit is equally clear. Nothing the assistant does through a documentation server touches the platform: no job starts and no record moves. It makes the manual work easier; it does not remove the manual work.</p>
+<h2>What Is a Workflow MCP Server?</h2>
+<p>A workflow MCP server exposes the platform's operations themselves as tools: start a cleansing job, execute a match definition, retrieve a run's results. An agent connected to it can assemble and sequence real matching work, which is why design boundaries matter far more in this class.</p>
+<p>Two boundaries separate a defensible workflow server from a risky one. The first is an approval gate: the agent proposes, a human confirms, and nothing executes without sign-off. The second is a data wall: tool calls operate workflows while the records stay inside the platform's environment, out of the model's reach.</p>
+<p>Under those boundaries, an operations team can hand routine <a href="/resources/data-deduplication-guide">data deduplication</a> and matching runs to an agent while keeping a person in front of every change. Without them, an operating agent becomes an unaudited actor inside a production system.</p>
+<h2>How Do Documentation and Workflow MCP Servers Compare?</h2>
+<p>The table below is the comparison to run any vendor claim through. Every row is checkable in a demo.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Documentation MCP server</th>
+      <th>Workflow MCP server</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>What the AI reaches</td>
+      <td>Vendor documentation and sample material</td>
+      <td>Workflow controls of the live platform; in a sound design, never the records</td>
+    </tr>
+    <tr>
+      <td>Who benefits</td>
+      <td>Developers writing integration code</td>
+      <td>Operations teams running cleansing and matching</td>
+    </tr>
+    <tr>
+      <td>What changes in production</td>
+      <td>Nothing; the platform is untouched</td>
+      <td>Confirmed workflows execute against real data</td>
+    </tr>
+    <tr>
+      <td>The data exposure question</td>
+      <td>Not applicable; no connection to the deployment</td>
+      <td>Central; demand a propose-and-confirm model and a data wall</td>
+    </tr>
+    <tr>
+      <td>Risk controls to expect</td>
+      <td>None required</td>
+      <td>Approval gates, tool-call logging, execution inside your environment</td>
+    </tr>
+    <tr>
+      <td>How to verify in a demo</td>
+      <td>Ask a product question; check the answer against the docs</td>
+      <td>Ask the agent to run a small matching pass; watch what executes and who approves</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Neither class is a subset of the other, and shipping one says nothing about shipping the second. A vendor can offer excellent documentation assistance and no operational agent surface, or the reverse.</p>
+<h2>Why Do Vendors Ship Documentation Servers First?</h2>
+<p>Because it is the safe first step, and for defensible reasons. A documentation server can be published openly, requires no authentication into customer systems, and cannot damage anything; it delivers developer value from day one at near-zero risk.</p>
+<p>Workflow servers are harder to build responsibly. They require an execution boundary, an approval model, logging that survives an audit, and a clear answer to the data-access question, and each of those is a design decision with consequences.</p>
+<p>The honest read for buyers: a documentation-first roadmap is not a red flag, but it is not agent operations either. As of mid 2026, most MCP servers in the entity resolution category are documentation or configuration assistants, so evaluate the class that matches the outcome you are buying.</p>
+<h2>What Questions Separate the Two in an Evaluation?</h2>
+<p>Five questions settle the classification in under an hour of vendor time.</p>
+<h3>1. Can the assistant execute anything?</h3>
+<p>Ask the connected assistant to run a small matching pass on a sample file. Through a documentation server nothing can happen; through a workflow server a proposal should appear, followed by a confirmation step.</p>
+<h3>2. What does a tool call carry?</h3>
+<p>Ask the vendor to show the payload of a tool call. Workflow controls, identifiers, and status information are expected; record contents crossing the protocol should prompt hard follow-up questions.</p>
+<h3>3. Where does execution happen?</h3>
+<p>The engine, not the model, should do the work, and the environment where it runs decides your compliance posture. For regulated deployments, execution inside your own infrastructure is the defensible answer.</p>
+<h3>4. What stands between a proposal and a change?</h3>
+<p>A workflow server without an approval gate treats the agent as a trusted operator. Look for a propose-and-confirm model in which human sign-off precedes every executed change.</p>
+<h3>5. What gets logged?</h3>
+<p>Every proposal, confirmation, and tool call should be a recorded event. That log is what turns agent operations from an auditor's objection into an auditor's evidence.</p>
+<h2>Where Does MatchLogic Sit?</h2>
+<p>MatchCore ships a workflow-class MCP server: any LLM of the customer's choice proposes and orchestrates cleansing and matching workflows, and a human confirms before anything executes. The connected model never gets access to the data; execution stays inside the customer's on-premise environment.</p>
+<p>The pattern matters most where the records are sensitive. A retail bank's KYC operations team maintaining 5.2 million customer and account-history records, roughly 290,000 unique customers once transactional volume is separated, cannot let an external model read a single row; a workflow server with an approval gate and a data wall lets that team use agent operations anyway.</p>
+<p>A full walkthrough of the architecture, including the five-step run sequence, is in our guide to the <a href="/resources/mcp-server-entity-resolution">MCP server for entity resolution</a> and data matching.</p>
+<h2>Conclusion</h2>
+<p>The AI-ready label on entity resolution tools now covers two features that share a protocol and almost nothing else. A documentation MCP server improves the developer's week; a workflow MCP server changes how matching operations run, and it is the only class where approval gates and data boundaries deserve scrutiny.</p>
+<p>Buyers reach the truth about agentic entity resolution with one request: ask the agent to do something. What happens next tells you which kind of AI-ready you are looking at.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What is agentic entity resolution?</h3>
+<p>Agentic entity resolution is the use of an AI agent, connected to a matching platform through the Model Context Protocol, to direct entity resolution work: the agent proposes and sequences workflows while the platform executes them. In a well-designed implementation, a human confirms each run and the model never accesses the underlying records.</p>
+<h3>How can I tell if a vendor's MCP server is documentation-only?</h3>
+<p>Ask the connected assistant to run a small matching or deduplication pass on a sample file. If nothing can execute, the server is a documentation or configuration assistant; if a workflow proposal appears with a confirmation step, it is a workflow operator. The test takes minutes in any demo.</p>
+<h3>Is a documentation MCP server useful at all?</h3>
+<p>Yes, for developers. It answers product questions, generates integration code, and explains errors from official documentation, which speeds up implementation work. It has no effect on how matching operations run because it never touches the platform itself.</p>
+<h3>Can a workflow MCP server change my data without approval?</h3>
+<p>It depends entirely on the design, which is why the approval model belongs in every evaluation. In MatchCore's implementation the AI proposes and a human confirms: no workflow executes without sign-off, and the connected model never gets access to the records.</p>
+<h3>Do I need both kinds of MCP server?</h3>
+<p>They solve different problems, so the answer depends on the outcome you are buying. A documentation server shortens integration projects; a workflow server changes day-to-day matching operations. Evaluate each against its own job rather than treating either as proof of the other.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is agentic entity resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agentic entity resolution is the use of an AI agent, connected to a matching platform through the Model Context Protocol, to direct entity resolution work: the agent proposes and sequences workflows while the platform executes them. In a well-designed implementation, a human confirms each run and the model never accesses the underlying records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I tell if a vendor's MCP server is documentation-only?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask the connected assistant to run a small matching or deduplication pass on a sample file. If nothing can execute, the server is a documentation or configuration assistant; if a workflow proposal appears with a confirmation step, it is a workflow operator. The test takes minutes in any demo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a documentation MCP server useful at all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for developers. It answers product questions, generates integration code, and explains errors from official documentation, which speeds up implementation work. It has no effect on how matching operations run because it never touches the platform itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a workflow MCP server change my data without approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends entirely on the design, which is why the approval model belongs in every evaluation. In MatchCore's implementation the AI proposes and a human confirms: no workflow executes without sign-off, and the connected model never gets access to the records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need both kinds of MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They solve different problems, so the answer depends on the outcome you are buying. A documentation server shortens integration projects; a workflow server changes day-to-day matching operations. Evaluate each against its own job rather than treating either as proof of the other."
+      }
+    }
+  ]
+}
+</script></div>

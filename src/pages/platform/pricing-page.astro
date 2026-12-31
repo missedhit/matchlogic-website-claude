@@ -1,0 +1,1335 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const meta = {
+  "title": "Pricing Page",
+  "description": "Profile millions of records in seconds. Find duplicates, missing values, and format issues before they break your systems. Get quality scores instantly",
+  "ogTitle": "Pricing Page",
+  "ogDescription": "Profile millions of records in seconds. Find duplicates, missing values, and format issues before they break your systems. Get quality scores instantly",
+  "ogType": "website",
+  "twitterTitle": "Pricing Page",
+  "twitterDescription": "Profile millions of records in seconds. Find duplicates, missing values, and format issues before they break your systems. Get quality scores instantly",
+  "twitterCard": "summary_large_image",
+  "bodyClass": "body"
+};
+---
+
+<Base {...meta}>
+<style slot="head" is:inline>
+/* hide in all tab links */
+.w-tab-link .tab-subtext { 
+  display: none;
+}
+
+/* show only in current tab link */
+.w-tab-link.w--current .tab-subtext { 
+  display: block;
+}
+</style>
+<section class="pricing-page-header"></section><section class="section-12"><div class="w-layout-blockcontainer container w-container"><div class="w-embed w-script"><style is:inline>
+  /* ============================================================
+     MATCHLOGIC PRICING PAGE
+     Tokens pulled from existing Webflow classes:
+     --bg: rgb(18,18,18)   --accent (lavender): rgb(196,181,253)
+     --card: rgba(255,255,255,.06)   font: Agrandir
+     ============================================================ */
+
+  :root{
+    --bg: #121212;
+    --bg-raised: #181818;
+    --card: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.10);
+    --white: #ffffff;
+    --neutral-300: #a3a3a3;
+    --neutral-500: #737373;
+    --accent: #C4B5FD;
+    --accent-dim: rgba(196,181,253,0.14);
+    --color-4: #1A1625; /* dark text used on lavender badges */
+    --radius: 10px;
+    --container: 1800px;
+  }
+
+  
+  .eyebrow-pill{
+    display:inline-block;
+    margin:0 auto 24px;
+    padding:10px 20px 6px;
+    border-radius:12px;
+    background-color: var(--accent);
+    color: var(--color-4);
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+
+  .accent-num{
+    font-style:italic;
+    font-weight:900;
+    color:var(--accent);
+  }
+
+  /* ---------- Section shells ---------- */
+  section{ padding:120px 0; }
+  @media screen and (max-width:767px){ section{ padding:80px 0; } }
+  .section-alt{ background:var(--bg-raised); }
+
+  h1,h2,h3,h4,p{ margin:0; }
+
+  .section-head{ text-align:center; margin-bottom:60px; }
+  .section-head h2{
+    width:65%;
+    margin:0 auto;
+    color:var(--white);
+    font-size:50px;
+    font-weight:400;
+    line-height:120%;
+  }
+  .section-head p{
+    width:70%;
+    margin:20px auto 0;
+    color:var(--neutral-300);
+    font-size:18px;
+  }
+  @media screen and (max-width:991px){
+    .section-head h2{ width:auto; font-size:35px; }
+  }
+  @media screen and (max-width:767px){
+    .section-head h2{ font-size:30px; }
+    .section-head p{ width:100%; font-size:15px; }
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    padding-top:140px;
+    padding-bottom:80px;
+    text-align:center;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(196,181,253,0.10) 0%, rgba(196,181,253,0) 70%),
+      var(--bg);
+  }
+  .hero h1{
+    width:65%;
+    margin:0 auto;
+    font-size:4rem;
+    line-height:120%;
+    font-weight:400;
+    text-align:center;
+  }
+  .hero .lede{
+    width:70%;
+    margin:20px auto 48px;
+    color:var(--neutral-300);
+    font-size:18px;
+    text-align:center;
+  }
+  @media screen and (max-width:991px){
+    .hero h1{ width:auto; font-size:2.6rem; }
+  }
+  @media screen and (max-width:767px){
+    .hero{ padding-top:100px; }
+    .hero h1{ font-size:2.1rem; }
+    .hero .lede{ width:100%; font-size:15px; margin-bottom:36px; }
+  }
+
+  /* Engine toggle — two selector cards */
+  .engine-sub{
+    color:var(--neutral-300);
+    font-size:15px;
+    margin-bottom:40px;
+  }
+  .engine-toggle{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+    text-align:left;
+  }
+  .engine-card{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    width:300px;
+    min-height:150px;
+    padding:28px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.03);
+    border:1.5px solid var(--card-border);
+    text-align:left;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .engine-card:hover{ border-color:rgba(196,181,253,0.4); }
+  .engine-card.active{
+    background:rgba(255,255,255,0.05);
+    border-color:var(--accent);
+  }
+  .engine-card-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .engine-icon{
+    flex:none;
+    width:40px; height:40px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .engine-icon.icon-core{ background:var(--accent); }
+  .engine-icon.icon-sense{
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--card-border);
+    border-radius:10px;
+  }
+  .engine-icon .ai-badge{
+    position:absolute;
+    top:-6px; right:-8px;
+    width:16px; height:16px;
+    border-radius:4px;
+    background:var(--bg-raised);
+    border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:7px; font-weight:700; color:var(--accent);
+  }
+  .engine-title{
+    color:var(--white);
+    font-size:1.3rem;
+    font-weight:400;
+  }
+  .engine-desc{
+    color:var(--neutral-300);
+    font-size:13px;
+    margin-top:32px;
+  }
+  @media screen and (max-width:479px){
+    .engine-card{ width:100%; max-width:340px; }
+  }
+
+  /* Trust logo row */
+  .trust-row{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:96px;
+    padding-top:32px;
+    border-top:1px solid var(--card-border);
+  }
+  .trust-label{
+    color:var(--neutral-300);
+    font-size:13px;
+    line-height:1.4;
+    text-align:left;
+    max-width:170px;
+    flex:none;
+  }
+  .trust-logos{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    flex-wrap:wrap;
+    justify-content:center;
+    flex:1;
+  }
+  .trust-logos span{
+    color:var(--neutral-500);
+    font-size:15px;
+    font-weight:600;
+    white-space:nowrap;
+    opacity:.7;
+  }
+  @media screen and (max-width:767px){
+    .trust-row{ justify-content:center; text-align:center; margin-top:64px; }
+    .trust-label{ text-align:center; max-width:none; }
+  }
+
+  /* ============================================================
+     PRICING PANES
+     ============================================================ */
+  .pricing-wrap{ padding-top:40px; padding-bottom:120px; }
+  @media screen and (max-width:767px){ .pricing-wrap{ padding-bottom:80px; } }
+
+  .pane{ display:none; }
+  .pane.active{ display:block; animation:fadeUp .4s ease both; }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(12px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* --- MatchCore tier cards --- */
+  .pane-kicker{
+    font-size:2.2rem;
+    font-weight:400;
+    color:var(--white);
+    margin-bottom:48px;
+  }
+  .tier-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    align-items:start;
+  }
+  @media screen and (max-width:991px){
+    .tier-grid{ grid-template-columns:1fr; max-width:480px; margin:0 auto; }
+  }
+  .tier-card{
+    position:relative;
+    padding:36px 32px 32px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.03);
+    display:flex;
+    flex-direction:column;
+    min-height:560px;
+  }
+  .tier-card.featured{
+    background:var(--accent);
+    padding-top:44px;
+    padding-bottom:40px;
+    min-height:640px;
+    margin-top:-24px;
+  }
+  @media screen and (max-width:991px){ .tier-card.featured{ margin-top:0; } }
+
+  .tier-badge{
+    position:absolute;
+    top:0; right:32px;
+    transform:translateY(-50%);
+    padding:8px 16px 6px;
+    border-radius:6px 6px 0 0;
+    background:#4C1D95;
+    color:var(--white);
+    font-size:0.8rem;
+    font-weight:600;
+  }
+
+  .tier-name{ font-size:1.4rem; font-weight:400; color:var(--white); margin-bottom:10px; }
+  .tier-card.featured .tier-name{ color:var(--color-4); }
+  .tier-desc{ color:var(--neutral-300); font-size:14px; line-height:1.5; margin-bottom:32px; }
+  .tier-card.featured .tier-desc{ color:rgba(26,22,37,0.7); }
+
+  .tier-price{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .tier-price .num{ font-size:2.4rem; }
+  .tier-card:not(.featured) .tier-price .num{ color:var(--accent); }
+  .tier-card.featured .tier-price .num{ color:var(--color-4); }
+  .tier-price .unit{ color:var(--neutral-300); font-size:14px; }
+  .tier-card.featured .tier-price .unit{ color:rgba(26,22,37,0.6); }
+  .tier-billed{ color:var(--neutral-300); font-size:13px; margin-bottom:28px; }
+  .tier-card.featured .tier-billed{ color:rgba(26,22,37,0.6); }
+
+  .tier-divider{ border:none; border-top:1px solid var(--card-border); margin-bottom:28px; }
+  .tier-card.featured .tier-divider{ border-top-color:rgba(26,22,37,0.15); }
+
+  .tier-features{ display:flex; flex-direction:column; gap:18px; margin-bottom:auto; padding-bottom:28px; }
+  .tier-features li{
+    color:var(--neutral-300); font-size:14px; line-height:1.5;
+  }
+  .tier-card.featured .tier-features li{ color:rgba(26,22,37,0.8); }
+  .tier-features li b{ color:var(--white); font-weight:600; }
+  .tier-card.featured .tier-features li b{ color:var(--color-4); }
+
+  .tier-cta{
+    display:block;
+    padding:14px 20px;
+    border-radius:8px;
+    text-align:center;
+    background:rgba(255,255,255,0.06);
+    color:var(--white);
+    font-weight:600;
+    font-size:14px;
+    border:1px solid transparent;
+    transition:opacity .2s ease;
+  }
+  .tier-card.featured .tier-cta{
+    background:rgba(255,255,255,0.35);
+    color:var(--color-4);
+  }
+  .tier-cta.solid{
+    background:#4C1D95;
+    color:var(--white);
+    margin-top:12px;
+  }
+  .tier-cta:hover{ opacity:.85; }
+
+  /* --- MatchSense single card --- */
+  .sense-card{
+    max-width:820px;
+    margin:0 auto;
+    padding:48px;
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--card-border);
+  }
+  @media screen and (max-width:767px){ .sense-card{ padding:28px; } }
+
+  .sense-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+  .sense-price{ display:flex; align-items:baseline; gap:10px; }
+  .sense-price .num{ font-size:3rem; }
+  .sense-price .unit{ color:var(--neutral-300); font-size:14px; }
+  .sense-save{
+    display:inline-block;
+    margin-top:8px;
+    padding:4px 10px;
+    border-radius:6px;
+    background:var(--accent-dim);
+    color:var(--accent);
+    font-size:12px;
+    font-weight:600;
+  }
+
+  /* term toggle (nested tabs) */
+  .term-toggle{
+    display:inline-flex;
+    padding:4px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--card-border);
+  }
+  .term-toggle button{
+    border:none; background:transparent; color:var(--neutral-300);
+    padding:8px 16px; border-radius:6px; font-size:13px; font-weight:600;
+  }
+  .term-toggle button.active{ background:var(--accent); color:var(--color-4); }
+
+  /* records slider */
+  .slider-block{ margin-bottom:36px; }
+  .slider-label-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:14px; color:var(--neutral-300); font-size:13px;
+  }
+  .slider-label-row .current{ color:var(--white); font-weight:600; font-size:15px; }
+  input[type="range"].records-slider{
+    -webkit-appearance:none;
+    width:100%;
+    height:6px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    outline:none;
+  }
+  input[type="range"].records-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--accent);
+    border:3px solid var(--bg);
+    box-shadow:0 0 0 1px var(--accent);
+    cursor:pointer;
+  }
+  input[type="range"].records-slider::-moz-range-thumb{
+    width:20px; height:20px; border-radius:50%;
+    background:var(--accent);
+    border:3px solid var(--bg);
+    cursor:pointer;
+  }
+  .slider-ticks{
+    display:flex; justify-content:space-between;
+    margin-top:8px; color:var(--neutral-500); font-size:11px;
+  }
+
+  .sense-features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 24px;
+    margin-bottom:36px;
+  }
+  @media screen and (max-width:479px){ .sense-features{ grid-template-columns:1fr; } }
+  .sense-features li{
+    display:flex; gap:10px; align-items:flex-start;
+    color:var(--neutral-300); font-size:14px; line-height:1.5;
+  }
+  .sense-features li svg{ flex:none; margin-top:2px; color:var(--accent); }
+
+  .sense-total{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:24px; border-top:1px solid var(--card-border);
+    margin-bottom:28px; flex-wrap:wrap; gap:12px;
+  }
+  .sense-total .label{ color:var(--neutral-300); font-size:14px; }
+  .sense-total .amount{ font-size:1.4rem; }
+
+  .sense-cta{
+    display:block; width:100%; text-align:center;
+    padding:16px 20px; border-radius:8px;
+    background:var(--accent); color:var(--color-4);
+    font-weight:700; font-size:15px; border:none;
+    transition:opacity .2s ease;
+  }
+  .sense-cta:hover{ opacity:.85; }
+
+  /* ============================================================
+     ENGINE COMPARISON
+     ============================================================ */
+  .compare-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  @media screen and (max-width:900px){
+    .compare-grid{ grid-template-columns:1fr; }
+  }
+  .compare-card{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    padding:44px 40px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--card-border);
+    min-height:520px;
+  }
+  .compare-card::after{
+    content:'';
+    position:absolute;
+    top:-40px; right:-40px;
+    width:220px; height:220px;
+    border-radius:50%;
+    border:36px solid rgba(255,255,255,0.03);
+    pointer-events:none;
+  }
+  .compare-badge{
+    display:inline-block;
+    align-self:flex-start;
+    padding:6px 14px;
+    border-radius:8px;
+    background:rgba(196,181,253,0.16);
+    border:1px solid rgba(196,181,253,0.4);
+    color:var(--accent);
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:28px;
+  }
+  .compare-card h3{
+    font-size:1.7rem;
+    font-weight:400;
+    color:var(--white);
+    margin-bottom:32px;
+    position:relative;
+    z-index:1;
+  }
+  .compare-list{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    margin-bottom:32px;
+    position:relative;
+    z-index:1;
+  }
+  .compare-list li{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .compare-list .arrow-icon{
+    flex:none;
+    width:26px; height:26px;
+    border-radius:50%;
+    border:1.5px solid rgba(196,181,253,0.5);
+    display:flex; align-items:center; justify-content:center;
+    margin-top:1px;
+  }
+  .compare-list span.item-text{
+    color:var(--neutral-300);
+    font-size:14.5px;
+    line-height:1.5;
+  }
+  .compare-price-row{
+    margin-top:auto;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:1;
+  }
+  .compare-price-row .from-label{ color:var(--neutral-300); font-size:14px; }
+  .compare-price-row .price-num{ font-size:2.4rem; }
+  .compare-price-row .billed-label{ color:var(--neutral-300); font-size:13px; }
+
+  /* ============================================================
+     FIT CHECK
+     ============================================================ */
+  .fitcheck-header{ margin-bottom:100px; }
+  .fitcheck-header h2{
+    font-size:2.6rem;
+    font-weight:400;
+    line-height:1.25;
+    color:var(--white);
+  }
+  @media screen and (max-width:767px){
+    .fitcheck-header{ margin-bottom:64px; }
+    .fitcheck-header h2{ font-size:2rem; }
+  }
+
+  .fitcheck-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:32px;
+    align-items:start;
+  }
+  @media screen and (max-width:900px){
+    .fitcheck-grid{ grid-template-columns:1fr; gap:48px; }
+  }
+
+  .fc-q-heading{
+    color:var(--white);
+    font-size:1.05rem;
+    font-weight:400;
+    line-height:1.4;
+    margin-bottom:28px;
+  }
+
+  .fc-cards-row{ display:flex; gap:20px; }
+  @media screen and (max-width:479px){ .fc-cards-row{ flex-direction:column; } }
+  .fc-card-option{
+    flex:1;
+    min-height:220px;
+    padding:24px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--card-border);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    text-align:left;
+    opacity:.45;
+    transition:opacity .2s ease;
+  }
+  .fc-card-option.selected{ opacity:1; }
+  .fc-card-option .fc-card-num{
+    display:block;
+    font-size:2.2rem;
+    line-height:1;
+    margin-bottom:12px;
+    color:var(--neutral-500);
+    font-style:italic;
+    font-weight:900;
+  }
+  .fc-card-option.selected .fc-card-num{ color:var(--white); }
+  .fc-card-option .fc-card-desc{
+    color:var(--neutral-300);
+    font-size:13px;
+    line-height:1.45;
+  }
+  .fc-card-option.selected .fc-card-desc{ color:var(--white); }
+
+  .fc-list-col{ display:flex; flex-direction:column; gap:14px; }
+  .fc-row-option{
+    padding:16px 20px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--card-border);
+    color:var(--neutral-300);
+    font-size:14px;
+    text-align:left;
+    opacity:.5;
+    transition:opacity .2s ease, color .2s ease;
+  }
+  .fc-row-option.selected{ color:var(--white); opacity:1; }
+
+  .fc-result{
+    margin-top:64px;
+    padding-top:40px;
+    border-top:1px solid var(--card-border);
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .fc-result .result-badge{
+    display:inline-block;
+    padding:8px 18px 5px;
+    border-radius:999px;
+    background:var(--accent);
+    color:var(--color-4);
+    font-weight:700;
+    font-size:14px;
+    flex:none;
+  }
+  .fc-result p{ color:var(--neutral-300); font-size:14px; margin:0; }
+
+  /* ============================================================
+     WHY SWITCH — carousel
+     ============================================================ */
+  .carousel{ position:relative; }
+  .carousel-track-wrap{ overflow:hidden; }
+  .carousel-track{
+    display:flex; gap:24px;
+    transition:transform .4s cubic-bezier(.65,0,.35,1);
+  }
+  .switch-card{
+    flex:0 0 calc(88% - 12px);
+    display:flex;
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--card-border);
+    overflow:hidden;
+    min-height:380px;
+  }
+  @media screen and (max-width:991px){ .switch-card{ flex-basis:calc(96% - 12px); min-height:320px; } }
+  @media screen and (max-width:600px){
+    .switch-card{ flex-basis:100%; flex-direction:column; min-height:0; }
+  }
+
+  .switch-card-media{
+    position:relative;
+    flex:0 0 42%;
+    background-size:cover;
+    background-position:center;
+  }
+  @media screen and (max-width:600px){ .switch-card-media{ height:220px; } }
+  .switch-card-media::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 45%, transparent 70%);
+  }
+  .switch-card-media .media-copy{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:24px;
+    z-index:1;
+  }
+  .switch-card-media .media-eyebrow{
+    display:inline-block;
+    color:var(--neutral-300);
+    font-size:12px;
+    margin-bottom:10px;
+  }
+  .switch-card-media .media-desc{
+    color:var(--white);
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  .switch-card-stats{
+    flex:1;
+    padding:32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .switch-card-stats .stats-heading{
+    color:var(--white);
+    font-size:1.1rem;
+    font-weight:400;
+    line-height:1.4;
+    margin-bottom:auto;
+    padding-bottom:24px;
+  }
+  .stats-row{
+    display:flex;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .stat-item .stat-num{
+    display:block;
+    font-size:2.2rem;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .stat-item .stat-label{
+    color:var(--neutral-300);
+    font-size:13px;
+    line-height:1.4;
+  }
+  @media screen and (max-width:479px){
+    .switch-card-stats{ padding:24px; }
+    .stats-row{ gap:24px; }
+    .stat-item .stat-num{ font-size:1.8rem; }
+  }
+  .carousel-nav{ display:flex; justify-content:center; gap:12px; margin-top:32px; }
+  .carousel-nav button{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--card); border:1px solid var(--card-border);
+    color:var(--white); display:flex; align-items:center; justify-content:center;
+  }
+  .carousel-nav button:hover{ border-color:var(--accent); }
+
+  /* ============================================================
+     FAQ
+     ============================================================ */
+  .faq-list{ max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .faq-item{
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--card-border);
+    overflow:hidden;
+  }
+  .faq-q{
+    width:100%; display:flex; justify-content:space-between; align-items:center;
+    padding:22px 24px; background:none; border:none; color:var(--white);
+    font-size:15px; font-weight:600; text-align:left;
+  }
+  .faq-q .plus{ transition:transform .25s ease; color:var(--accent); font-size:20px; flex:none; margin-left:16px; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+  .faq-a-inner{ padding:0 24px 22px; color:var(--neutral-300); font-size:14px; line-height:1.6; }
+
+  /* ============================================================
+     CTA + FOOTER
+     ============================================================ */
+  .cta-section{ text-align:center; }
+  .cta-section h2{ font-size:2.4rem; font-weight:400; margin-bottom:16px; }
+  .cta-section p{ color:var(--neutral-300); font-size:16px; margin-bottom:36px; }
+  .cta-buttons{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary{
+    padding:16px 32px; border-radius:8px; background:var(--accent);
+    color:var(--color-4); font-weight:700; font-size:15px;
+  }
+  .btn-secondary{
+    padding:16px 32px; border-radius:8px; background:transparent;
+    border:1px solid var(--card-border); color:var(--white); font-weight:600; font-size:15px;
+  }
+  .btn-primary:hover, .btn-secondary:hover{ opacity:.85; }
+
+  footer{ padding:48px 0; border-top:1px solid var(--card-border); }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+  }
+  .footer-row .logo{ font-weight:700; letter-spacing:.02em; }
+  .footer-links{ display:flex; gap:24px; }
+  .footer-links a{ color:var(--neutral-300); font-size:13px; }
+  .footer-links a:hover{ color:var(--white); }
+  .footer-copy{ color:var(--neutral-500); font-size:12px; margin-top:24px; text-align:center; }
+</style>
+
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow-pill">Pricing</span>
+    <h1>Simple pricing for<br />however you match data</h1>
+    <p class="engine-sub">Pick your engine. Scale when you're ready.</p>
+
+    <div class="engine-toggle" id="engineToggle">
+      <button type="button" class="engine-card active" data-engine="core">
+        <div class="engine-card-top">
+          <span class="engine-icon icon-core">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M4 10.5c1.2 2 2.9 3 5 3s3.8-1 5-3" stroke="#1A1625" stroke-width="1.6" stroke-linecap="round"></path>
+              <circle cx="6.2" cy="7" r="1" fill="#1A1625"></circle>
+              <circle cx="11.8" cy="7" r="1" fill="#1A1625"></circle>
+            </svg>
+          </span>
+          <span class="engine-title">MatchCore</span>
+        </div>
+        <span class="engine-desc">Deterministic &amp; Explainable · per user</span>
+      </button>
+
+      <button type="button" class="engine-card" data-engine="sense">
+        <div class="engine-card-top">
+          <span class="engine-icon icon-sense">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M11.5 9a5 5 0 1 1-4.9-6 4 4 0 0 0 4.9 6z" fill="var(--accent)"></path>
+            </svg>
+            <span class="ai-badge">AI</span>
+          </span>
+          <span class="engine-title">MatchSense</span>
+        </div>
+        <span class="engine-desc">AI Entity Resolution · per record</span>
+      </button>
+    </div>
+
+    <div class="trust-row">
+      <span class="trust-label">Trusted by compliance-driven organizations</span>
+      <div class="trust-logos">
+        <span>Camber</span>
+        <span>Midwest Community</span>
+        <span>JA Logistics</span>
+        <span>Ancira</span>
+        <span>Lake Forest College</span>
+        <span>Mid Michigan Community Action</span>
+        <span>Medcor</span>
+        <span>Schnucks</span>
+        <span>Zoeller</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="pricing-wrap">
+  <div class="container">
+
+    
+    <div class="pane active" id="pane-core">
+      <p class="pane-kicker">MatchCore</p>
+      <div class="tier-grid">
+
+        <div class="tier-card">
+          <div class="tier-name">Standard Edition</div>
+          <div class="tier-desc">For individual analysts and small teams running project-based matching.</div>
+          <div class="tier-price"><span class="num accent-num">$417/mo</span><span class="unit">per user / month</span></div>
+          <div class="tier-billed">billed annually at $5,000 per user license</div>
+          <hr class="tier-divider" />
+          <ul class="tier-features">
+            <li>Full deterministic + fuzzy matching engine with transparent scoring</li>
+            <li>Up to 1M records per matching run</li>
+            <li>Data profiling, cleansing and standardization</li>
+            <li>All standard file and database connectors</li>
+          </ul>
+          <a href="#" class="tier-cta">Start Free Trial</a>
+        </div>
+
+        <div class="tier-card featured">
+          <span class="tier-badge">Most popular</span>
+          <div class="tier-name">Enterprise Edition</div>
+          <div class="tier-desc">For teams that run matching as an operational capability, on infrastructure they control.</div>
+          <div class="tier-price"><span class="num accent-num">$1,667</span><span class="unit">per user / month</span></div>
+          <div class="tier-billed">billed annually at $20,000 per user license</div>
+          <hr class="tier-divider" />
+          <ul class="tier-features">
+            <li>Everything in Standard, with <b>no record limits</b></li>
+            <li>Containerized deployment on any server or cloud you choose</li>
+            <li>Multi-user environments</li>
+            <li>Enterprise-grade authentication and SSO</li>
+          </ul>
+          <a href="#" class="tier-cta">Start Free Trial</a>
+          <a href="#" class="tier-cta solid">Book a Demo</a>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-name">Real-time Engine</div>
+          <div class="tier-desc">For products and pipelines that need match decisions at the moment data arrives.</div>
+          <div class="tier-price"><span class="num accent-num">$3,333</span><span class="unit">per user / month</span></div>
+          <div class="tier-billed">billed annually at $40,000 per user license</div>
+          <hr class="tier-divider" />
+          <ul class="tier-features">
+            <li>Everything in Enterprise Edition</li>
+            <li>Real-time matching API</li>
+            <li>Live search out of the box</li>
+            <li>No per-call or per-record fees</li>
+          </ul>
+          <a href="#" class="tier-cta">Start Free Trial</a>
+        </div>
+
+      </div>
+    </div>
+
+    
+    <div class="pane" id="pane-sense">
+      <p class="pane-kicker">MatchSense</p>
+      <div class="sense-card">
+        <div class="sense-top">
+          <div>
+            <div class="tier-desc" style="margin-bottom:8px;">MatchSense · priced per record</div>
+            <div class="sense-price"><span class="num accent-num" id="sensePrice">$500</span><span class="unit">/mo</span></div>
+            <span class="sense-save" id="senseSave" style="display:none;">Save 10% with a 3-year commit</span>
+          </div>
+          <div class="term-toggle" id="termToggle">
+            <button type="button" class="active" data-term="1">1-year</button>
+            <button type="button" data-term="3">3-year</button>
+          </div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-label-row">
+            <span>Records under management</span>
+            <span class="current" id="recordsLabel">1M records</span>
+          </div>
+          <input type="range" class="records-slider" id="recordsSlider" min="0" max="5" step="1" value="2" />
+          <div class="slider-ticks">
+            <span>250K</span><span>500K</span><span>1M</span><span>2.5M</span><span>5M</span><span>10M+</span>
+          </div>
+        </div>
+
+        <ul class="sense-features">
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Probabilistic identity resolution</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Automatic schema mapping</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confidence scoring on every match</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Unlimited seats included</li>
+        </ul>
+
+        <div class="sense-total">
+          <span class="label">Estimated annual total</span>
+          <span class="amount accent-num" id="senseTotal">$6,000/yr</span>
+        </div>
+
+        <button type="button" class="sense-cta">Get a MatchSense quote</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Which engine do you need?</h2>
+      <p>One rule of thumb: MatchCore grows with your team. MatchSense grows with your data.</p>
+    </div>
+
+    <div class="compare-grid">
+
+      <div class="compare-card">
+        <span class="compare-badge">MatchCore</span>
+        <h3>You define the matching logic.</h3>
+        <ul class="compare-list">
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Deterministic and fuzzy matching with fully transparent scoring — every match decision can be traced and defended to an auditor</span>
+          </li>
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">You control the rules, thresholds and field weights</span>
+          </li>
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Desktop, server, or real-time API deployment</span>
+          </li>
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Priced per user license. Unlimited records on Server and API editions</span>
+          </li>
+        </ul>
+        <div class="compare-price-row">
+          <span class="from-label">From</span>
+          <span class="price-num accent-num">$417/mo</span>
+          <span class="billed-label">billed annually</span>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <span class="compare-badge">MatchSense</span>
+        <h3>AI resolves entities for you.</h3>
+        <ul class="compare-list">
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Pre-trained AI entity resolution engine — no rules to write, no training data to prepare</span>
+          </li>
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Fully airgapped: containerized in your environment, zero internet access required. Not an LLM — results are deterministic and repeatable</span>
+          </li>
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Includes everything in MatchCore</span>
+          </li>
+          <li>
+            <span class="arrow-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <span class="item-text">Priced per records under management. Unlimited users</span>
+          </li>
+        </ul>
+        <div class="compare-price-row">
+          <span class="from-label">From</span>
+          <span class="price-num accent-num">$167/mo</span>
+          <span class="billed-label">billed annually</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="container">
+    <div class="fitcheck-header">
+      <h2>Still unsure?<br />20-second fit check</h2>
+    </div>
+
+    <div class="fitcheck-grid" id="fitcheck">
+
+      <div class="fc-group">
+        <p class="fc-q-heading">How should match decisions<br />get made?</p>
+        <div class="fc-cards-row">
+          <button type="button" class="fc-card-option selected" data-group="decisions" data-value="core">
+            <span class="fc-card-num">01</span>
+            <span class="fc-card-desc">We define and<br />audit every rule</span>
+          </button>
+          <button type="button" class="fc-card-option" data-group="decisions" data-value="sense">
+            <span class="fc-card-num">02</span>
+            <span class="fc-card-desc">AI should resolve<br />entities automatically</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fc-group">
+        <p class="fc-q-heading">Records in a typical matching<br />project?</p>
+        <div class="fc-list-col">
+          <button type="button" class="fc-row-option selected" data-group="records" data-value="core">Under 1M</button>
+          <button type="button" class="fc-row-option" data-group="records" data-value="mid">1M – 10M</button>
+          <button type="button" class="fc-row-option" data-group="records" data-value="sense">10M+</button>
+        </div>
+      </div>
+
+      <div class="fc-group">
+        <p class="fc-q-heading">Where does it<br />need to run?</p>
+        <div class="fc-list-col">
+          <button type="button" class="fc-row-option selected" data-group="run" data-value="core">Analyst desktop</button>
+          <button type="button" class="fc-row-option" data-group="run" data-value="mid">Our servers / our cloud</button>
+          <button type="button" class="fc-row-option" data-group="run" data-value="sense">Real-time, via API</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="fc-result">
+      <span class="result-badge" id="fcResultBadge">MatchCore</span>
+      <p id="fcResultText">Based on your answers, MatchCore's transparent rules and desktop/API deployment fit best.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why teams switch to Matchlogic</h2>
+    </div>
+
+    <div class="carousel">
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="switch-card">
+            <div class="switch-card-media" style="background-image:url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&amp;h=800&amp;fit=crop&amp;q=80');">
+              <div class="media-copy">
+                <span class="media-eyebrow">vs. desktop tools</span>
+                <p class="media-desc">Entry-level data matching tools cap you at 100K–250K records per import.</p>
+              </div>
+            </div>
+            <div class="switch-card-stats">
+              <p class="stats-heading">MatchCore Standard handles</p>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-num accent-num">1M</span>
+                  <span class="stat-label">records in a single run</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num accent-num">4–10×</span>
+                  <span class="stat-label">higher import capacity than entry-level tools</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="switch-card">
+            <div class="switch-card-media" style="background-image:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&amp;h=800&amp;fit=crop&amp;q=80');">
+              <div class="media-copy">
+                <span class="media-eyebrow">vs. enterprise MDM</span>
+                <p class="media-desc">Enterprise MDM platforms routinely run into six figures annually and take 3–6 months to implement.</p>
+              </div>
+            </div>
+            <div class="switch-card-stats">
+              <p class="stats-heading">MatchCore Enterprise deploys as a container on your infrastructure</p>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-num accent-num">Days</span>
+                  <span class="stat-label">to deploy</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num accent-num">3–6×</span>
+                  <span class="stat-label">faster than typical enterprise implementation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="switch-card">
+            <div class="switch-card-media" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&amp;h=800&amp;fit=crop&amp;q=80');">
+              <div class="media-copy">
+                <span class="media-eyebrow">vs. manual dedupe</span>
+                <p class="media-desc">Spreadsheet-based dedupe workflows top out fast and break silently as volume grows.</p>
+              </div>
+            </div>
+            <div class="switch-card-stats">
+              <p class="stats-heading">MatchSense runs continuously in the background</p>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-num accent-num">24/7</span>
+                  <span class="stat-label">continuous matching, not batch jobs</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num accent-num">0</span>
+                  <span class="stat-label">spreadsheets involved</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="switch-card">
+            <div class="switch-card-media" style="background-image:url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&amp;h=800&amp;fit=crop&amp;q=80');">
+              <div class="media-copy">
+                <span class="media-eyebrow">vs. legacy ETL</span>
+                <p class="media-desc">Legacy ETL pipelines need a re-implementation every time you add a source.</p>
+              </div>
+            </div>
+            <div class="switch-card-stats">
+              <p class="stats-heading">Add a new source without touching a pipeline</p>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span class="stat-num accent-num">1hr</span>
+                  <span class="stat-label">average time to connect a new source</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num accent-num">0</span>
+                  <span class="stat-label">re-implementations required</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <button type="button" id="carouselPrev" aria-label="Previous">←</button>
+        <button type="button" id="carouselNext" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script is:inline>
+(function(){
+  /* ---------------- Engine toggle ---------------- */
+  var engineToggle = document.getElementById('engineToggle');
+  var paneCore = document.getElementById('pane-core');
+  var paneSense = document.getElementById('pane-sense');
+
+  engineToggle.addEventListener('click', function(e){
+    var btn = e.target.closest('.engine-card');
+    if(!btn) return;
+    var engine = btn.getAttribute('data-engine');
+    engineToggle.querySelectorAll('.engine-card').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    paneCore.classList.toggle('active', engine === 'core');
+    paneSense.classList.toggle('active', engine === 'sense');
+  });
+
+  /* ---------------- MatchSense: records slider + term toggle ---------------- */
+  var recordSteps = [
+    { label: '250K records', records: 250000, base: 200 },
+    { label: '500K records', records: 500000, base: 320 },
+    { label: '1M records',   records: 1000000, base: 500 },
+    { label: '2.5M records', records: 2500000, base: 950 },
+    { label: '5M records',   records: 5000000, base: 1600 },
+    { label: '10M+ records', records: 10000000, base: 2800 }
+  ];
+  var slider = document.getElementById('recordsSlider');
+  var recordsLabel = document.getElementById('recordsLabel');
+  var sensePrice = document.getElementById('sensePrice');
+  var senseSave = document.getElementById('senseSave');
+  var senseTotal = document.getElementById('senseTotal');
+  var termToggle = document.getElementById('termToggle');
+  var currentTerm = 1;
+
+  function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+
+  function renderSense(){
+    var step = recordSteps[parseInt(slider.value, 10)];
+    recordsLabel.textContent = step.label;
+    var monthly = step.base;
+    var discount = 0;
+    if(currentTerm === 3){ discount = 0.10 + Math.min(0.07, (parseInt(slider.value,10) * 0.014)); }
+    var discounted = Math.round(monthly * (1 - discount));
+    sensePrice.textContent = fmt(discounted);
+    senseSave.style.display = currentTerm === 3 ? 'inline-block' : 'none';
+    senseSave.textContent = 'Save ' + Math.round(discount * 100) + '% with a 3-year commit';
+    senseTotal.textContent = fmt(discounted * 12) + '/yr';
+  }
+
+  slider.addEventListener('input', renderSense);
+
+  termToggle.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-term]');
+    if(!btn) return;
+    currentTerm = parseInt(btn.getAttribute('data-term'), 10);
+    termToggle.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderSense();
+  });
+
+  renderSense();
+
+  /* ---------------- Fit check ---------------- */
+  var fitcheckGrid = document.getElementById('fitcheck');
+  var fcResultBadge = document.getElementById('fcResultBadge');
+  var fcResultText = document.getElementById('fcResultText');
+  var fcScore = { core:0, mid:0.5, sense:1 };
+
+  function evaluateFitCheck(){
+    var groups = ['decisions','records','run'];
+    var total = 0;
+    groups.forEach(function(g){
+      var selected = fitcheckGrid.querySelector('[data-group="' + g + '"].selected');
+      var val = selected ? selected.getAttribute('data-value') : 'core';
+      total += fcScore[val];
+    });
+    var recommendSense = total >= 1.5;
+    fcResultBadge.textContent = recommendSense ? 'MatchSense' : 'MatchCore';
+    fcResultText.textContent = recommendSense
+      ? "Based on your answers, MatchSense's AI-driven resolution and volume-based pricing fit best."
+      : "Based on your answers, MatchCore's transparent rules and desktop/API deployment fit best.";
+  }
+
+  fitcheckGrid.addEventListener('click', function(e){
+    var opt = e.target.closest('[data-group]');
+    if(!opt) return;
+    var group = opt.getAttribute('data-group');
+    fitcheckGrid.querySelectorAll('[data-group="' + group + '"]').forEach(function(el){
+      el.classList.remove('selected');
+    });
+    opt.classList.add('selected');
+    evaluateFitCheck();
+  });
+
+  evaluateFitCheck();
+
+  /* ---------------- Carousel ---------------- */
+  var track = document.getElementById('carouselTrack');
+  var cards = track.children;
+  var prevBtn = document.getElementById('carouselPrev');
+  var nextBtn = document.getElementById('carouselNext');
+  var index = 0;
+
+  function updateCarousel(){
+    var maxIndex = cards.length - 1;
+    index = Math.min(index, maxIndex);
+    var cardWidth = cards[0].getBoundingClientRect().width;
+    var gap = 24;
+    track.style.transform = 'translateX(-' + (index * (cardWidth + gap)) + 'px)';
+  }
+
+  nextBtn.addEventListener('click', function(){
+    var maxIndex = cards.length - 1;
+    index = Math.min(index + 1, maxIndex);
+    updateCarousel();
+  });
+  prevBtn.addEventListener('click', function(){
+    index = Math.max(index - 1, 0);
+    updateCarousel();
+  });
+  window.addEventListener('resize', updateCarousel);
+  updateCarousel();
+
+  /* ---------------- FAQ accordion ---------------- */
+  document.getElementById('faqList').addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.closest('.faq-item');
+    var answer = item.querySelector('.faq-a');
+    var isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-a').style.maxHeight = null;
+    });
+
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+
+})();
+  </script></div></div></section><section class="section _121212"><div class="w-layout-blockcontainer container w-container"><div class="div-block-123"><h2 class="heading-144">See your data matched in under 10 minutes.</h2><p class="paragraph-50">Every demo starts with your data. Bring a sample file and we will walk through profiling, cleansing, matching, and golden record assembly live. You will see how the platform handles your specific data quality challenges. No slide decks. No hypothetical scenarios.</p><a href="/get-demo" class="button-12 w-button">Schedule a Demo</a></div></div></section><section class="section _121212"><div class="w-layout-blockcontainer container w-container"><div id="w-node-dbd84b5d-f138-ee62-52bf-c59e0a42e552-b35f3e1b" class="w-layout-layout quick-stack-10 wf-layout-layout"><div class="w-layout-cell"><h2 class="heading-93-copy">Frequently Asked Questions</h2></div><div class="w-layout-cell"><div class="div-block-49"><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">What does entity resolution reveal about my data?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Entity resolution shows exactly how your records connect to real-world entities. You'll see which fragments belong together, where identity variations hide, and how records cluster. Visual entity maps highlight relationships across all your systems before any data changes, giving you full control over identity unification.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">How fast can MatchCore resolve large datasets?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">MatchCore resolves 10 million records in under 8 minutes, linking fragments and clustering related entities at scale. The engine analyzes every field, calculates match confidence, groups related records, and generates visual entity maps without performance issues.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">What identity variations does resolution typically find?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Most companies discover 30-40% entity fragmentation they never knew existed. Resolution catches nicknames hiding as formal names, typos creating false duplicates, and company abbreviations splitting single entities. These variations cost real money in duplicate processes.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">How does entity resolution differ from deduplication?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Deduplication removes exact duplicates within one dataset. Entity resolution links related records across multiple systems to real-world entities - even when names, formats, and identifiers vary. You get unified profiles showing the complete picture of each customer, vendor, or contact.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">Can I preview resolution results before committing?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Yes - see exactly how records will cluster before any data changes. Visual previews show entity groups with confidence scores highlighted. Review field-by-field evidence, adjust matching rules, and approve results. Nothing changes until you confirm the resolution output.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">Can entity resolution help with compliance?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Entity resolution creates unified customer identities for GDPR right-to-access requests, KYC verification, and AML screening. Track which records belong to each entity, prove proper identity management for audits, and maintain evidence trails showing how identities were resolved.</p></div></div></div></div></div></div></section>
+</Base>

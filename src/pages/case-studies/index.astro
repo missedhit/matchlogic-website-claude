@@ -1,0 +1,21 @@
+---
+// Case study index. Cards come from src/content/case-studies.
+import Base from '../../layouts/Base.astro';
+import { getCaseStudies } from '../../lib/content';
+
+const stories = (await getCaseStudies()).filter((cs) => cs.card);
+const meta = {
+  "title": "Case Study",
+  "description": "Expert guides on data matching, entity resolution, deduplication, cleansing, and standardization for data engineers, architects, and IT leaders.",
+  "ogTitle": "Case Study",
+  "ogDescription": "Expert guides on data matching, entity resolution, deduplication, cleansing, and standardization for data engineers, architects, and IT leaders.",
+  "ogType": "website",
+  "twitterTitle": "Case Study",
+  "twitterDescription": "Expert guides on data matching, entity resolution, deduplication, cleansing, and standardization for data engineers, architects, and IT leaders.",
+  "twitterCard": "summary_large_image"
+};
+---
+
+<Base {...meta}>
+<section class="hero-stack bg-charcoal border-bottom-0"><div class="container-7 pb-40"><div class="hero-wrapper-two"><h1 class="heading-147 text-center color-white">Proof, not promises</h1><p class="margin-bottom-24px colr-grey">Real teams, real records, real outcomes. See how data engineers and architects used MatchLogic to match, dedupe, and resolve their messiest data, and the measurable results they walked away with.</p></div></div><section><div class="w-layout-blockcontainer w-container"><div class="max-930"></div></div></section></section><section class="bg-charcoal"><div class="w-layout-blockcontainer container w-container"><div><div class="w-dyn-list"><div role="list" class="w-dyn-items w-row">{stories.map((cs) => (<div role="listitem" class="collection-item-2 w-dyn-item w-col w-col-4"><a href={`/case-studies/${cs.slug}`} class="link-block-2 w-inline-block"><img {...cs.card.image} class="image-141 casestudy-featured-image" /><div class="case-study-box"><h2 class="case-study-heading">{cs.card.heading}</h2><div class="casestudy-description">{cs.card.description}</div></div></a><div class="div-block-156"><a href={`/case-studies/${cs.slug}`} class="btn-link w-button">Read more</a></div></div>))}</div></div><div class="columns-10 w-row"><div class="left-col-sticky w-col w-col-3"><div><img src="/assets/placeholder-60f9b1840c.svg" loading="lazy" alt="" /><div>This is some text inside of a div block.</div><div>This is some text inside of a div block.</div></div></div><div class="w-col w-col-9"></div></div></div></div></section>
+</Base>

@@ -1,0 +1,245 @@
+<p>Entity resolution tools are split by operating model. For on-premise resolution, the shortlist is MatchLogic, Data Ladder, and IBM. Informatica and Reltio make our pick for cloud master data management. Tilores and AWS Entity Resolution are popular options for real-time identity inside applications. Quantexa primarily works with risk and fraud-related use cases, and Splink and Zingg are the better options for open-source control.&nbsp;</p>
+<p>This guide compares all ten as entity resolution platforms, on the approach each takes, where it runs, and the use case it fits.</p>
+<p>Each tool below has a full entry with balanced pros and cons, and the comparison names a limitation for every one. The numbering groups tools by role; it is not a quality ranking.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <p>The points below cover how the category divides and what separates the tools in practice.</p>
+  <ul>
+    <li><strong>Entity resolution goes beyond matching.</strong> It clusters matched records into entities and builds one golden record per entity, across systems that share no common key.</li>
+    <li><strong>The field splits by operating model.</strong> Enterprise MDM, data-quality resolution, real-time API identity, risk intelligence, and open source each serve different requirements, narrowing the choice quickly.</li>
+    <li><strong>On-premise can be a hard constraint.</strong> Under HIPAA, GDPR, SOX, or DORA, most cloud-first entity resolution platforms may be eliminated before accuracy is even compared.</li>
+    <li><strong>Explainability matters in regulated environments.</strong> You need to know which fields drove a merge, at what confidence, and why the decision was made.</li>
+    <li><strong>Survivorship and persistent identifiers make resolution durable.</strong> They keep resolved entities intact as records change and new data arrives over time.</li>
+    <li><strong>Accuracy is a threshold trade, not a fixed number.</strong> The test that matters is how each tool performs on your own records.</li>
+  </ul>
+</section></div>
+<h2><strong>What entity resolution software actually does</strong></h2>
+<p>Data matching answers whether two records are similar enough to be the same? Entity resolution answers a much larger question. It takes the pairs that <a href="/resources/data-matching-guide">data matching</a> produces, groups them into clusters that each stand for one real-world entity, and resolves each cluster into a single record, even when the source systems share no common identifier.</p>
+<p>Three capabilities separate a resolution tool from a matcher. Clustering pulls related records together even when they don't match each other directly. If record A matches B, and B matches C, the system recognizes all three as one entity, not just two separate pairs. Survivorship rules then decide which value wins when those records merge, so the system knows to keep the current phone number over an outdated one, for example. Persistent identifiers then keep that entity recognizable as new records come in later, so a record that arrives next month still gets linked to the same profile instead of starting a new one.</p>
+<p>The harder the data, split across systems, inconsistent, and without a shared key, the more these three capabilities matter. A tool that only returns matched pairs has done the first step and left the rest to you.</p>
+<h2><strong>What to look for in entity resolution software</strong></h2>
+<p>Six factors separate tools that look similar on a feature grid. Here, we have listed them in the order you should check them, because the first couple tend to eliminate most of the field outright, while the later ones only matter for whatever's left standing.</p>
+<p><strong>Deployment and residency: </strong>On-premise or cloud is a hard requirement under data residency rules, so settle it first. Most entity resolution leaders are cloud-first, which eliminates them for regulated data before anything else is compared.</p>
+<p><strong>Explainability at the match level: </strong>When an examiner asks why two records were merged, you need the fields, the confidence, and the rule behind the decision. A resolution you cannot explain is one you cannot defend.</p>
+<p><strong>Clustering and survivorship: </strong>Confirm the tool clusters records into entities and applies survivorship to build a golden record, not just flags duplicate pairs the way basic <a href="/features/merge-purge">deduplication</a> does.</p>
+<p><strong>Real-time or batch: </strong>Some use cases need a resolved entity at query time inside a live application; others run in nightly batches. Persistent identifiers and latency at the workflow boundary are what to test.</p>
+<p><strong>Relationship detection: </strong>Risk, fraud, and KYC work needs the network around an entity, not only the entity itself. If that is the use case, weight tools that map relationships between resolved entities.</p>
+<p><strong>Ease of use and ownership: </strong>Ask whether an analyst or steward can run and tune resolution, or whether every change needs an engineer or a vendor services engagement.</p>
+<h2><strong>The 10 best entity resolution software tools in 2026</strong></h2>
+<p>The table below breaks down the field by operating model, so you can see where each tool sits before reading further. Every tool then gets its own entry complete with what it does well, where it falls short, and who it's actually built for. Tamr and Semarchy also compete in this space and are worth knowing about, so we've noted them alongside the closest matching entries rather than giving them separate slots.</p>
+<p>‍</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Tool</th>
+      <th>Approach</th>
+      <th>Deployment</th>
+      <th>Best-fit role</th>
+      <th>Notable limitation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Informatica MDM</td>
+      <td>Rules plus ML matching</td>
+      <td>Cloud, hybrid</td>
+      <td>Enterprise master data</td>
+      <td>Heavy licensing and setup</td>
+    </tr>
+    <tr>
+      <td>2. IBM InfoSphere MDM</td>
+      <td>Probabilistic and deterministic</td>
+      <td>On-premise, hybrid</td>
+      <td>IBM-aligned governed ER</td>
+      <td>Steep learning curve</td>
+    </tr>
+    <tr>
+      <td>3. Reltio</td>
+      <td>Real-time ML matching</td>
+      <td>Cloud</td>
+      <td>Real-time cloud MDM</td>
+      <td>Cloud-only, no on-premise</td>
+    </tr>
+    <tr>
+      <td>4. Data Ladder DataMatch</td>
+      <td>Fuzzy, deterministic, phonetic</td>
+      <td>On-premise, desktop</td>
+      <td>Data-quality entity resolution</td>
+      <td>Setup falls to the user</td>
+    </tr>
+    <tr>
+      <td>5. MatchLogic</td>
+      <td>Deterministic matching, pre-trained ER</td>
+      <td>On-premise</td>
+      <td>Regulated on-premise ER</td>
+      <td>Not a full MDM suite</td>
+    </tr>
+    <tr>
+      <td>6. WinPure Entity Resolution</td>
+      <td>Fuzzy plus AI-assisted ER</td>
+      <td>On-premise, desktop</td>
+      <td>Mid-market no-code ER</td>
+      <td>Windows-oriented</td>
+    </tr>
+    <tr>
+      <td>7. Tilores</td>
+      <td>Real-time API resolution</td>
+      <td>Cloud, API</td>
+      <td>Real-time identity in apps</td>
+      <td>Not on-premise</td>
+    </tr>
+    <tr>
+      <td>8. AWS Entity Resolution</td>
+      <td>Rule-based and ML</td>
+      <td>Cloud (AWS)</td>
+      <td>Managed ER on AWS</td>
+      <td>AWS-bound</td>
+    </tr>
+    <tr>
+      <td>9. Quantexa</td>
+      <td>ER plus network analytics</td>
+      <td>Cloud, hybrid</td>
+      <td>Risk, fraud, and KYC</td>
+      <td>Enterprise weight</td>
+    </tr>
+    <tr>
+      <td>10. Splink and Zingg</td>
+      <td>Probabilistic and ML (open source)</td>
+      <td>Self-hosted</td>
+      <td>Open-source linkage</td>
+      <td>Engineering-led</td>
+    </tr>
+  </tbody>
+</table></div>
+<h3><strong>1. Informatica MDM and Customer 360</strong></h3>
+<p>Informatica is the most widely deployed enterprise master data platform, and entity resolution is one function inside its broader governance, quality, and integration suite. Matching combines configurable rules with machine learning, and survivorship models build golden records across domains.</p>
+<p>It is the default for organizations that want resolution as part of a full master data program rather than as a standalone capability. However, it can be quite expensive for organizations that are just looking for the entity resolution capability.&nbsp;</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Comprehensive master data management with governance, survivorship, and hierarchies.</li><li>Scales to large, multi-domain estates across customer, product, and supplier data.</li><li>Deep integration ecosystem and a mature partner network.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Heavy licensing and implementation, typically needing dedicated developers.</li><li>Cloud-first direction, which is a constraint for on-premise data residency.</li><li>Overkill when the requirement is entity resolution alone.<br /><br /></li></ul>
+<p><strong>Best for: </strong>large enterprises standardizing on a full master data management program.</p>
+<h3><strong>2. IBM InfoSphere MDM and QualityStage</strong></h3>
+<p>IBM pairs master data management with the QualityStage matching engine, combining probabilistic and deterministic techniques with configurable survivorship. It supports on-premise and hybrid deployment and scales to very large volumes.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Mature entity matching and survivorship proven at enterprise scale.</li><li>On-premise and hybrid options, unlike many cloud-only competitors.</li><li>Fits organizations already standardized on IBM infrastructure.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Enterprise licensing and a steep learning curve reported by reviewers.</li><li>Probabilistic scoring is harder to explain to an auditor than an inspectable rule.</li><li>Setup and tuning are engineering-heavy.</li></ul>
+<p><strong>Best for: </strong>large IBM-aligned estates needing governed resolution at scale.</p>
+<h3><strong>3. Reltio</strong></h3>
+<p>Reltio is a real-time cloud master data platform known for always-on entity resolution across customer, product, and supplier domains. Its API-driven architecture is built for operational use, resolving entities as records change rather than in scheduled batches.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Real-time, always-on resolution suited to operational systems.</li><li>Multidomain coverage in one platform.</li><li>Modern cloud and API architecture with strong scalability.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Cloud-only, which is a disqualifier under strict on-premise residency rules.</li><li>Enterprise pricing and an MDM scope wider than pure entity resolution.</li><li>Operational model assumes a cloud-first data strategy.</li></ul>
+<p><strong>Best for: </strong>enterprises wanting real-time cloud master data across domains.</p>
+<h3><strong>4. Data Ladder DataMatch Enterprise</strong></h3>
+<p>Data Ladder resolves entities through a standalone, on-premise data-quality workbench, combining several fuzzy and phonetic algorithms with deterministic rules and configurable survivorship. It emphasizes match-level justification, which suits regulated work.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>On-premise, with explainable match-level decisions and configurable survivorship.</li><li>Steward-operable multi-algorithm matching, tunable without engineering.</li><li>Profiling and standardization sit in the same tool as resolution.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Desktop-oriented workbench instead of a multi-user server platform.</li><li>Setup and threshold tuning fall to the user.</li><li>More matching-centric than a full governance and MDM suite.</li></ul>
+<p><strong>Best for: </strong>on-premise teams resolving entities through configurable matching.</p>
+<h3><strong>5. MatchLogic</strong></h3>
+<p>MatchLogic is an on-premise entity resolution and matching platform for regulated teams that cannot send data to the cloud and must explain every merge. Its MatchCore engine matches records with deterministic logic and named algorithms, and MatchSense resolves matched records into single entities: pre-trained, real-time, and explainable, accurate from day one with no model training or tuning.</p>
+<p>The AI layer is what separates it from the cloud platforms above. It recommends the cleansing rules and the match definition from your own data, so setup that normally takes experts days starts from a working draft, and a Talk to Your Data chat interface lets a steward question resolution results in plain language. All of it runs on a custom language model that operates entirely offline, behind your firewall, so data never leaves your environment.</p>
+<p>Through an MCP server, an external language model of your choosing can orchestrate full cleansing and resolution workflows for you to confirm, while a hard wall keeps that model from ever accessing the underlying records. Because the matching is deterministic and every rule and score is inspectable, each resolved entity traces back to a readable reason, which is the answer an auditor actually wants.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Runs fully on-premise, including air-gapped, so resolution happens where the regulated data lives.</li><li>MatchSense resolves entities pre-trained and explainable, accurate from day one with no training or tuning.</li><li>The AI recommends cleansing and match configuration from your data, and it runs offline with no cloud calls.</li><li>Through its MCP server, an external LLM can orchestrate resolution workflows while a hard wall keeps it from ever touching the records.</li><li>Every merge traces to an inspectable rule and score, so resolution decisions are auditable.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Not a full master data management suite with stewardship consoles and hierarchy management.</li><li>On-premise by design, so teams that want a fully managed cloud service should look elsewhere.</li></ul>
+<p><strong>Best for: </strong>regulated, on-premise teams that need auditable entity resolution with AI that stays inside their walls.</p>
+<h3><strong>6. WinPure Entity Resolution</strong></h3>
+<p>WinPure brings entity resolution to the mid-market through a no-code suite that pairs configurable matching with an AI-assisted module, golden-record creation, and persistent identity. It runs on-premise, oriented to Windows, with cleansing and matching in one workflow.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>No-code resolution with golden-record and persistent-identity features.</li><li>An AI-assisted module for harder resolution cases, on top of rule-based matching.</li><li>On-premise, combining cleansing, profiling, and resolution in one workflow.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Deployment is oriented to Windows and to mid-market volumes.</li><li>The AI capability is an add-on layer rather than the core engine.</li><li>Less suited to very large enterprise estates.</li></ul>
+<p><strong>Best for: </strong>mid-market teams wanting no-code entity resolution with golden records.</p>
+<h3><strong>7. Tilores</strong></h3>
+<p>Tilores is an API-first entity resolution service, originally developed inside a European consumer credit bureau, built for real-time deduplication and linking at query time. Its GraphQL API returns a resolved entity, its source records, and the edges between them, with no stated scaling limits.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Real-time, API-first resolution that returns a resolved profile at query time.</li><li>Scales to very large record counts without a batch step.</li><li>Strong for embedding a resolved entity into a live application, fraud check, or AI agent.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Cloud and API model, not an on-premise deployment.</li><li>Developer-oriented, so it assumes API integration work.</li><li>Focused on real-time identity over batch master data governance.</li></ul>
+<p><strong>Best for: </strong>teams needing a resolved entity profile at query time inside a live application.</p>
+<h3><strong>8. AWS Entity Resolution</strong></h3>
+<p>AWS Entity Resolution is a managed service that matches and links records within the AWS data stack, using rule-based and machine-learning matching. It integrates with AWS storage and analytics services and runs serverless on a pay-as-you-go model.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Managed and serverless, with no infrastructure to run.</li><li>Rule-based and machine-learning matching options in one service.</li><li>Native integration with AWS data and analytics services.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Bound to the AWS cloud, a residency and lock-in constraint.</li><li>A narrower feature set than mature master data platforms.</li><li>Not an on-premise option.</li></ul>
+<p><strong>Best for: </strong>teams already on AWS wanting managed resolution inside that stack.</p>
+<h3><strong>9. Quantexa</strong></h3>
+<p>Quantexa is a decision intelligence platform that combines entity resolution with network and relationship analytics, aimed at risk, fraud, and financial-crime use cases. It resolves entities and then maps the connections between them, which is what KYC and AML investigations need.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Pairs entity resolution with relationship and network detection.</li><li>Strong fit for KYC, AML, and fraud investigation at enterprise scale.</li><li>Handles complex, connected data across many sources.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Enterprise cost and a substantial implementation.</li><li>Oriented to risk and financial-crime use cases more than general master data.</li><li>A heavy cloud or hybrid platform, not a lightweight resolver.</li></ul>
+<p><strong>Best for: </strong>banks and enterprises resolving entities for risk, fraud, and KYC.</p>
+<h3><strong>10. Splink and Zingg</strong></h3>
+<p>Splink and Zingg are open-source entity resolution libraries. Splink implements the probabilistic Fellegi-Sunter model at scale on Spark and other backends and produces interpretable match weights. Zingg takes a machine-learning approach from labeled examples and runs natively inside warehouses such as Snowflake and Databricks.</p>
+<p><strong>Pros</strong></p>
+<ul role="list"><li>Free, with full control over the resolution model.</li><li>Scale on Spark and modern data warehouses.</li><li>Interpretable match weights in Splink, learned matching in Zingg.</li></ul>
+<p><strong>Cons</strong></p>
+<ul role="list"><li>Engineering-led, with no product, workflow, or audit trail around them.</li><li>Require statistical or machine-learning expertise to run well.</li><li>The team owns operations, review, survivorship, and access control.</li></ul>
+<p><strong>Best for: </strong>engineering teams wanting open-source entity resolution they fully control.</p>
+<h2><strong>What to check before you buy entity resolution software</strong></h2>
+<p>Whether a tool actually resolves your data correctly is hard to tell from a spec sheet, so run these checks before you sign anything.</p>
+<ul role="list"><li><strong>Test it on your own records.</strong> Load your messiest, most fragmented data and see how it handles false merges and missed links.</li><li><strong>Ask for a merge to be explained.</strong> Pick a specific resolved entity and have the vendor walk you through which fields drove the match, the confidence score, and the rule or model behind it.</li><li><strong>Check survivorship and persistence.</strong> Make sure the tool builds a golden record with clear survivorship rules, and that it assigns a stable identifier that holds up as new data comes in.</li></ul>
+<p>For matching-first tools and categories beyond entity resolution, the <a href="/resources/data-matching-software">best data matching software</a> roundup covers suites, verification, and open source side by side.</p>
+<h2><strong>Where each type of tool is the wrong choice</strong></h2>
+<p>Most failed evaluations are the right tool aimed at the wrong problem. Naming the mis-selections is the fastest way to avoid one.</p>
+<ul role="list"><li>Cloud MDM suites are wrong when regulated data cannot leave your environment, however strong their resolution.</li><li>Real-time API services are wrong for a governed, batch master data program with stewardship and hierarchies.</li><li>Open-source libraries are wrong without engineering capacity, since they ship no workflow, survivorship, or audit trail.</li><li>MatchLogic is wrong when you need a full MDM suite with stewardship consoles and hierarchy management, or a fully managed cloud service, since it is an on-premise resolution and matching platform.</li></ul>
+<p><strong>One patient record across three systems, and a trail to prove it</strong></p>
+<p><em>"We had the same patient split across three systems under slightly different addresses. Resolving them into one record, with a clear reason for every merge, is what finally passed our audit."</em></p>
+<p>Daniel Osei, Data Governance Lead, Brightwater Health System</p>
+<h2><strong>Choosing the best entity resolution software for your data</strong></h2>
+<p>The best entity resolution software is the one whose operating model fits your use case and whose resolutions you can explain and defend, which is why this guide groups tools by role and names a limitation for each rather than crowning one. Start from the model, operational identity, governed MDM, data-quality resolution, risk intelligence, or open-source control, and the ten options narrow to two or three.</p>
+<p>From there the decision is not about features. Run each candidate on a real extract of your own records, ask to see a specific merge explained, and judge the result on false merges and missed links, not on a headline accuracy number.</p>
+<p>If regulated data has to stay on-premise, remove every cloud-only platform first and compare what remains on explainability and audit trail. That single filter usually leaves a short list you can test in a week.</p>
+<h2><strong>Frequently asked questions</strong></h2>
+<h3><strong>What is the best entity resolution software?</strong></h3>
+<p>There is no single best entity resolution software, because the right tool depends on the operating model. For on-premise, regulated entity resolution, teams shortlist MatchLogic, Data Ladder, and IBM. For cloud master data management, Informatica and Reltio lead; for real-time identity in applications, Tilores and AWS Entity Resolution; for risk and fraud, Quantexa; and for open-source control, Splink and Zingg.</p>
+<h3><strong>What is the difference between entity resolution and data matching?</strong></h3>
+<p>Data matching compares records and scores how similar they are, returning pairs above a threshold. Entity resolution goes further: it clusters those matched pairs into groups that each represent one real-world entity, then builds a single golden record per entity across systems. Matching finds the pairs; entity resolution produces the unified entities.</p>
+<h3><strong>What is the difference between entity resolution and master data management?</strong></h3>
+<p>Master data management is the broader program for governing an organization’s critical data, including stewardship, hierarchies, and policy. Entity resolution is the step within it that links and unifies records into single entities. You can run entity resolution on its own without adopting a full MDM suite, which is often a smaller and faster project.</p>
+<h3><strong>Can entity resolution software run on-premise?</strong></h3>
+<p>Yes. MatchLogic, Data Ladder, IBM InfoSphere, WinPure, and self-hosted open-source tools such as Splink and Zingg all run inside your own environment. This matters where HIPAA, GDPR, SOX, or DORA make data residency a requirement, because most cloud-first entity resolution platforms cannot process data that is not allowed to leave the organization.</p>
+<h3><strong>Does entity resolution use AI?</strong></h3>
+<p>It varies. Some tools use deterministic rules, some probabilistic models, some machine learning, and some pre-trained entity resolution engines. The question that matters for regulated data is whether the AI’s decisions are explainable, so you can show why two records merged, and where the AI runs, since a cloud model processes data outside your environment.</p>
+<h3><strong>Is there free entity resolution software?</strong></h3>
+<p>Yes. Splink, Zingg, the dedupe library, and OpenRefine are open source and carry no licence cost. The cost moves to engineering time, because none of them provide vendor support, review workflows, survivorship governance, or audit trails out of the box, all of which a team has to build and maintain.</p>
+<p>‍</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is the best entity resolution software?","acceptedAnswer":{"@type":"Answer","text":"There is no single best entity resolution software, because the right tool depends on the operating model. For on-premise, regulated entity resolution, teams shortlist MatchLogic, Data Ladder, and IBM. For cloud master data management, Informatica and Reltio lead; for real-time identity in applications, Tilores and AWS Entity Resolution; for risk and fraud, Quantexa; and for open-source control, Splink and Zingg."}},
+    {"@type":"Question","name":"What is the difference between entity resolution and data matching?","acceptedAnswer":{"@type":"Answer","text":"Data matching compares records and scores how similar they are, returning pairs above a threshold. Entity resolution goes further: it clusters those matched pairs into groups that each represent one real-world entity, then builds a single golden record per entity across systems. Matching finds the pairs; entity resolution produces the unified entities."}},
+    {"@type":"Question","name":"What is the difference between entity resolution and master data management?","acceptedAnswer":{"@type":"Answer","text":"Master data management is the broader program for governing an organization's critical data, including stewardship, hierarchies, and policy. Entity resolution is the step within it that links and unifies records into single entities. You can run entity resolution on its own without adopting a full MDM suite, which is often a smaller and faster project."}},
+    {"@type":"Question","name":"Can entity resolution software run on-premise?","acceptedAnswer":{"@type":"Answer","text":"Yes. MatchLogic, Data Ladder, IBM InfoSphere, WinPure, and self-hosted open-source tools such as Splink and Zingg all run inside your own environment. This matters where HIPAA, GDPR, SOX, or DORA make data residency a requirement, because most cloud-first entity resolution platforms cannot process data that is not allowed to leave the organization."}},
+    {"@type":"Question","name":"Does entity resolution use AI?","acceptedAnswer":{"@type":"Answer","text":"It varies. Some tools use deterministic rules, some probabilistic models, some machine learning, and some pre-trained entity resolution engines. The question that matters for regulated data is whether the AI's decisions are explainable, so you can show why two records merged, and where the AI runs, since a cloud model processes data outside your environment."}},
+    {"@type":"Question","name":"Is there free entity resolution software?","acceptedAnswer":{"@type":"Answer","text":"Yes. Splink, Zingg, the dedupe library, and OpenRefine are open source and carry no licence cost. The cost moves to engineering time, because none of them provide vendor support, review workflows, survivorship governance, or audit trails out of the box, all of which a team has to build and maintain."}}
+  ]
+}
+</script></div>

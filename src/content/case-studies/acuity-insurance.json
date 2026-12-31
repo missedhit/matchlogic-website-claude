@@ -1,0 +1,40 @@
+{
+  "name": "Acuity Insurance",
+  "title": "How Acuity Insurance Cut Fraud Case Build Time by 60%",
+  "intro": "Investigators kept recognizing the same people behind supposedly unrelated claims but could not prove it without days of manual digging. A single view of every claimant across policies and claims surfaced 290 suspicious clusters and cut the time to build a case by more than half.",
+  "stats": [
+    {
+      "value": "290 ",
+      "label": "Suspicious claim clusters surfaced for investigation"
+    },
+    {
+      "value": "60% ",
+      "label": "Less time to build an SIU case file"
+    },
+    {
+      "value": "40% ",
+      "label": "More referrals worked at the same headcount"
+    },
+    {
+      "value": "420,000 ",
+      "label": "Unique parties resolved from 1.8M records"
+    }
+  ],
+  "seo": {
+    "title": "How Acuity Insurance Cut Fraud Case Build Time by 60%",
+    "description": "Investigators kept recognizing the same people behind supposedly unrelated claims but could not prove it without days of manual digging. A single view of every claimant across policies and claims surfaced 290 suspicious clusters and cut the time to build a case by more than half."
+  },
+  "card": {
+    "heading": "Acuity Insurance",
+    "description": "How Acuity Insurance Cut Fraud Case Build Time by 60%",
+    "image": {
+      "src": "/assets/acuity-insurance-4ac7f9.svg",
+      "loading": "lazy",
+      "alt": ""
+    },
+    "order": 1
+  },
+  "order": 1,
+  "lastModified": "2026-08-14T14:04:14.289Z",
+  "jsonLd": []
+}

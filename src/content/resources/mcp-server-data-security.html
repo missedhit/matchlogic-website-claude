@@ -1,0 +1,163 @@
+<p>MCP server data security rests on one architectural decision: whether the model operates the platform or reads its data. In a control-plane design, tool calls carry workflow instructions, identifiers, and status while the records stay inside the platform's environment; the LLM directs the work without ever holding the data. Approval gates, logging, and network posture all build on that separation.</p>
+<p>The question matters because agent connectivity is spreading faster than the security review of it. As MCP servers become standard across data tooling, the platforms holding the most sensitive records, including <a href="/resources/entity-resolution-guide">entity resolution</a> and matching systems, are exactly the ones where a wrong design is most expensive.</p>
+<p>This blog post lays out the threat model, the layers that contain it, and the checks to run before connecting anything.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+
+
+  <ul>
+    <li><strong>The core security decision is architectural.</strong> Either the model operates the platform through a control plane, or it reads the data. Everything else builds on that separation.</li>
+    <li><strong>Three risks dominate the threat model.</strong> Record exposure through the model’s context, prompt injection steering the agent, and unaudited changes to production data.</li>
+    <li><strong>The data wall addresses exposure.</strong> Tool calls carry instructions, identifiers, and status; the records stay inside the platform’s environment.</li>
+    <li><strong>The approval gate contains injection and audit risk.</strong> A manipulated agent can still only propose; a human stands in front of every executed change, and every step is logged.</li>
+    <li><strong>Network posture completes the design.</strong> On-premise execution, and a self-hosted model where even the control conversation must stay inside the boundary.</li>
+  </ul>
+</section></div>
+<h2>What<em> </em>is the Threat Model When You Connect an LLM?</h2>
+<p>Three risks account for most of the exposure. The first is record leakage: if tool results carry data contents into the model's context, those contents now live wherever the model runs, which for a cloud-hosted model means outside your boundary.</p>
+<p>The second is prompt injection. An agent that reads text from files, tickets, or results can be steered by instructions planted in that text, and an agent with execution power turns a steering problem into an operations problem.</p>
+<p>The third is the quietest: unaudited change. An agent that can modify production data without a recorded human decision creates changes nobody can later explain, which in a regulated environment is a finding, not a footnote.</p>
+<h2>What is the Difference Between the Control Plane and the Data Plane?</h2>
+<p>The control plane is where instructions travel: start this job, use that match definition, report the status. The data plane is where records live and where the engine executes; in a sound design the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> connection stays entirely on the control plane.</p>
+<p>The practical test is the payload. If a tool call or its result contains customer rows, the design has already crossed the plane boundary; if it contains job names, workflow identifiers, and summary counts, the wall is holding.</p>
+<p>This is why "the LLM never accesses the data" is a verifiable engineering claim rather than a marketing sentence. It can be checked in a demo by inspecting what actually crosses the protocol.</p>
+<h2>What Do Approval Gates Actually Protect Against?</h2>
+<p>An approval gate converts every agent intention into a proposal that waits for a human decision. Against prompt injection, that containment is decisive: a manipulated agent can draft a hostile workflow, and it dies at the review step because a person reads it before it runs.</p>
+<p>Against audit risk, the gate produces the artifact auditors ask for. Each proposal, confirmation, and tool call is a logged event, so the answer to who authorized a change is a record rather than a reconstruction.</p>
+<p>The alternative model, agents that fix data unattended, is genuinely faster. It is also the model in which an injection, a model error, and a legitimate run all look identical in hindsight, because no human decision separates them.</p>
+<h2>How Do the Security Layers Map to Compliance Frameworks?</h2>
+<p>Regulated teams do not evaluate agent security in the abstract; they evaluate it against the frameworks they answer to. The table maps each layer to what it addresses.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Security layer</th>
+      <th>What it addresses</th>
+      <th>Framework relevance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Data wall (control plane only)</td>
+      <td>Record exposure through model context</td>
+      <td>GDPR Article 32 security of processing; HIPAA Security Rule safeguards</td>
+    </tr>
+    <tr>
+      <td>Approval gate (propose and confirm)</td>
+      <td>Prompt injection reaching execution; unauthorized change</td>
+      <td>SOX Section 404 internal controls over change</td>
+    </tr>
+    <tr>
+      <td>Tool-call and decision logging</td>
+      <td>Attribution of every agent action</td>
+      <td>DORA ICT risk management and incident traceability</td>
+    </tr>
+    <tr>
+      <td>On-premise execution</td>
+      <td>Data residency and processing control</td>
+      <td>GDPR data residency expectations; sector residency rules</td>
+    </tr>
+    <tr>
+      <td>Self-hosted model option</td>
+      <td>Control conversation leaving the network</td>
+      <td>Air-gapped and high-sensitivity environments</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>No single layer carries the design alone. The wall without the gate still permits unaudited change, and the gate without the wall still exposes records; the layers are a set.</p>
+<h2>What Should You Verify Before Connecting Anything?</h2>
+<p>Five checks, all runnable in an evaluation, separate a defensible implementation from a risky one.</p>
+<h3>1. Inspect a tool-call payload</h3>
+<p>Ask the vendor to show what actually crosses the protocol during a run, request and response. The <a href="https://modelcontextprotocol.io/specification">specification</a> makes the messages inspectable; record contents in either direction end the conversation.</p>
+<h3>2. Locate execution</h3>
+<p>Confirm the engine does the work and identify the environment it runs in. For regulated data, execution inside your own infrastructure is the defensible answer.</p>
+<h3>3. Test the approval gate</h3>
+<p>Ask the agent to change something and watch what stands in the way. A proposal followed by a confirmation step is the expected behavior; immediate execution is the finding.</p>
+<h3>4. Read the logs</h3>
+<p>After a test run, pull the trail: the proposal, the confirmation, and each tool call should be discrete, attributable events. If the log cannot answer who approved the run, neither can you during an audit.</p>
+<h3>5. Establish the network posture</h3>
+<p>Decide what may leave your boundary: nothing, or the control conversation only. A self-hosted model closes the loop entirely for environments where even instructions cannot travel outside.</p>
+<h2>Where Does MatchLogic Stand on These Layers?</h2>
+<p>MatchCore's MCP server is built as a control-plane design: any LLM of the customer's choice proposes and orchestrates cleansing and matching workflows, a human confirms each one, and the connected model never gets access to the data. Execution stays inside the customer's on-premise deployment, which is the same boundary the rest of the platform already honors; how that compares to other server designs is covered in our guide to <a href="/resources/agentic-entity-resolution">agentic entity resolution</a>.</p>
+<p>A hospital network illustrates the stakes. Its systems hold 6.1 million patient encounter and admission records, roughly 340,000 unique patients once visit history is separated, and HIPAA governs every one of them; an agent-directed <a href="/resources/data-deduplication-guide">data deduplication</a> program is only possible there because no PHI ever crosses the protocol.</p>
+<p>In that design the data steward reviews weekly proposals, confirms the runs, and holds a complete log of every decision. The mechanics of the run sequence itself are in our walkthrough of the <a href="/resources/mcp-server-entity-resolution">MCP server for entity resolution</a> and data matching.</p>
+<h2>Conclusion</h2>
+<p>MCP server data security is not a bolt-on to agent connectivity; it is the architecture underneath it. A control-plane design with an approval gate answers the three dominant risks (exposure, injection, unaudited change) structurally, and logging plus network posture make the answers demonstrable.</p>
+<p>The evaluation is short because the claims are checkable. Inspect a payload, test the gate, read the log, and the security posture of any MCP server stops being a matter of vendor language.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is it safe to connect an LLM to a data quality platform?</h3>
+<p>It depends on the server design, and the design is verifiable. If tool calls stay on the control plane, a human confirms every executed change, and actions are logged, the dominant risks are structurally contained. If any of the three is missing, the connection inherits that gap.</p>
+<h3>Can prompt injection make the agent damage my data?</h3>
+<p>Injection can steer what an agent proposes, which is why proposals must not equal execution. Behind an approval gate, a manipulated proposal is caught at review, and the log shows exactly what was drafted and rejected. Unattended agent designs lack that firewall.</p>
+<h3>What data does the LLM see through an MCP server?</h3>
+<p>In a control-plane design: workflow instructions, identifiers, status, and summary information. Record contents stay inside the platform's environment and never enter the model's context, which can be confirmed by inspecting tool-call payloads during an evaluation.</p>
+<h3>Does an MCP connection meet GDPR and HIPAA requirements?</h3>
+<p>The architecture can support compliance, though no protocol makes a deployment compliant by itself. A data wall addresses security of processing, on-premise execution addresses residency, and logged approvals address change control; your assessment still has to cover the full deployment.</p>
+<h3>What if even the control conversation cannot leave our network?</h3>
+<p>Use a self-hosted model as the connected LLM. Agent, protocol traffic, and platform then run inside the same boundary, which extends the pattern to air-gapped and high-sensitivity environments.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to connect an LLM to a data quality platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the server design, and the design is verifiable. If tool calls stay on the control plane, a human confirms every executed change, and actions are logged, the dominant risks are structurally contained. If any of the three is missing, the connection inherits that gap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can prompt injection make the agent damage my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Injection can steer what an agent proposes, which is why proposals must not equal execution. Behind an approval gate, a manipulated proposal is caught at review, and the log shows exactly what was drafted and rejected. Unattended agent designs lack that firewall."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What data does the LLM see through an MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a control-plane design: workflow instructions, identifiers, status, and summary information. Record contents stay inside the platform's environment and never enter the model's context, which can be confirmed by inspecting tool-call payloads during an evaluation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an MCP connection meet GDPR and HIPAA requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The architecture can support compliance, though no protocol makes a deployment compliant by itself. A data wall addresses security of processing, on-premise execution addresses residency, and logged approvals address change control; your assessment still has to cover the full deployment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if even the control conversation cannot leave our network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a self-hosted model as the connected LLM. Agent, protocol traffic, and platform then run inside the same boundary, which extends the pattern to air-gapped and high-sensitivity environments."
+      }
+    }
+  ]
+}
+</script></div>

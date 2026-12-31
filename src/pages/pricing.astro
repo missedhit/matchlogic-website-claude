@@ -1,0 +1,267 @@
+---
+import Base from '../layouts/Base.astro';
+
+const meta = {
+  "title": "MatchLogic Pricing | Data Matching Software from $417/mo",
+  "description": "Transparent pricing for MatchCore and MatchSense. Deterministic matching from $417/mo per user. AI entity resolution from $167/mo. No hidden fees."
+};
+---
+
+<Base {...meta}>
+<header class="pbm-hero-header"><div class="w-layout-blockcontainer ft-container w-container"><h1 class="pbm-hero-title">Every <span class="text-span-8">price</span>.<br />On this page.</h1><p class="pbm-hero-subtitle">Pick your engine. Scale when you're ready.</p><div class="pbm-hero-cards"><div data-panel="matchcore" class="pbm-hero-card pbm-hero-card-active"><div class="div-block-169"><img src="/assets/match-core-icon-bbce76.svg" loading="lazy" alt="MatchCore" class="pbm-hero-card-icon" /><div class="pbm-hero-card-title">MatchCore</div></div><div><div class="pbm-hero-card-desc">Deterministic &amp; Explainable – per user</div></div></div><div data-panel="matchsense" class="pbm-hero-card"><div class="div-block-169"><img src="/assets/match-sense-icon-7a09df.svg" loading="lazy" alt="MatchSense" class="pbm-hero-card-icon" /><div class="pbm-hero-card-title">MatchSense</div></div><div class="pbm-hero-card-desc">AI Entity Resolution – per record</div></div></div></div></header><section class="pbm-eng-section"><div class="w-layout-blockcontainer ft-container w-container"><h2 class="pbm-eng-title">Which engine do you need?</h2><p class="pbm-eng-subtitle">One rule of thumb: MatchCore grows with your team. MatchSense grows with your data.</p><div class="pbm-eng-grid"><div class="pbm-eng-card"><span class="pbm-eng-badge">MatchCore</span><h3 class="pbm-eng-card-title">You define the matching logic.</h3><ul role="list" class="pbm-eng-bullets"><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Deterministic and fuzzy matching with fully transparent scoring — every match decision can be traced and defended to an auditor</li><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> You control the rules, thresholds and field weights</li><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Desktop, server, or real-time API deployment</li><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Priced per user license. Unlimited records on Server and API editions</li></ul><div class="pbm-eng-price"><span class="text-span-9">From </span>$417/mo <span class="text-span-10">billed annually</span></div></div><div id="matchsenseCard" class="pbm-eng-card"><span class="pbm-eng-badge">MatchSense</span><h3 class="pbm-eng-card-title">AI resolves entities for you.</h3><ul role="list" class="pbm-eng-bullets"><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Pre-trained AI entity resolution engine — no rules to write, no training data to prepare</li><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Fully airgapped: containerized in your environment, zero internet access required. Not an LLM — results are deterministic and repeatable</li><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Includes everything in MatchCore</li><li class="pbm-eng-bullet"><span class="pbm-eng-bullet-mark">✓</span> Priced per records under management. Unlimited users</li></ul><div class="pbm-eng-price"><span class="text-span-9">From </span>$1676/mo <span class="text-span-10">billed annually</span></div></div></div></div></section><section class="pbm-fitq-section"><div class="w-layout-blockcontainer ft-container w-container"><div class="pbm-fitq-top"><h2 class="pbm-fitq-title">Still unsure?<br />20-second fit check</h2><div id="pbmFitResult" class="pbm-fitq-result"><div class="pbm-fitq-result-bg"></div><div id="pbmFitEyebrow" class="pbm-fitq-eyebrow">Recommended</div><div class="pbm-fitq-result-content"><h3 id="pbmFitTitle" class="pbm-fitq-result-title">MatchCore Enterprise Edition</h3><p id="pbmFitDesc" class="pbm-fitq-result-desc">Unlimited records, containerized on any server or cloud, multi-user with SSO.</p><a id="pbmFitCta" href="#enterpriseCard" class="pbm-fitq-result-cta">See this plan →</a></div></div></div><div class="pbm-fitq-grid"><div class="pbm-fitq-col pbm-fitq-col-wide"><p class="pbm-fitq-question">How should match decisions<br />get made?</p><div class="pbm-fitq-boxes"><div data-fit-group="logic" data-fit-value="rules" class="pbm-fitq-box"><div class="pbm-fitq-box-content"><span class="pbm-fitq-box-num">01</span> <span class="pbm-fitq-label">We define and<br />audit every rule</span></div></div><div data-fit-group="logic" data-fit-value="ai" class="pbm-fitq-box"><div class="pbm-fitq-box-content"><span class="pbm-fitq-box-num pbm-fitq-box-num-dim">02</span> <span class="pbm-fitq-label pbm-fitq-label-dim">AI should resolve<br />entities automatically</span></div></div></div></div><div class="pbm-fitq-col"><p class="pbm-fitq-question">Records in a typical matching<br />project?</p><div data-fit-group="vol" data-fit-value="s" class="pbm-fitq-btn">Under 1M</div><div data-fit-group="vol" data-fit-value="m" class="pbm-fitq-btn">1M – 10M</div><div data-fit-group="vol" data-fit-value="l" class="pbm-fitq-btn">10M+</div></div><div class="pbm-fitq-col"><p class="pbm-fitq-question">Where does it<br />need to run?</p><div data-fit-group="dep" data-fit-value="desk" class="pbm-fitq-btn">Analyst desktop</div><div data-fit-group="dep" data-fit-value="srv" class="pbm-fitq-btn">Our servers / our cloud</div><div data-fit-group="dep" data-fit-value="api" class="pbm-fitq-btn">Real-time, via API</div></div></div></div></section><div class="w-embed w-script"><script is:inline>
+(function(){
+  var answers = {};
+  var outcomes = {
+    matchsense: { eyebrow: 'Recommended', title: 'MatchSense', desc: 'Pre-trained AI entity resolution, fully airgapped, priced per record with unlimited users.', cta: '#matchsenseSection', panel: 'matchsense' },
+    enterprise: { eyebrow: 'Recommended', title: 'MatchCore Enterprise Edition', desc: 'Unlimited records, containerized on any server or cloud, multi-user with SSO.', cta: '#enterpriseCard', panel: null },
+    standard: { eyebrow: 'Recommended', title: 'MatchCore Standard Edition', desc: 'Full deterministic + fuzzy matching engine for individual analysts and small teams.', cta: '#standardCard', panel: null }
+  };
+  var options = document.querySelectorAll('[data-fit-group]');
+
+  function decide(){
+    if (answers.logic === 'ai') return 'matchsense';
+    if (answers.logic === 'rules' && answers.vol === 's' && answers.dep === 'desk') return 'standard';
+    if (answers.logic === 'rules') return 'enterprise';
+    return null;
+  }
+
+  function setAnswer(group, value){
+    answers[group] = value;
+    for (var j = 0; j < options.length; j++) {
+      var o = options[j];
+      if (o.getAttribute('data-fit-group') === group) {
+        var onClass = o.classList.contains('pbm-fitq-box') ? 'pbm-fitq-box-on' : 'pbm-fitq-btn-on';
+        if (o.getAttribute('data-fit-value') === value) { o.classList.add(onClass); } else { o.classList.remove('pbm-fitq-box-on'); o.classList.remove('pbm-fitq-btn-on'); }
+      }
+    }
+  }
+
+  function updateResult(){
+    var result = document.getElementById('pbmFitResult');
+    if (!result) return;
+    if (Object.keys(answers).length < 3) {
+      result.classList.remove('pbm-fitq-result-show');
+      return;
+    }
+    var key = decide();
+    if (!key) {
+      result.classList.remove('pbm-fitq-result-show');
+      return;
+    }
+    var o = outcomes[key];
+    document.getElementById('pbmFitEyebrow').textContent = o.eyebrow;
+    document.getElementById('pbmFitTitle').textContent = o.title;
+    document.getElementById('pbmFitDesc').textContent = o.desc;
+    var cta = document.getElementById('pbmFitCta');
+    cta.setAttribute('href', o.cta);
+    if (o.panel) { cta.setAttribute('data-panel', o.panel); } else { cta.removeAttribute('data-panel'); }
+    result.classList.add('pbm-fitq-result-show');
+  }
+
+  function scrollToFitSection(){
+    var sec = document.querySelector('.pbm-fitq-section');
+    if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  for (var i = 0; i < options.length; i++) {
+    options[i].addEventListener('click', function(){
+      var group = this.getAttribute('data-fit-group');
+      var value = this.getAttribute('data-fit-value');
+      setAnswer(group, value);
+      if (group === 'logic' && value === 'ai') {
+        setAnswer('vol', 'l');
+        setAnswer('dep', 'srv');
+      }
+      updateResult();
+      scrollToFitSection();
+    });
+  }
+})();
+</script></div><section data-engine-panel="matchcore" class="pbm-tier-section"><div class="w-layout-blockcontainer ft-container w-container"><h2 class="pbm-fit-title-1">MatchCore</h2><div class="pbm-tier-grid"><div id="standardCard" class="pbm-tier-card"><div class="pbm-tier-name">Standard Edition</div><div class="pbm-tier-desc">For individual analysts and small teams running project-based matching.</div><div class="pbm-eng-price">$417/mo <span class="text-span-10">per user / month</span></div><div class="pbm-tier-price-note">billed annually at $5,000 per user license — per user / month</div><div class="div-block-168 bg-grey"></div><ul role="list" class="pbm-tier-bullets"><li class="pbm-tier-bullet">Up to 1M records per matching run</li><li class="pbm-tier-bullet">Data profiling, cleansing and standardization</li><li class="pbm-tier-bullet">All standard file and database connectors</li><li class="pbm-tier-bullet">Full deterministic + fuzzy matching engine with transparent scoring</li></ul><a href="#" class="pbm-tier-cta">Start Free Trial</a></div><div id="enterpriseCard" class="pbm-tier-card pbm-tier-card-featured"><span class="pbm-tier-popular-badge">Most popular</span><div class="pbm-tier-name pbm-tier-name-dark">Enterprise Edition</div><div class="pbm-tier-desc pbm-tier-desc-dark">For teams that run matching as an operational capability, on infrastructure they control.</div><div class="pbm-tier-price pbm-tier-price-dark">$1,667/mo <span class="text-span-11">per user / month</span></div><div class="pbm-tier-price-note pbm-tier-price-note-dark">billed annually at $20,000 per user license — per user / month</div><div class="div-block-168"></div><ul role="list" class="pbm-tier-bullets"><li class="pbm-tier-bullet pbm-tier-bullet-dark">Everything in Standard, with no record limits</li><li class="pbm-tier-bullet pbm-tier-bullet-dark">Containerized deployment on any server or cloud you choose</li><li class="pbm-tier-bullet pbm-tier-bullet-dark">Multi-user environments</li><li class="pbm-tier-bullet pbm-tier-bullet-dark">Enterprise-grade authentication and SSO</li><li class="pbm-tier-bullet pbm-tier-bullet-dark">AI-recommended cleansing + matching rules</li><li class="pbm-tier-bullet pbm-tier-bullet-dark">Talk to Your Data: conversational match analysis</li></ul><a href="#" class="pbm-btn-start-free">Start Free Trial</a><a href="#" class="pbm-tier-cta pbm-tier-cta-dark">Book a Demo</a></div><div id="realtimeCard" class="pbm-tier-card"><div class="pbm-tier-name">Real-time Engine</div><div class="pbm-tier-desc">For products and pipelines that need match decisions at the moment data arrives.</div><div class="pbm-tier-price">$3,333/mo</div><div class="pbm-tier-price-note">billed annually at $40,000 per user license — per user / month</div><div class="div-block-168 bg-grey"></div><ul role="list" class="pbm-tier-bullets"><li class="pbm-tier-bullet">Everything in Enterprise Edition</li><li class="pbm-tier-bullet">Real-time matching API</li><li class="pbm-tier-bullet">Live search out of the box</li><li class="pbm-tier-bullet">No per-call or per-record fees</li><li class="pbm-tier-bullet">AI-recommended cleansing + matching rules</li><li class="pbm-tier-bullet">Talk to Your Data: conversational match analysis</li></ul><a href="#" class="pbm-tier-cta">Start Free Trial</a></div></div><a id="pbmCompareToggle" href="#" class="pbm-tier-compare-link pbm-compare-toggle-btn">Compare All Plans </a></div></section><section id="matchsenseSection" data-engine-panel="matchsense" class="pbm-msense-section"><div class="w-layout-blockcontainer ft-container w-container"><h2 class="pbm-msense-title">MatchSense</h2><div class="pbm-msense-billing"><div data-billing="y1" class="pbm-msense-billing-tab pbm-msense-billing-tab-on">1-year / paid annually</div><div data-billing="y3" class="pbm-msense-billing-tab">3-year commit · paid upfront · save 10-17%</div></div><div class="pbm-msense-grid"><div class="pbm-msense-card"><p class="pbm-msense-label">RECORDS UNDER MANAGEMENT</p><div class="pbm-msense-row"><div id="pbmMsenseRecords" class="pbm-msense-records">Up to 1M</div><div id="pbmMsensePrice" class="pbm-msense-price">$500/mo</div></div><div id="pbmMsenseTrack" class="pbm-msense-slider-track"><div id="pbmMsenseFill" class="pbm-msense-slider-fill"></div><div id="pbmMsenseHandle" class="pbm-msense-slider-handle"></div></div><div class="pbm-msense-ticks"><span data-step="0" class="pbm-msense-tick">250K</span> <span data-step="1" class="pbm-msense-tick">1M</span> <span data-step="2" class="pbm-msense-tick">3M</span> <span data-step="3" class="pbm-msense-tick">5M</span> <span data-step="4" class="pbm-msense-tick">7M</span> <span data-step="5" class="pbm-msense-tick">10M</span> <span data-step="6" class="pbm-msense-tick">10M+</span></div><div class="pbm-msense-footer"><span id="pbmMsenseAnnual">$6,000 / yr billed annually</span><span id="pbmMsensePerRecord">≈ 0.56¢ per record / year</span></div></div><div class="pbm-msense-card"><p class="pbm-msense-label">EVERY TIER INCLUDES</p><ul role="list" class="pbm-msense-features"><li class="pbm-msense-feature"><span class="pbm-msense-arrow">→</span><span><strong>Everything in MatchCore Enterprise</strong> — full deterministic and fuzzy engine, containerized deployment, multi-user, SSO.</span></li><li class="pbm-msense-feature"><span class="pbm-msense-arrow">→</span><span>Pre-trained AI entity resolution — production-ready on day one, no model training, no data-science team required.</span></li><li class="pbm-msense-feature"><span class="pbm-msense-arrow">→</span><span><strong>Fully airgapped.</strong> Ships as a container that runs entirely inside your environment. It never phones home — deployable in classified, regulated and offline networks.</span></li><li class="pbm-msense-feature"><span class="pbm-msense-arrow">→</span><span>Not an LLM. Deterministic, repeatable results — the same input always produces the same match.</span></li><li class="pbm-msense-feature"><span class="pbm-msense-arrow">→</span><span>Unlimited users across your organization.</span></li></ul><div class="pbm-msense-actions"><a href="#" class="pbm-msense-btn">Start Free Trial</a><a href="#" class="pbm-msense-btn">Talk to an engineer</a></div></div></div><a href="#" class="pbm-tier-compare-link pbm-compare-toggle-btn">Compare All Plans →</a></div></section><div id="pbmCompareTable" class="pbm-compare-wrap-1"><div class="pbm-compare-inner ft-container"><h2 class="pbm-compare-title-1">Compare all plans</h2><div class="pbm-compare-grid"><div class="pbm-compare-header-cell-1"></div><div class="pbm-compare-header-cell-1">MatchCore Standard</div><div class="pbm-compare-header-cell-1">MatchCore Enterprise</div><div class="pbm-compare-header-cell-1">MatchCore Real-time</div><div class="pbm-compare-header-cell-1">MatchSense</div><div class="pbm-compare-row-label">Pricing basis</div><div class="pbm-compare-cell">Per user</div><div class="pbm-compare-cell">Per user</div><div class="pbm-compare-cell">Per user</div><div class="pbm-compare-cell">Per record · unlimited users</div><div class="pbm-compare-row-label">Price (billed annually)</div><div class="pbm-compare-cell">$417/mo per user</div><div class="pbm-compare-cell">$1,667/mo per user</div><div class="pbm-compare-cell">$3,333/mo per user</div><div class="pbm-compare-cell">From $167/mo</div><div class="pbm-compare-row-label">Deployment</div><div class="pbm-compare-cell">Desktop</div><div class="pbm-compare-cell">Any server or cloud (containerized)</div><div class="pbm-compare-cell">Any server or cloud (containerized)</div><div class="pbm-compare-cell">Any server or cloud (containerized)</div><div class="pbm-compare-row-label">Record limit</div><div class="pbm-compare-cell">1M per matching run</div><div class="pbm-compare-cell">Unlimited</div><div class="pbm-compare-cell">Unlimited</div><div class="pbm-compare-cell">By tier (250K – 10M+)</div><div class="pbm-compare-row-label">Deterministic + fuzzy matching, transparent scoring</div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-row-label">Pre-trained AI entity resolution</div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span><span class="pbm-compare-airgap-label">airgapped</span></div><div class="pbm-compare-row-label">Multi-user environments</div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-row-label">Enterprise authentication + SSO</div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-row-label">Real-time matching API + live search</div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-row-label">Works fully offline / airgapped</div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-row-label">Support &amp; updates included</div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check-dim">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-row-group"><div class="pbm-compare-row-label">AI-recommended cleansing + matching rules</div><div class="pbm-compare-cell"><span class="pbm-compare-cross">✕</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-cross">✕</span></div><div class="pbm-compare-row-label">Talk to Your Data: conversational match analysis</div><div class="pbm-compare-cell"><span class="pbm-compare-cross">✕</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-check">✓</span></div><div class="pbm-compare-cell"><span class="pbm-compare-cross">✕</span></div></div></div></div></div><section class="pbm-carousel-section"><h2 class="pbm-carousel-title">Why teams switch to MatchLogic</h2><div id="pbmCarouselTrack" class="pbm-carousel-track"><div class="pbm-carousel-pair"><div class="pbm-carousel-photo"><div><p class="pbm-carousel-tag">Camber</p><p class="pbm-carousel-body">Sarah Chen, VP of Engineering</p></div></div><div class="pbm-carousel-textcard"><p class="pbm-carousel-heading">In the first month, we stopped creating about 1,400 duplicate patient records that our old system would have missed. That's 1,400 kids whose medical histories stayed intact instead of getting split across two profiles.</p><div class="pbm-carousel-stats"><div><p class="pbm-carousel-stat">1,400</p><p class="pbm-carousel-stat-caption">Duplicate records <br />stopped</p></div><div><p class="pbm-carousel-stat">1 patient</p><p class="pbm-carousel-stat-caption">One complete <br />history</p></div></div></div></div><div class="pbm-carousel-pair"><div class="pbm-carousel-photo photo-of-anne"><div><p class="pbm-carousel-tag">Midwest Community Bank</p><p class="pbm-carousel-body">Anne Hartzell, Vice President of Operations</p></div></div><div class="pbm-carousel-textcard"><p class="pbm-carousel-heading">Finding 850 high-value households we had never properly identified was humbling. These were people who had been banking with us for ten or twenty years, and we had been treating them as four different small relationships instead of one big one.</p><div class="pbm-carousel-stats"><div><p class="pbm-carousel-stat">850</p><p class="pbm-carousel-stat-caption">Relationships <br />uncovered</p></div><div><p class="pbm-carousel-stat">10+ years</p><p class="pbm-carousel-stat-caption">Of overlooked <br />value</p></div></div></div></div></div><div class="pbm-carousel-controls"><a id="pbmCarouselPrev" aria-label="Previous" type="button" href="#" class="pbm-carousel-arrow w-button">‹</a><a id="pbmCarouselNext" aria-label="Next" type="button" href="#" class="pbm-carousel-arrow w-button">›</a></div><div class="pbm-carousel-progress-track"><div id="pbmCarouselProgress" class="pbm-carousel-progress-bar"></div></div><div class="w-embed w-script"><script is:inline>
+(function(){
+  var track = document.getElementById('pbmCarouselTrack');
+  var prev = document.getElementById('pbmCarouselPrev');
+  var next = document.getElementById('pbmCarouselNext');
+  var progress = document.getElementById('pbmCarouselProgress');
+  if(!track) return;
+  function amount(){ return track.clientWidth * 0.85; }
+  if(next) next.addEventListener('click', function(e){ e.preventDefault(); track.scrollBy({left: amount(), behavior:'smooth'}); });
+  if(prev) prev.addEventListener('click', function(e){ e.preventDefault(); track.scrollBy({left: -amount(), behavior:'smooth'}); });
+  function update(){
+    if(!progress) return;
+    var max = track.scrollWidth - track.clientWidth;
+    var pct = max > 0 ? (track.scrollLeft / max) : 0;
+    progress.style.width = (15 + pct*85) + '%';
+  }
+  track.addEventListener('scroll', update);
+  window.addEventListener('resize', update);
+  update();
+})();
+</script></div></section><section class="ft-section"><section class="section"><div class="w-layout-blockcontainer container w-container"><div id="w-node-_3db778fa-5467-9ffd-9f4c-a6154baca710-25e998cd" class="w-layout-layout quick-stack-10 wf-layout-layout"><div class="w-layout-cell"><h2 class="heading-145">Frequently Asked Questions</h2></div><div class="w-layout-cell"><div class="div-block-49"><div class="faq-pricing-dropdown freefaqques" data-faq><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions faqquestext">What does data profiling reveal about my data?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div style="height:0px" class="div-block-19-faq-solutions" data-faq-answer><p class="paragraph-28-faq-pricing freefaqans">Profiling instantly shows exact duplicate counts, missing data percentages, format variations, and quality scores for every field. You'll see where "McDonald's" has 20 different spellings, which systems create the most duplicates, and which fields are 40% empty. Visual heat maps highlight problem zones across all your systems simultaneously.</p></div></div><div class="faq-pricing-dropdown freefaqques" data-faq><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions faqquestext">How fast can matchlogic profile large datasets?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div style="height:0px" class="div-block-19-faq-solutions" data-faq-answer><p class="paragraph-28-faq-pricing freefaqans">matchlogic profiles 10 million records in under 8 minutes, maintaining the same speed whether scanning thousands or billions of records. The engine analyzes every field, identifies patterns, calculates quality scores, and generates visual reports without performance degradation.</p></div></div><div class="faq-pricing-dropdown freefaqques" data-faq><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions faqquestext">How many duplicates will profiling typically find?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div style="height:0px" class="div-block-19-faq-solutions" data-faq-answer><p class="paragraph-28-faq-pricing freefaqans">Most companies discover 25-35% duplicate records they never knew existed. The average first-time profile uncovers thousands of hidden duplicates costing real money. Profiling reveals duplicates hiding behind misspellings, abbreviations, and format differences your team would never catch manually.</p></div></div><div class="faq-pricing-dropdown freefaqques" data-faq><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions faqquestext">Does profiling show duplicates before matching?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div style="height:0px" class="div-block-19-faq-solutions" data-faq-answer><p class="paragraph-28-faq-pricing freefaqans">Yes - profiling gives you potential duplicate percentages and risk scores before you write any matching rules. You'll know exactly how many likely duplicates exist, where they cluster, and which fields have the variations causing problems. This helps you configure match rules based on your actual data patterns, not guesswork.</p></div></div><div class="faq-pricing-dropdown freefaqques" data-faq><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions faqquestext">Can I schedule automatic profiling runs?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div style="height:0px" class="div-block-19-faq-solutions" data-faq-answer><p class="paragraph-28-faq-pricing freefaqans">Yes - schedule profiling hourly, daily, weekly, or triggered by data loads via API. Embed profiling directly in your data pipelines to catch quality issues before they hit production. Set threshold alerts for when duplicate rates exceed limits or quality scores drop. Automated profiling keeps constant watch without manual intervention.</p></div></div><div class="faq-pricing-dropdown freefaqques" data-faq><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions faqquestext">Can profiling detect compliance risks?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div style="height:0px" class="div-block-19-faq-solutions" data-faq-answer><p class="paragraph-28-faq-pricing freefaqans">Profiling automatically flags PII in wrong fields, incomplete required data, and audit risks. It identifies records missing mandatory fields, catches format violations, and documents quality scores for compliance reporting. Every profile run creates audit trails showing your data quality status and improvement trends - turning audit panic into audit proof.</p></div></div></div></div></div></div></section><section class="section _121212"><div class="w-layout-blockcontainer container w-container"><div class="div-block-123"><h2 class="heading-144">See your data matched in under 10 minutes.</h2><p class="paragraph-50">Every demo starts with your data. Bring a sample file and we will walk through profiling, cleansing, matching, and golden record assembly live. You will see how the platform handles your specific data quality challenges. No slide decks. No hypothetical scenarios.</p><a href="/get-demo" class="button-12 w-button">Schedule a Demo</a></div></div></section></section>
+<Fragment slot="after-footer"><div id="pbmStickyToggle" class="pbm-sticky-toggle"><div data-panel="matchcore" class="pbm-sticky-btn pbm-sticky-btn-active">MatchCore</div><div data-panel="matchsense" class="pbm-sticky-btn">MatchSense</div></div><div class="w-embed w-script"><script is:inline>
+(function(){
+  var state = 'matchcore';
+
+  function activeClassFor(el){
+    if (el.classList.contains('pbm-hero-card')) return 'pbm-hero-card-active';
+    if (el.classList.contains('pbm-sticky-btn')) return 'pbm-sticky-btn-active';
+    return 'active';
+  }
+
+  function applyState(){
+    var triggers = document.querySelectorAll('[data-panel]');
+    for (var i = 0; i < triggers.length; i++) {
+      var t = triggers[i];
+      var cls = activeClassFor(t);
+      if (t.getAttribute('data-panel') === state) { t.classList.add(cls); } else { t.classList.remove(cls); }
+    }
+    var panels = document.querySelectorAll('[data-engine-panel]');
+    for (var j = 0; j < panels.length; j++) {
+      var p = panels[j];
+      p.style.display = (p.getAttribute('data-engine-panel') === state) ? 'block' : 'none';
+    }
+  }
+
+  function setState(next, scroll){
+    state = next;
+    applyState();
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set('engine', state);
+      window.history.replaceState({}, '', url);
+    } catch(e) {}
+    if (scroll) {
+      var target = state === 'matchcore' ? document.querySelector('[data-engine-panel="matchcore"]') : document.querySelector('[data-engine-panel="matchsense"]');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var trigger = e.target.closest ? e.target.closest('[data-panel]') : null;
+    if (!trigger) return;
+    setState(trigger.getAttribute('data-panel'), true);
+  });
+
+  var initial = 'matchcore';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('engine') === 'matchsense') initial = 'matchsense';
+  } catch(e) {}
+  state = initial;
+  applyState();
+
+  var stickyToggle = document.getElementById('pbmStickyToggle');
+  var heroHeader = document.querySelector('.pbm-hero-header');
+  if (stickyToggle && heroHeader) {
+    window.addEventListener('scroll', function(){
+      var past = window.scrollY > (heroHeader.offsetHeight - 100);
+      if (past) { stickyToggle.classList.add('pbm-sticky-toggle-visible'); }
+      else { stickyToggle.classList.remove('pbm-sticky-toggle-visible'); }
+    });
+  }
+
+  var recordCounts = [250000, 1000000, 3000000, 5000000, 7000000, 10000000, null];
+  var plans = {
+    y1: [
+      { label: '250K', price: '$167/mo', billed: '$2,000 / yr billed annually', annualCost: 2000 },
+      { label: '1M', price: '$500/mo', billed: '$6,000 / yr billed annually', annualCost: 6000 },
+      { label: '3M', price: '$1,400/mo', billed: '$16,800 / yr billed annually', annualCost: 16800 },
+      { label: '5M', price: '$2,400/mo', billed: '$28,800 / yr billed annually', annualCost: 28800 },
+      { label: '7M', price: '$3,300/mo', billed: '$39,600 / yr billed annually', annualCost: 39600 },
+      { label: '10M', price: '$4,700/mo', billed: '$56,400 / yr billed annually', annualCost: 56400 },
+      { label: '10M+', price: 'Custom pricing', billed: 'Custom \u2014 talk to us', annualCost: null }
+    ],
+    y3: [
+      { label: '250K', price: '$139/mo', billed: '$5,000 for 3 yrs \u00b7 save ~17%', annualCost: 5000 / 3 },
+      { label: '1M', price: '$417/mo', billed: '$15,000 for 3 yrs \u00b7 save ~17%', annualCost: 15000 / 3 },
+      { label: '3M', price: '$1,250/mo', billed: '$45,000 for 3 yrs \u00b7 save ~11%', annualCost: 45000 / 3 },
+      { label: '5M', price: '$2,083/mo', billed: '$75,000 for 3 yrs \u00b7 save ~13%', annualCost: 75000 / 3 },
+      { label: '7M', price: '$2,917/mo', billed: '$105,000 for 3 yrs \u00b7 save ~12%', annualCost: 105000 / 3 },
+      { label: '10M', price: '$4,167/mo', billed: '$150,000 for 3 yrs \u00b7 save ~11%', annualCost: 150000 / 3 },
+      { label: '10M+', price: 'Custom pricing', billed: 'Custom \u2014 talk to us', annualCost: null }
+    ]
+  };
+
+  var track = document.getElementById('pbmMsenseTrack');
+  var fill = document.getElementById('pbmMsenseFill');
+  var handle = document.getElementById('pbmMsenseHandle');
+  var recordsEl = document.getElementById('pbmMsenseRecords');
+  var priceEl = document.getElementById('pbmMsensePrice');
+  var annualEl = document.getElementById('pbmMsenseAnnual');
+  var perRecordEl = document.getElementById('pbmMsensePerRecord');
+  var currentStep = 1;
+  var billingPeriod = 'y1';
+
+  function renderStep(step){
+    currentStep = Math.max(0, Math.min(6, step));
+    var pct = (currentStep / 6) * 100;
+    if (fill) fill.style.width = pct + '%';
+    if (handle) handle.style.left = pct + '%';
+    var d = plans[billingPeriod][currentStep];
+    if (recordsEl) recordsEl.textContent = currentStep === 6 ? 'More than 10M' : 'Up to ' + d.label;
+    if (priceEl) priceEl.textContent = d.price;
+    if (annualEl) annualEl.textContent = d.billed;
+    if (perRecordEl) {
+      var records = recordCounts[currentStep];
+      if (records && d.annualCost) {
+        var cents = (d.annualCost / records * 100).toFixed(2);
+        perRecordEl.textContent = '\u2248 ' + cents + '\u00a2 per record / year';
+      } else {
+        perRecordEl.textContent = '';
+      }
+    }
+  }
+
+  function stepFromClientX(clientX){
+    var rect = track.getBoundingClientRect();
+    var ratio = (clientX - rect.left) / rect.width;
+    ratio = Math.max(0, Math.min(1, ratio));
+    return Math.round(ratio * 6);
+  }
+
+  if (track) {
+    renderStep(1);
+    var dragging = false;
+    track.addEventListener('mousedown', function(e){ dragging = true; renderStep(stepFromClientX(e.clientX)); });
+    window.addEventListener('mousemove', function(e){ if (dragging) renderStep(stepFromClientX(e.clientX)); });
+    window.addEventListener('mouseup', function(){ dragging = false; });
+    track.addEventListener('touchstart', function(e){ dragging = true; renderStep(stepFromClientX(e.touches[0].clientX)); });
+    window.addEventListener('touchmove', function(e){ if (dragging && e.touches[0]) renderStep(stepFromClientX(e.touches[0].clientX)); });
+    window.addEventListener('touchend', function(){ dragging = false; });
+  }
+  var ticks = document.querySelectorAll('.pbm-msense-tick');
+  for (var k = 0; k < ticks.length; k++) {
+    ticks[k].addEventListener('click', function(){ renderStep(parseInt(this.getAttribute('data-step'), 10)); });
+  }
+
+  var billingTabs = document.querySelectorAll('[data-billing]');
+  for (var b = 0; b < billingTabs.length; b++) {
+    billingTabs[b].addEventListener('click', function(){
+      billingPeriod = this.getAttribute('data-billing');
+      for (var m = 0; m < billingTabs.length; m++) { billingTabs[m].classList.remove('pbm-msense-billing-tab-on'); }
+      this.classList.add('pbm-msense-billing-tab-on');
+      renderStep(currentStep);
+    });
+  }
+})();
+</script></div><div class="w-embed w-script"><script is:inline>
+(function(){
+  var table = document.getElementById('pbmCompareTable');
+  var toggles = document.querySelectorAll('.pbm-compare-toggle-btn');
+  if (!table || !toggles.length) return;
+  function syncText(){
+    var isOpen = table.classList.contains('pbm-compare-open');
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].textContent = isOpen ? 'Hide comparison' : 'Compare All Plans \u2192';
+    }
+  }
+  for (var j = 0; j < toggles.length; j++) {
+    toggles[j].addEventListener('click', function(e){
+      e.preventDefault();
+      table.classList.toggle('pbm-compare-open');
+      syncText();
+    });
+  }
+})();
+</script></div></Fragment>
+</Base>

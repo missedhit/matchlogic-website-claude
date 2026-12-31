@@ -1,0 +1,158 @@
+<p>An MCP server for entity resolution and data matching is a standardized interface, built on the open Model Context Protocol, that lets an AI assistant operate a matching platform through structured tool calls. The connected LLM proposes and orchestrates cleansing and matching workflows, a human confirms execution, and the platform's engine does the work. The model directs operations without ever touching the underlying records.</p>
+<p>That last property is the entire point. Every conversation about AI agents and enterprise data eventually arrives at the same issue: what the model gets to see. A workflow-class MCP server answers it architecturally rather than contractually.</p>
+<p>This article explains how the pattern works, what an agent can and cannot do through it, and where it fits in <a href="/resources/entity-resolution-guide">entity resolution</a> and matching operations. It also covers the approval model and the deployment questions that decide whether the pattern survives contact with a regulated environment.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <p>The points below cover what an MCP server does for a matching platform, who stays in control, and what the model can and cannot reach.</p>
+  <ul>
+    <li><strong>An MCP server exposes matching operations as tools any LLM can call.</strong> It implements the open Model Context Protocol, introduced by Anthropic in November 2024.</li>
+    <li><strong>The AI proposes, you confirm.</strong> In a workflow-class server the LLM orchestrates cleansing and matching runs, and a human confirms before anything executes.</li>
+    <li><strong>The model never accesses the records.</strong> Tool calls operate workflows while execution and data stay inside the platform’s environment.</li>
+    <li><strong>Three server classes exist in this category.</strong> Documentation assistants, configuration assistants, and workflow operators; most published so far are the first two.</li>
+    <li><strong>Approval gates create an audit trail.</strong> Logged proposals, confirmations, and tool calls answer the question regulated teams (GDPR, DORA, HIPAA, SOX) ask first: who authorized each agent action.</li>
+  </ul>
+</section></div>
+<h2><strong>What Is the Model Context Protocol?</strong></h2>
+<p>The <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) is an open standard, <a href="https://www.anthropic.com/news/model-context-protocol">introduced by Anthropic in November 2024</a>, that defines how AI applications connect to external tools, systems, and data sources. It replaces one-off integrations with a single client-server pattern: any MCP-compatible assistant can discover and call the tools that any MCP server publishes.</p>
+<p>An MCP server for a data matching platform publishes operations as tools: start a cleansing job, execute a match definition, check a run's status, retrieve a result summary. An MCP client such as Claude Desktop, Claude Code, or an agent framework connects to the server, lists those tools, and invokes them as structured <a href="https://modelcontextprotocol.io/specification">JSON-RPC calls</a>.</p>
+<p>The protocol itself carries instructions and results, not database contents, unless a server chooses to expose them. That choice is where implementations diverge, and it is the single most important thing to evaluate before connecting an agent to anything that holds customer records.</p>
+<h2><strong>Why Would You Connect an LLM to a Data Matching Platform?</strong></h2>
+<p>Because operating matching software is specialist work, and an agent removes the operational bottleneck without removing the specialist's control.</p>
+<p>In most enterprises, <a href="/resources/data-matching-guide">data matching</a> runs depend on one or two people who know the tool: which cleansing steps precede which match definitions, which thresholds apply to which sources, what a failed run means. When those people are unavailable, matching work queues behind them. An agent that can propose and sequence those workflows turns that operating knowledge into something the wider team can invoke in plain language.</p>
+<p>The second reason is orchestration. Matching is rarely a single job; it is a chain that moves from profiling through cleansing and standardization to matching and review. An LLM is well suited to sequencing that chain and reporting what happened at each step.</p>
+<h2><strong>What Can an Agent Do Through MatchLogic's MCP Server?</strong></h2>
+<p>MatchCore ships an MCP server that lets any LLM of the customer's choice propose and orchestrate <a href="/resources/data-cleansing-guide">data cleansing</a> and matching workflows from end to end. The operating rule is fixed: the AI proposes, you confirm. No workflow executes without human sign-off, and the connected model never gets access to the data itself.</p>
+<p>Two boundaries define the design. The first is the approval gate: the agent can assemble and sequence work, but execution waits for confirmation, which keeps a human decision in front of every change to the records. The second is the data wall: tool calls operate the workflows, while the records stay inside the engine's environment.</p>
+<p>This MCP layer is separate from the AI assistance built into the platform itself. MatchCore's own recommendation features run on a custom language model that operates completely offline, behind the customer's firewall. The MCP server is the inverse pattern: the customer brings an external model of their own choosing, and the architecture keeps that model away from the records.</p>
+<h2><strong>How Does an Agent-Operated Matching Workflow Run?</strong></h2>
+<p>The sequence below is the same whether the request comes from a data steward in a chat window or from an agent framework running on a schedule.</p>
+<h3><strong>Step 1: Connect a client</strong></h3>
+<p>You register the MatchCore MCP server with an MCP-compatible client: Claude Desktop, Claude Code, or an agent framework your team already runs. The client performs discovery and receives the list of tools the server exposes.</p>
+<h3><strong>Step 2: Describe the outcome</strong></h3>
+<p>An operator states the goal in plain language: deduplicate the July supplier file against the vendor master, applying the standard cleansing plan first. The agent maps that request onto the available tools.</p>
+<h3><strong>Step 3: The agent proposes a plan</strong></h3>
+<p>The model assembles the workflow: which cleansing steps, which match definition, which sources, in what order. The proposal is presented for review before anything runs.</p>
+<h3><strong>Step 4: You confirm</strong></h3>
+<p>A human approves, edits, or rejects the plan. Only after confirmation does the engine begin executing, which makes the approval itself part of the operational record.</p>
+<h3><strong>Step 5: The engine executes and reports</strong></h3>
+<p>MatchCore runs the confirmed workflow inside its own environment and returns status and results through the protocol. The agent summarizes outcomes and can propose follow-up work, which again waits for sign-off.</p>
+<h2><strong>Which Class of MCP Server Are You Evaluating?</strong></h2>
+<p>MCP servers in the data quality category are not one thing. Three distinct classes exist, and vendors rarely label which one they ship.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>What the AI does</th>
+      <th>What it can reach</th>
+      <th>What it changes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Documentation assistant</td>
+      <td>Answers questions, generates SDK code, explains errors from pre-fetched docs</td>
+      <td>Vendor documentation only</td>
+      <td>Developer productivity; nothing inside the platform</td>
+    </tr>
+    <tr>
+      <td>Configuration assistant</td>
+      <td>Drafts queries, validates settings, lints rule configurations</td>
+      <td>Schemas and configuration metadata</td>
+      <td>Setup quality; execution stays manual</td>
+    </tr>
+    <tr>
+      <td>Workflow operator</td>
+      <td>Proposes and orchestrates cleansing and matching runs for human confirmation</td>
+      <td>Workflow controls; never the records</td>
+      <td>Actual matching operations, under approval gates</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>As of mid 2026, most MCP servers published in the matching and entity resolution category sit in the first two classes: useful for the developer writing integration code, inert for the team running matching operations. MatchCore's server is a workflow operator, which is why the approval gate and the data wall matter so much; a documentation assistant needs neither.</p>
+<p>The distinction is easy to test during evaluation. Ask the connected assistant to run a <a href="/resources/data-deduplication-guide">data deduplication</a> pass on a sample file and observe whether anything can actually happen, and what approval stands in the way when it does.</p>
+<h2><strong>How Does This Hold Up in a Regulated Environment?</strong></h2>
+<p>Consider a European property and casualty insurer whose data team maintains 3.4 million records across policy administration, claims, and endorsement history: roughly 200,000 unique policyholders once transactional volume is accounted for. DORA obligations cover its ICT operations and GDPR governs every record it holds. Neither framework tolerates an external model reading policyholder data, so the architecture has to make that impossible rather than merely unlikely.</p>
+<p>In this setup, the insurer's nightly deduplication and weekly vendor matching run as agent-proposed workflows. An operator reviews each proposal and confirms it, the engine executes on-premise, and the connected model works with workflow controls rather than records.</p>
+<p>The approval gate does double duty here. Every proposal, confirmation, and tool call is a logged event, which gives an auditor a complete answer to the question regulated teams raise first about agentic systems: who authorized this change, and what exactly the AI touched.</p>
+<p>For environments where even the control conversation cannot leave the network, the choice of LLM closes the loop. A self-hosted model keeps agent, protocol, and platform inside the same boundary.</p>
+<h2><strong>Conclusion</strong></h2>
+<p>An MCP server for entity resolution and data matching turns a specialist-operated platform into something any team can direct through an agent, without surrendering the two things enterprises cannot surrender: approval over changes and custody of the data. The pattern is young and the vendor field is uneven, so the class of server you evaluate matters more than the checkbox on the feature page.</p>
+<p>MatchCore's implementation draws both lines explicitly. The AI proposes, you confirm, and the model never reaches the records; matching keeps its human owner while losing its operational bottleneck.</p>
+<h2><strong>Frequently Asked Questions</strong></h2>
+<h3><strong>What is an MCP server for entity resolution?</strong></h3>
+<p>An MCP server for entity resolution is an implementation of the open Model Context Protocol that exposes a matching platform's operations as tools an AI assistant can call. It lets an LLM propose and orchestrate cleansing, matching, and resolution workflows while the platform executes them. The class of server determines whether the AI can operate workflows or only answer questions about the product.</p>
+<h3><strong>Can an LLM see my data through an MCP server?</strong></h3>
+<p>Only if the server is designed to expose it, which is why this question belongs in every evaluation. In MatchCore's design the connected model operates workflows but never gets access to the records; execution and data stay inside the platform's on-premise environment.</p>
+<h3><strong>Do agent-driven matching workflows run without human approval?</strong></h3>
+<p>No. In MatchLogic's model the AI proposes and a human confirms: workflows are assembled by the agent but execute only after sign-off. The confirmation step also creates an audit trail of every agent-initiated action.</p>
+<h3><strong>Which LLMs can connect to MatchCore's MCP server?</strong></h3>
+<p>Any LLM of your choice that works with the Model Context Protocol, through clients such as Claude Desktop, Claude Code, or an agent framework. A self-hosted model keeps the entire loop inside your network for isolated environments.</p>
+<h3><strong>What is the difference between a documentation MCP server and a workflow MCP server?</strong></h3>
+<p>A documentation MCP server helps developers by answering questions and generating code from vendor docs; it changes nothing inside the platform. A workflow MCP server operates the platform itself, proposing and sequencing cleansing and matching runs for human confirmation. Most MCP servers in the data matching category today are the first kind.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an MCP server for entity resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An MCP server for entity resolution is an implementation of the open Model Context Protocol that exposes a matching platform's operations as tools an AI assistant can call. It lets an LLM propose and orchestrate cleansing, matching, and resolution workflows while the platform executes them. The class of server determines whether the AI can operate workflows or only answer questions about the product."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an LLM see my data through an MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the server is designed to expose it, which is why this question belongs in every evaluation. In MatchCore's design the connected model operates workflows but never gets access to the records; execution and data stay inside the platform's on-premise environment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do agent-driven matching workflows run without human approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In MatchLogic's model the AI proposes and a human confirms: workflows are assembled by the agent but execute only after sign-off. The confirmation step also creates an audit trail of every agent-initiated action."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which LLMs can connect to MatchCore's MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any LLM of your choice that works with the Model Context Protocol, through clients such as Claude Desktop, Claude Code, or an agent framework. A self-hosted model keeps the entire loop inside your network for isolated environments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a documentation MCP server and a workflow MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A documentation MCP server helps developers by answering questions and generating code from vendor docs; it changes nothing inside the platform. A workflow MCP server operates the platform itself, proposing and sequencing cleansing and matching runs for human confirmation. Most MCP servers in the data matching category today are the first kind."
+      }
+    }
+  ]
+}
+</script></div>

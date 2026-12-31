@@ -1,0 +1,14 @@
+---
+// Article page. One file per article lives in src/content/resources (<slug>.json + <slug>.html).
+import Base from '../../layouts/Base.astro';
+import { getResources } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getResources()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+
+<Base {...post.seo} jsonLd={post.jsonLd}>
+<div class="section subpage-hero-image-section blogs-hero"><div class="w-layout-blockcontainer w-container">{post.heroImage && <img {...post.heroImage} class="subpage-hero-image" />}</div></div><div class="section blog-content-section blogs-body"><div class="container"><p class="text-xl home-hero-heading blogs">{post.title}</p><div class="rich-text-block blogs w-richtext" set:html={post.body} /></div></div>
+</Base>

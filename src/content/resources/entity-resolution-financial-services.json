@@ -1,0 +1,91 @@
+{
+  "title": "Entity Resolution for Financial Services: KYC, AML, and Fraud Detection",
+  "seo": {
+    "title": "Entity Resolution for Financial Services: KYC, AML, and Fraud Detection | MatchLogic",
+    "description": "Learn how entity resolution strengthens KYC, AML, sanctions screening, and fraud detection for banks and financial institutions managing complex customer and counterparty data",
+    "ogTitle": "Entity Resolution for Financial Services: KYC, AML, and Fraud Detection | MatchLogic",
+    "ogDescription": "Learn how entity resolution strengthens KYC, AML, sanctions screening, and fraud detection for banks and financial institutions managing complex customer and counterparty data",
+    "ogImage": "https://matchlogic.io/assets/og/2f-entity-resolution-finance-ce6231.jpg",
+    "ogType": "website",
+    "twitterTitle": "Entity Resolution for Financial Services: KYC, AML, and Fraud Detection | MatchLogic",
+    "twitterDescription": "Learn how entity resolution strengthens KYC, AML, sanctions screening, and fraud detection for banks and financial institutions managing complex customer and counterparty data",
+    "twitterImage": "https://matchlogic.io/assets/og/2f-entity-resolution-finance-ce6231.jpg",
+    "twitterCard": "summary_large_image"
+  },
+  "heroImage": {
+    "loading": "lazy",
+    "alt": "",
+    "src": "/assets/2f-entity-resolution-finance-ce6231.avif",
+    "sizes": "100vw",
+    "srcset": "/assets/2f-entity-resolution-finance-ce6231-p-500.png 500w, /assets/2f-entity-resolution-finance-ce6231-p-800.avif 800w, /assets/2f-entity-resolution-finance-ce6231.avif 1000w"
+  },
+  "card": {
+    "title": "Entity Resolution for Financial Services: KYC, AML, and Fraud Detection",
+    "summary": "Learn how entity resolution strengthens KYC, AML, sanctions screening, and fraud detection for banks and financial institutions managing complex customer and counterparty data",
+    "image": {
+      "src": "/assets/2f-entity-resolution-finance-ce6231.avif",
+      "loading": "lazy",
+      "alt": "",
+      "sizes": "(max-width: 767px) 96vw, (max-width: 991px) 228px, 298px",
+      "srcset": "/assets/2f-entity-resolution-finance-ce6231-p-500.png 500w, /assets/2f-entity-resolution-finance-ce6231-p-800.avif 800w, /assets/2f-entity-resolution-finance-ce6231.avif 1000w"
+    }
+  },
+  "order": 22,
+  "lastModified": "2026-06-25T19:31:08.587Z",
+  "jsonLd": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is data matching and why do enterprises need it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data matching is the process of comparing records across datasets to identify entries that refer to the same real-world entity. Enterprises need it because fragmented records create duplicates that inflate costs, weaken analytics, and create compliance risk. According to Gartner, poor data quality costs organizations an average of $12.9 million per year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between deterministic and probabilistic data matching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deterministic matching compares fields for exact equality and works well when unique identifiers are present. Probabilistic matching assigns weighted scores to field comparisons and calculates overall match probability, making it effective when data is incomplete or inconsistent. Most enterprise implementations use both approaches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is fuzzy matching for enterprise data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With proper threshold tuning, fuzzy matching typically achieves F1 scores between 0.88 and 0.95. Combining fuzzy matching with probabilistic weighting across multiple fields pushes accuracy higher. Accuracy depends on the algorithm, threshold, and input data quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can data matching run on-premise for regulated industries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On-premise data matching platforms process all data within your secured infrastructure, ensuring sensitive records never leave your network. This addresses data residency requirements under HIPAA, GDPR, SOX, and industry-specific mandates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you measure data matching quality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three metrics matter most: Precision (percentage of declared matches that are correct), Recall (percentage of true matches found), and F1 Score (harmonic mean of precision and recall). Enterprise benchmarks target F1 above 0.95."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is blocking in data matching and why is it necessary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Blocking partitions records into subsets sharing a common attribute so the system only compares records within the same block. Without it, 10 million records would require 50 trillion comparisons. Blocking reduces this by 99%+ while preserving high recall."
+          }
+        }
+      ]
+    }
+  ]
+}

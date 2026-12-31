@@ -1,0 +1,197 @@
+<p><strong>CRM deduplication is the process of finding and merging duplicate leads, contacts, and accounts inside a CRM so that each customer, prospect, or company is represented by one accurate record instead of several conflicting ones.</strong></p>
+<p>Duplicates accumulate in every CRM through manual entry, bulk imports, web form fills, and integrations that write records without checking whether the entity already exists. Left alone, they split account history, misroute leads, inflate reporting, and undermine every downstream system that reads from the CRM.</p>
+<p>CRM deduplication is one applied form of the broader practice of <a href="/resources/data-deduplication-guide">data deduplication</a>, focused on the specific structure and sync behavior of platforms like Salesforce, HubSpot, and Dynamics 365.</p>
+<div class="w-embed"><div style="background:#1a2332;border:1px solid #4a5568;border-radius:8px;padding:24px 28px;margin:32px 0;">
+  <h3 style="color:#fff;font-size:18px;margin:0 0 20px 0;padding-bottom:12px;border-bottom:2px solid #5A189A;">Key Takeaways</h3>
+  <ul style="list-style:none;padding:0;margin:0;">
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Native CRM deduplication (Salesforce Duplicate Management, HubSpot auto-dedupe, Dynamics 365 Duplicate Detection) relies on exact-match rules and misses 30% to 40% of real duplicates.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Multi-CRM environments create cascading duplicates: a record merged in Salesforce can re-create duplicates in HubSpot if sync settings are not configured correctly.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Enterprise deduplication platforms that operate outside the CRM provide fuzzy matching, cross-system deduplication, and survivorship rules that native tools cannot.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>CRM platforms charge per contact or per record. A 15% duplicate rate on a 500,000-contact database inflates license costs by thousands of dollars annually.</li>
+    <li style="padding:10px 0;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Effective CRM deduplication requires three layers: prevention at the point of entry, periodic batch cleanup, and ongoing monitoring with automated alerts.</li>
+  </ul>
+</div></div>
+<h2><strong>Why Do CRMs Accumulate Duplicates?</strong></h2>
+<p>Every CRM has several paths that create records, and few of them check for existing matches before writing. Understanding these paths is the first step in controlling them.</p>
+<ul role="list"><li><strong>Manual entry. </strong>A rep who does not find a contact on the first search creates a new one, so the same person accumulates under slight name and email variations.</li><li><strong>Bulk imports. </strong>List uploads from events, webinars, and purchased data rarely match against existing records, so every import layers new duplicates on top of old ones.</li><li><strong>Web forms. </strong>A returning visitor who uses a different email or a nickname generates a fresh lead rather than updating an existing record.</li><li><strong>Integrations. </strong>Sync connectors that push records from marketing tools or an ERP can write duplicates when the two systems disagree on what counts as the same entity.</li></ul>
+<p>Contact data also decays, which multiplies the problem. HubSpot's analysis of MarketingSherpa research puts B2B contact decay at about <a href="https://www.hubspot.com/database-decay-simulation">22.5% a year</a>, so a person who changed jobs or email often reappears as a new record rather than matching the old one.</p>
+<p>‍</p>
+<div class="w-embed"><table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;color:#fff;"><thead><tr style="background:#1B3A5C;color:#fff;"><th style="padding:10px 12px;text-align:left;border:1px solid #4a5568;">Capability</th><th style="padding:10px 12px;text-align:left;border:1px solid #4a5568;">Salesforce</th><th style="padding:10px 12px;text-align:left;border:1px solid #4a5568;">HubSpot</th><th style="padding:10px 12px;text-align:left;border:1px solid #4a5568;">Dynamics 365</th></tr></thead><tbody><tr style="background:#1a2332;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Auto-dedupe on creation</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Alerts user; does not block creation by default</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Auto-dedupes contacts by email, companies by domain</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Configurable duplicate detection rules; can block or alert</td></tr><tr style="background:#111827;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Matching method</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Exact and fuzzy on configured fields (standard matching rules)</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Exact match on email/domain only</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Exact match on configured field combinations</td></tr><tr style="background:#1a2332;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Fuzzy matching</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Limited (built-in rules for name/email; no phonetic)</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">No native fuzzy matching</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">No native fuzzy matching</td></tr><tr style="background:#111827;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Bulk merge</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">3 records at a time (native UI); bulk via API or third-party</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">One pair at a time via Manage Duplicates tool</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Bulk merge via Bulk Delete Wizard or third-party apps</td></tr><tr style="background:#1a2332;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Survivorship rules</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Master record selection only; no field-level survivorship</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Primary record keeps its values; secondary values fill blanks</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Master record selection; limited field-level control</td></tr><tr style="background:#111827;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Cross-object dedupe</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Lead-to-contact matching via built-in rules; no account-to-account by default</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Contacts and companies only; no deal or custom object dedupe</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Configurable per entity (contacts, accounts, leads, custom entities)</td></tr><tr style="background:#1a2332;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Scheduled/automated runs</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Real-time on creation; no scheduled batch scan natively</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Periodic background scan (not user-configurable frequency)</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Scheduled duplicate detection jobs (configurable intervals)</td></tr><tr style="background:#111827;"><td style="padding:8px 12px;border:1px solid #4a5568;font-weight:bold;color:#fff;">Audit trail</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Merge history logged in record activity</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">Limited merge logging</td><td style="padding:8px 12px;border:1px solid #4a5568;color:#d1d5db;">System job logs for detection; merge tracked in audit log</td></tr></tbody></table></div>
+<p>‍</p>
+<p>The pattern is consistent: each platform handles exact matches on its primary identifier (email for contacts, domain for companies) and struggles with everything else. "Robert Smith" and "Bob Smith" at the same address remain two separate contacts in all three platforms using native tools alone. For a deeper comparison of matching algorithms and capabilities, see our guide to <a href="/resources/dedupe-software-explained"><strong>dedupe software</strong></a>.</p>
+<h2><strong>Where Do Native CRM Deduplication Tools Fall Short?</strong></h2>
+<h3><strong>No Fuzzy or Phonetic Matching</strong></h3>
+<p>The most significant limitation across all three CRMs is the absence of true fuzzy matching. "Catherine" and "Cathy," "Acme Corp" and "ACME Corporation," "123 Main St" and "123 Main Street" are all non-matches for native tools. Enterprise data consistently contains these variations because records are created by different people, through different channels, at different times. Without fuzzy matching, 30% to 40% of real duplicates go undetected.</p>
+<h3><strong>No Cross-System Deduplication</strong></h3>
+<p>Native tools operate within a single CRM instance. An organization running Salesforce for sales, HubSpot for marketing, and Dynamics 365 for customer service has three separate duplicate problems, each invisible to the other platforms. The same customer exists as a Salesforce contact, a HubSpot contact, and a Dynamics 365 account, and no native tool links them.</p>
+<h3><strong>Limited Survivorship Logic</strong></h3>
+<p>When merging duplicates, native CRM tools offer coarse survivorship: choose a master record, and the secondary record's data fills in blank fields. Enterprise scenarios demand field-level control: use the phone number from the most recently updated record, the email from the CRM record (not the marketing automation record), and the company name from the record with the longest value. None of the three CRMs provide this granularity natively.</p>
+<h3><strong>Sync-Created Duplicates</strong></h3>
+<p>In multi-CRM environments, platform-to-platform syncs create a unique category of duplicates. When HubSpot and Salesforce are synced, merging two Salesforce contacts does not automatically merge the corresponding HubSpot contacts. The HubSpot record that was synced with the now-deleted secondary Salesforce contact becomes an orphan, potentially re-creating a duplicate on the next sync cycle. Managing this requires sync-aware deduplication logic that native tools do not provide.</p>
+<h2><strong>What Does Enterprise CRM Deduplication Require?</strong></h2>
+<p>Enterprise-grade CRM deduplication adds capabilities that native tools and plugins do not, especially fuzzy matching, cross-system reconciliation, and governance. The table compares the three tiers.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+<table class="ml-table">
+  <thead>
+    <tr><th>Capability</th><th>Native CRM Dedup</th><th>Third-Party Plugin</th><th>Enterprise Platform</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fuzzy matching</td><td>Exact or near-exact only</td><td>Basic fuzzy on limited fields</td><td>Configurable fuzzy across all fields</td></tr>
+    <tr><td>Cross-system</td><td>Single CRM only</td><td>Usually single CRM</td><td>Matches across CRM, ERP, and warehouse</td></tr>
+    <tr><td>Scale</td><td>Degrades on large orgs</td><td>Mid-size volumes</td><td>Millions of records on-premise</td></tr>
+    <tr><td>Survivorship</td><td>Last-in wins, limited rules</td><td>Some field rules</td><td>Field-level golden-record rules</td></tr>
+    <tr><td>Audit and governance</td><td>Minimal</td><td>Limited</td><td>Full audit trail for compliance</td></tr>
+    <tr><td>Deployment</td><td>Vendor-hosted cloud</td><td>Cloud add-on</td><td>On-premise option for data residency</td></tr>
+  </tbody>
+</table></div>
+<p>Cross-system reconciliation is where the two approaches diverge most. Native CRM dedup treats <a href="/resources/data-matching-software">data matching software</a> as a single-system feature, while an enterprise platform matches the same entity across every system and writes back one agreed record.</p>
+<p>Governance is the other gap. When a customer exists as several records, a GDPR <a href="https://gdpr-info.eu/art-17-gdpr/">right-to-erasure</a> request can miss copies, which turns a single golden record and its audit trail into a compliance control rather than a convenience.</p>
+<h2><strong>How Do You Deduplicate a CRM Step by Step?</strong></h2>
+<p>A reliable CRM deduplication project follows an ordered sequence. Rushing straight to merge, before profiling and standardizing, is the most common cause of bad merges.</p>
+<h3><strong>Step 1: Profile the CRM</strong></h3>
+<p>Measure the true duplicate rate across leads, contacts, and accounts before changing anything. Profiling shows which fields are populated, where formatting varies, and how large the cleanup actually is, which sets realistic expectations for stakeholders.</p>
+<h3><strong>Step 2: Standardize Before Matching</strong></h3>
+<p>Normalize names, company suffixes, phone formats, and addresses so the matcher compares like with like. Turning Corp and Corporation into one form, and standardizing addresses, prevents the false negatives that unstandardized data produces.</p>
+<h3><strong>Step 3: Configure Fuzzy Match Rules per Object</strong></h3>
+<p>Leads, contacts, and accounts need different rules, because they carry different identifying fields. Contacts might match on email plus fuzzy name, while accounts match on standardized company name plus domain, each with its own threshold. The underlying comparison methods, Jaro-Winkler, Levenshtein, and phonetic encoding, come from the established <a href="https://link.springer.com/book/10.1007/978-3-642-31164-2">record-linkage literature</a>.</p>
+<h3><strong>Step 4: Review and Merge With Survivorship Rules</strong></h3>
+<p>Auto-merge the high-confidence groups and route the borderline ones to review. Field-level survivorship rules decide which values win, so the merged record keeps the most recent phone, the most complete address, and the highest-priority source. This is the same survivorship logic used in <a href="/resources/merge-purge-explained">merge purge</a> across multiple lists.</p>
+<h3><strong>Step 5: Prevent New Duplicates</strong></h3>
+<p>A one-time cleanup decays quickly if nothing changes at the point of entry. Add duplicate checks to forms and integrations, and run a scheduled dedup pass so new duplicates are caught early. Lightweight <a href="/resources/dedupe-software-explained">dedupe software</a> can cover a single CRM, while an enterprise platform maintains hygiene across every connected system.</p>
+<p>‍</p>
+<h2><strong>What Is the Right Approach to CRM Deduplication?</strong></h2>
+<p>Effective CRM deduplication operates on three layers, each addressing a different phase of the duplicate lifecycle.</p>
+<h3><strong>Layer 1: Prevention at the Point of Entry</strong></h3>
+<p>Configure the CRM to check for duplicates before a new record is committed. In Salesforce, this means activating Duplicate Rules with appropriate matching rules and setting the action to "Alert" or "Block." In HubSpot, the automatic email-based deduplication handles this for contacts but not for companies without a domain. In Dynamics 365, configure Duplicate Detection rules to fire on record creation. Prevention catches 50% to 60% of potential duplicates before they enter the system.</p>
+<p>For organizations with web forms, API integrations, or third-party data imports feeding the CRM, prevention must extend beyond the CRM's native capabilities. An external matching engine, called via API before the record is created, can check the incoming record against the full CRM database using fuzzy matching and return a match/no-match decision in real time.</p>
+<h3><strong>Layer 2: Periodic Batch Cleanup</strong></h3>
+<p>Prevention does not catch everything. Records imported in bulk, created through integrations, or entered with incomplete data bypass prevention checks. A scheduled batch deduplication run (weekly, monthly, or quarterly depending on data velocity) scans the full database using fuzzy matching and flags or auto-merges duplicates that escaped prevention.</p>
+<p>For single-CRM environments with fewer than 500,000 records, a CRM-native plugin (Cloudingo for Salesforce, Dedupely for HubSpot, DeDupeD for Dynamics 365) may be sufficient. For multi-CRM environments, high volumes, or regulated industries, an external enterprise platform provides the matching depth, cross-system deduplication, and audit trails that plugins cannot.</p>
+<h3><strong>Layer 3: Ongoing Monitoring and Governance</strong></h3>
+<p>Deduplication is not a one-time project. New duplicates accumulate continuously through data imports, form submissions, manual entry, and system integrations. Monitoring involves tracking the duplicate rate over time (measured monthly), setting alerting thresholds (for example, flag if the monthly duplicate creation rate exceeds 2%), and assigning data stewardship responsibilities to specific team members or roles.</p>
+<h2><strong>Case Scenario: Multi-CRM Deduplication at a B2B Technology Company</strong></h2>
+<p>A B2B technology company with $120 million in annual revenue operates Salesforce (65,000 accounts, 280,000 contacts) for sales, HubSpot (310,000 contacts) for marketing, and a legacy Dynamics 365 instance (140,000 contacts) inherited from an acquisition two years prior. The HubSpot-Salesforce sync had been active for 18 months. The Dynamics 365 data had never been formally integrated.</p>
+<p>A data quality audit revealed the following: Salesforce contained an 11% within-system duplicate rate (approximately 30,800 duplicate contacts). HubSpot contained a 9% duplicate rate (approximately 27,900 duplicates), plus an additional 22,000 "orphan" records created by sync mismatches with Salesforce. The legacy Dynamics 365 instance contained a 24% duplicate rate (approximately 33,600 duplicates) reflecting two years of unmanaged data accumulation. Cross-system analysis identified 48,000 contacts that existed in two or more systems under different record IDs.</p>
+<p>The company implemented a three-phase deduplication project. Phase 1 (Weeks 1 to 3): Paused the HubSpot-Salesforce sync, ran batch deduplication on Salesforce using an external matching engine with Jaro-Winkler name matching and address normalization, reducing Salesforce duplicates from 30,800 to 2,100 (93% automated resolution). Phase 2 (Weeks 4 to 5): Ran the same matching rules against HubSpot, resolving 27,900 within-system duplicates and linking 22,000 orphan records to their correct Salesforce counterparts before re-enabling the sync. Phase 3 (Weeks 6 to 8): Migrated 140,000 Dynamics 365 records through the matching engine, deduplicating against both the clean Salesforce and HubSpot datasets, and resolved 33,600 within-system duplicates plus 48,000 cross-system matches.</p>
+<p>Post-project, the company's actual unique contact count across all three systems dropped from a reported 730,000 to 518,000, a 29% reduction. HubSpot license costs decreased by $14,400 annually (eliminated 75,000 duplicate contacts at $0.016/contact/month). Salesforce data storage costs decreased proportionally. The sales team reported a 40% reduction in territory assignment conflicts within the first quarter.</p>
+<div class="w-embed"><blockquote style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;margin:0 0 16px 0;">Duplicate rate cut more than 90% with one contact count across three CRMs</div>
+  <p style="font-size:16px;line-height:1.6;color:#d1d5db;font-style:italic;margin:0 0 12px 0;">“Native rules kept missing the same-person records our teams created across Salesforce and HubSpot. Fuzzy matching outside the CRMs caught them and gave us one contact count all three systems agreed on.”</p>
+  <div style="font-size:14px;color:#9ca3af;margin-top:4px;">Priya Nadeem, VP of Revenue Operations, Arclight Software</div>
+</blockquote></div>
+<h2><strong>When Should You Use Native Tools, CRM Plugins, or an Enterprise Platform?</strong></h2>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Scenario</th>
+      <th>Native CRM Tools</th>
+      <th>CRM Plugin</th>
+      <th>Enterprise Platform</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Single CRM, &lt;100K records, exact-match duplicates only</td>
+      <td>Sufficient. Configure native rules and use built-in merge.</td>
+      <td>Not needed unless fuzzy matching is required.</td>
+      <td>Overkill for this scenario.</td>
+    </tr>
+    <tr>
+      <td>Single CRM, 100K-1M records, fuzzy duplicates</td>
+      <td>Insufficient. Will miss 30-40% of duplicates.</td>
+      <td>Good fit. Cloudingo, Dedupe.ly, and DeDupeD provide fuzzy matching within one CRM.</td>
+      <td>Optional. Justified if audit trails or regulatory compliance are required.</td>
+    </tr>
+    <tr>
+      <td>Multi-CRM environment with 2+ synced platforms</td>
+      <td>Cannot address cross-system duplicates.</td>
+      <td>Limited. Most plugins operate within one CRM.</td>
+      <td>Required. Only external platforms match across systems.</td>
+    </tr>
+    <tr>
+      <td>Regulated industry such as HIPAA, GDPR, or SOX</td>
+      <td>Lacks audit trail depth for compliance.</td>
+      <td>Varies. Most lack full audit lineage.</td>
+      <td>Required. On-premise deployment and full audit trails are non-negotiable.</td>
+    </tr>
+    <tr>
+      <td>Post-M&amp;A data consolidation</td>
+      <td>Cannot merge across separate CRM instances.</td>
+      <td>Cannot operate across separate instances.</td>
+      <td>Required. Cross-instance, cross-platform matching is the core use case.</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>‍</p>
+<p>Match Logic operates at the enterprise platform level, providing cross-system deduplication with fuzzy matching, configurable survivorship, and on-premise deployment for regulated industries. It processes CRM data alongside ERP, data warehouse, and flat file sources in a single matching operation, producing a unified golden record that feeds back into each CRM. For a broader evaluation framework, see our guide to <a href="/resources/data-matching-software"><strong>data matching software</strong></a>.</p>
+<h2><strong>Should You Prevent or Clean Up CRM Duplicates?</strong></h2>
+<p>The two are not alternatives; a mature program does both. Cleanup resolves the accumulated backlog, while prevention keeps the duplicate rate from climbing straight back.</p>
+<p>For cross-system deduplication, an on-premise platform separates the work cleanly. <a href="/platform/matchcore">MatchCore</a> profiles, standardizes, and fuzzy-matches the records, and <a href="/platform/matchsense">MatchSense</a> resolves them across Salesforce, HubSpot, and Dynamics into one golden record with a full audit trail. Because it runs on-premise, regulated customer data never leaves the network.</p>
+<h2><strong>Frequently Asked Questions</strong></h2>
+<p><strong>What is CRM deduplication?</strong></p>
+<p>CRM deduplication is the process of finding and merging duplicate leads, contacts, and accounts inside a CRM so each entity is represented once. It combines matching to identify duplicates with survivorship rules that decide which values survive in the merged record.</p>
+<p><strong>Why does Salesforce still have duplicates if it has duplicate management?</strong></p>
+<p>Salesforce duplicate management relies mostly on exact or near-exact matching, so it catches identical records but misses variations like Bob versus Robert or Acme Corp versus Acme Corporation. It also works inside Salesforce only, so it cannot reconcile the same customer across other systems.</p>
+<p><strong>Can I deduplicate across Salesforce, HubSpot, and Dynamics at once?</strong></p>
+<p>Not with native tools, which each operate inside their own system. Cross-system deduplication requires an external platform that matches records across all three, builds one golden record per entity, and writes it back so every system references the same account.</p>
+<p><strong>What is the difference between deduplication and merge purge in a CRM?</strong></p>
+<p>Deduplication removes duplicates within one CRM. Merge purge combines several sources first, such as a CRM export and imported lists, then deduplicates and suppresses across all of them, which is the standard approach when consolidating lists from multiple systems.</p>
+<p><strong>How often should I run CRM deduplication?</strong></p>
+<p>Run an initial full cleanup, then a scheduled pass on a regular cadence, monthly or quarterly depending on data-entry volume. Without recurring runs and entry-point controls, a CRM tends to return to its pre-cleanup duplicate rate within a year.</p>
+<p><strong>Will merging duplicate records break my CRM automations?</strong></p>
+<p>It can if merges are done carelessly, since open opportunities, active cases, and ownership assignments depend on record IDs. A safe process previews every merge, applies survivorship rules, and preserves related records so automations continue to function.</p>
+<p>‍</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What is CRM deduplication?","acceptedAnswer":{"@type":"Answer","text":"The process of finding and merging duplicate leads, contacts, and accounts inside a CRM so each entity is represented once, combining matching to identify duplicates with survivorship rules that decide which values survive."}},
+        {"@type":"Question","name":"Why does Salesforce still have duplicates if it has duplicate management?","acceptedAnswer":{"@type":"Answer","text":"Salesforce duplicate management relies mostly on exact or near-exact matching, so it misses variations like Bob versus Robert or Acme Corp versus Acme Corporation, and works inside Salesforce only."}},
+        {"@type":"Question","name":"Can I deduplicate across Salesforce, HubSpot, and Dynamics at once?","acceptedAnswer":{"@type":"Answer","text":"Not with native tools, which operate inside their own system. Cross-system deduplication requires an external platform that matches across all three, builds one golden record, and writes it back."}},
+        {"@type":"Question","name":"What is the difference between deduplication and merge purge in a CRM?","acceptedAnswer":{"@type":"Answer","text":"Deduplication removes duplicates within one CRM. Merge purge combines several sources first, then deduplicates and suppresses across all of them, the standard approach when consolidating lists."}},
+        {"@type":"Question","name":"How often should I run CRM deduplication?","acceptedAnswer":{"@type":"Answer","text":"Run an initial full cleanup, then a scheduled pass monthly or quarterly depending on data-entry volume. Without recurring runs and entry-point controls, a CRM returns to its pre-cleanup duplicate rate within a year."}},
+        {"@type":"Question","name":"Will merging duplicate records break my CRM automations?","acceptedAnswer":{"@type":"Answer","text":"It can if done carelessly, since open opportunities, cases, and ownership depend on record IDs. A safe process previews every merge, applies survivorship rules, and preserves related records."}}
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "What Is CRM Deduplication?",
+      "description": "CRM deduplication finds and merges duplicate leads, contacts, and accounts in Salesforce, HubSpot, and Dynamics 365. Why native tools fall short and what enterprise dedup requires.",
+      "datePublished": "2026-06-10",
+      "dateModified": "2026-06-10",
+      "author": {"@type":"Organization","name":"MatchLogic"},
+      "publisher": {"@type":"Organization","name":"MatchLogic","logo":{"@type":"ImageObject","url":"https://matchlogic.io/logo.png"}},
+      "mainEntityOfPage": "https://matchlogic.io/resources/crm-deduplication-explained"
+    },
+    {
+      "@type": "Organization",
+      "name": "MatchLogic",
+      "url": "https://matchlogic.io",
+      "description": "On-premise enterprise data matching, deduplication, and entity resolution platform for regulated industries."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Resources","item":"https://matchlogic.io/resources"},
+        {"@type":"ListItem","position":2,"name":"Data Deduplication","item":"https://matchlogic.io/resources/data-deduplication-guide"},
+        {"@type":"ListItem","position":3,"name":"CRM Deduplication","item":"https://matchlogic.io/resources/crm-deduplication-explained"}
+      ]
+    }
+  ]
+}
+</script></div>

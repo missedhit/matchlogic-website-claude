@@ -1,0 +1,40 @@
+{
+  "name": "JA Frate ",
+  "title": "How JA Frate Uncovered $3.4M in Annual Pricing Leakage",
+  "intro": "The carrier's largest customer existed in its systems as 47 separate records. One unified customer master rebuilt how JA Frate prices freight, credits sales, and measures risk.",
+  "stats": [
+    {
+      "value": "$3.4M",
+      "label": "Annual pricing leakage identified"
+    },
+    {
+      "value": "28:1",
+      "label": "Customer records consolidated to unified entities"
+    },
+    {
+      "value": "2 days ",
+      "label": "Profitability review that previously took 10 weeks"
+    },
+    {
+      "value": "47%",
+      "label": "More true customer relationships identified"
+    }
+  ],
+  "seo": {
+    "title": "JA Frate Uncovers $3.4M in Pricing Leakage | MatchLogic",
+    "description": "How JA Frate unified 1.2M freight records into one customer master with MatchLogic, uncovering $3.4M in annual pricing leakage and true account concentration."
+  },
+  "card": {
+    "heading": "JA Frate ",
+    "description": "How JA Frate Uncovered $3.4M in Annual Pricing Leakage",
+    "image": {
+      "src": "/assets/ja-frate-d4d518.svg",
+      "loading": "lazy",
+      "alt": ""
+    },
+    "order": 5
+  },
+  "order": 5,
+  "lastModified": "2026-06-17T19:49:06.377Z",
+  "jsonLd": []
+}

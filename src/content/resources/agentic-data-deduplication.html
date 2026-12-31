@@ -1,0 +1,162 @@
+<p>Agentic data deduplication is the practice of letting an AI agent, connected through the Model Context Protocol, propose and sequence deduplication workflows that a matching platform executes. The agent handles orchestration: choosing cleansing steps, selecting a match definition, and lining up the run; a human confirms before execution, and the model never accesses the records. It turns deduplication from a specialist-operated task into a directed conversation.</p>
+<p>Deduplication earns the first spot in most agent rollouts for a practical reason. It is the most repetitive job in the <a href="/resources/data-deduplication-guide">data deduplication</a> and matching stack, and repetition is what agents absorb best.</p>
+<p>This blog covers how an agent-operated dedupe run works, which decisions must stay human, and what the operating models look like side by side.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <p>The points below cover what agentic deduplication is, why dedupe is the natural first agent workflow, and where the human stays in charge.</p>
+  <ul>
+    <li><strong>Agentic data deduplication means an LLM directs dedupe runs through an MCP server.</strong> The agent proposes and sequences the workflow; the platform executes it.</li>
+    <li><strong>Deduplication is the natural first agentic workflow.</strong> It is recurring, well bounded, and already runs to a defined playbook, which is exactly what agents orchestrate well.</li>
+    <li><strong>The AI proposes, you confirm.</strong> Merge decisions, threshold changes, and survivorship rules stay behind a human approval gate.</li>
+    <li><strong>The model never accesses the records.</strong> Tool calls carry workflow instructions and status while the data stays inside the platform’s on-premise environment.</li>
+    <li><strong>Every agent action is a logged event.</strong> Proposals, confirmations, and tool calls form an audit trail that unattended automation cannot produce.</li>
+  </ul>
+</section></div>
+<h2><strong>What Makes Deduplication the Natural First Agentic Workflow?</strong></h2>
+<p>A production dedupe run follows the same shape every time: prepare the sources, apply cleansing, execute a match definition, review the results, act on the confirmed duplicates. The inputs are known, the outputs are measurable, and the playbook already exists in most teams as a runbook or a scheduler configuration.</p>
+<p>That shape is what makes the work delegable. An agent does not need to invent a <a href="/resources/data-matching-guide">data matching</a> strategy; it needs to map a plain-language request onto an established sequence and adapt the details, such as which sources are in scope this week or which cleansing plan fits a new file.</p>
+<p>The contrast with a fixed scheduler matters here. A scheduler repeats one configuration until someone edits it, while an agent can propose a different configuration when the request or the data changes, and then wait for approval.</p>
+<h2><strong>How Does an Agent-Operated Dedupe Run Work?</strong></h2>
+<p>The sequence has four moves, and the third one is the control point.</p>
+<h3><strong>1. Describe the outcome</strong></h3>
+<p>An operator states the goal: deduplicate this quarter's customer extract against the master, flag cross-system duplicates, hold merges for review. No clicking through the tool and no rule syntax are required at this step.</p>
+<h3><strong>2. The agent proposes the workflow</strong></h3>
+<p>The model maps the request onto the platform's tools and assembles a plan: sources, <a href="/resources/data-cleansing-guide">data cleansing</a> steps, the match definition, and the order of execution. The proposal is explicit enough to review line by line.</p>
+<h3><strong>3. A human confirms</strong></h3>
+<p>The operator approves, edits, or rejects the plan before anything runs. The AI proposes, you confirm; that rule holds for the first run and for every run after it.</p>
+<h3><strong>4. The engine executes and reports</strong></h3>
+<p>The platform runs the confirmed workflow inside its own environment and returns status and result summaries through the protocol. Follow-up proposals, such as a second pass with a tightened threshold, queue behind the same approval gate.</p>
+<h2><strong>Which Decisions Should the Agent Never Make Alone?</strong></h2>
+<p>Three categories stay human regardless of how routine the runs become. Merge and survivorship decisions change records permanently, threshold changes alter what counts as a duplicate across every future run, and match definition changes rewrite the logic of the operation itself.</p>
+<p>The approval gate exists precisely for these. An agent can draft any of them as a proposal, and the person who owns data quality decides whether the change happens.</p>
+<p>This is also the honest answer to the fully unattended alternative. An agent that merges records while nobody watches is efficient right up until an auditor asks who authorized a specific merge, and no one can answer.</p>
+<h2><strong>How Do the Three Operating Models Compare?</strong></h2>
+<p>Most teams run one of three models today. The table separates them on the dimensions that decide cost and control.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Manual operation</th>
+      <th>Scheduled batch</th>
+      <th>Agent-operated</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Who initiates a run</td>
+      <td>A specialist, in the tool</td>
+      <td>A fixed schedule</td>
+      <td>Anyone, in plain language</td>
+    </tr>
+    <tr>
+      <td>Expertise required per run</td>
+      <td>High; tool and rule knowledge</td>
+      <td>None, until the config must change</td>
+      <td>Low; review skills, not rule-writing</td>
+    </tr>
+    <tr>
+      <td>Adaptability to new sources or requests</td>
+      <td>High, but slow</td>
+      <td>Low; requires reconfiguration</td>
+      <td>High; the agent proposes the adjustment</td>
+    </tr>
+    <tr>
+      <td>Approval model</td>
+      <td>Implicit; the operator is the approval</td>
+      <td>None at run time</td>
+      <td>Explicit propose-and-confirm gate</td>
+    </tr>
+    <tr>
+      <td>Audit trail of decisions</td>
+      <td>Partial; lives in tickets and memory</td>
+      <td>Config history only</td>
+      <td>Logged proposals, confirmations, and tool calls</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The models are not exclusive. A common pattern keeps the scheduler for the stable nightly run and adds agent operation for everything that used to interrupt the specialist: ad-hoc requests, new files, and one-off investigations.</p>
+<h2><strong>What Does This Look Like in Practice?</strong></h2>
+<p>Consider an industrial distributor whose systems hold 1.9 million supplier and purchase-history records: roughly 95,000 unique suppliers once transaction and document history is separated from the master. Procurement wants cross-system duplicates surfaced before a vendor consolidation project, and the two people who know the matching tool are committed elsewhere.</p>
+<p>With an agent connected through the platform's MCP server, a procurement analyst describes the goal, reviews the proposed workflow, and confirms it. The engine executes on-premise, and the analyst receives result summaries without the model ever touching a supplier record; the full architecture behind that separation is covered in our guide to the <a href="/resources/mcp-server-entity-resolution">MCP server for entity resolution</a> and data matching.</p>
+<p>The specialist's role shifts rather than disappears. They review the higher-stakes proposals, own threshold and survivorship decisions, and stop being the queue that every routine run waits behind.</p>
+<h2><strong>Conclusion</strong></h2>
+<p>Agentic data deduplication changes who can direct dedupe work, not who controls it. The agent absorbs the orchestration, the platform keeps the execution and the data, and the human keeps every decision that changes records.</p>
+<p>As of mid 2026, that combination is rare in practice: most deduplication tooling offers either manual operation or fixed scheduling. Teams evaluating the agentic model should test the approval gate and the data wall before anything else, because those two boundaries are what make the rest safe.</p>
+<h2><strong>Frequently Asked Questions</strong></h2>
+<h3><strong>What is agentic <code>data </code>deduplication?</strong></h3>
+<p>Agentic data deduplication is the use of an AI agent, connected to a matching platform through the Model Context Protocol, to propose and sequence deduplication workflows. The platform executes each confirmed run inside its own environment, and the model never accesses the records. A human approval stands in front of every execution.</p>
+<h3><strong>Can an LLM merge or delete my records?</strong></h3>
+<p>Not in a propose-and-confirm design. The agent can draft a merge proposal, but execution waits for human sign-off, and survivorship and threshold decisions stay with the person who owns data quality. Systems that let agents change records unattended trade that control away for convenience.</p>
+<h3><strong>Do I need an MCP server to automate deduplication?</strong></h3>
+<p>No. Schedulers have automated fixed dedupe runs for years. An MCP server adds what schedulers lack: plain-language direction, adaptive workflow proposals when sources or requirements change, and an explicit approval step with a logged trail.</p>
+<h3><strong>What does the LLM see during a dedupe run?</strong></h3>
+<p>In a control-plane design, the model works with workflow instructions, identifiers, and status information. The records being deduplicated stay inside the platform's environment, which is what makes the pattern usable on regulated data.</p>
+<h3><strong>Is agentic deduplication safe for regulated data?</strong></h3>
+<p>It can be, if two boundaries hold: a data wall that keeps records away from the model, and an approval gate that keeps a human in front of every change. On-premise execution and logged tool calls complete the picture for frameworks such as GDPR, HIPAA, SOX, and DORA.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is agentic data deduplication?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agentic data deduplication is the use of an AI agent, connected to a matching platform through the Model Context Protocol, to propose and sequence deduplication workflows. The platform executes each confirmed run inside its own environment, and the model never accesses the records. A human approval stands in front of every execution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an LLM merge or delete my records?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in a propose-and-confirm design. The agent can draft a merge proposal, but execution waits for human sign-off, and survivorship and threshold decisions stay with the person who owns data quality. Systems that let agents change records unattended trade that control away for convenience."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an MCP server to automate deduplication?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Schedulers have automated fixed dedupe runs for years. An MCP server adds what schedulers lack: plain-language direction, adaptive workflow proposals when sources or requirements change, and an explicit approval step with a logged trail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the LLM see during a dedupe run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a control-plane design, the model works with workflow instructions, identifiers, and status information. The records being deduplicated stay inside the platform's environment, which is what makes the pattern usable on regulated data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is agentic deduplication safe for regulated data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can be, if two boundaries hold: a data wall that keeps records away from the model, and an approval gate that keeps a human in front of every change. On-premise execution and logged tool calls complete the picture for frameworks such as GDPR, HIPAA, SOX, and DORA."
+      }
+    }
+  ]
+}
+</script></div>

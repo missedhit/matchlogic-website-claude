@@ -1,0 +1,275 @@
+<p><strong>Fuzzy matching in SQL means comparing strings by similarity rather than exact equality, so that "Jon Smith" and "John Smith" can be treated as the same record.</strong></p>
+<p>As of 2025 you can do this with native functions in several engines, most recently SQL Server 2025, without writing your own algorithm. It is a specific form of <a href="/resources/fuzzy-matching-techniques">fuzzy matching </a>applied inside the database, and it is genuinely useful for small jobs.</p>
+<p>The question is not whether SQL can fuzzy match. It can. The question is what happens when the row counts grow, because every one of these functions compares strings pairwise, and pairwise cost grows with the square of the table size.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <p>The points below cover what SQL can do, where it is strong, and where it stops.</p>
+
+  <ul>
+    <li><strong>SQL Server 2025 adds native fuzzy matching functions.</strong> These include EDIT_DISTANCE, EDIT_DISTANCE_SIMILARITY, JARO_WINKLER_DISTANCE, and JARO_WINKLER_SIMILARITY. They are currently in preview and must be enabled with a database-scoped configuration.</li>
+
+    <li><strong>SQL Server fuzzy functions do not yet honor collation.</strong> They behave case-sensitively regardless of your database collation, so normalize case before comparing values.</li>
+
+    <li><strong>PostgreSQL has the strongest native indexing story.</strong> It has offered fuzzy matching for years through fuzzystrmatch, including Levenshtein, SOUNDEX, and metaphone. It also supports pg_trgm with GIN or GiST indexes, which the other engines here do not.</li>
+
+    <li><strong>Pairwise matching becomes expensive fast.</strong> Every native fuzzy function compares strings pair by pair, so a naive self-join on 1 million rows implies about 500 billion comparisons. At 10 million rows, that rises to about 50 trillion.</li>
+
+    <li><strong>Blocking is what makes SQL fuzzy matching practical.</strong> Comparing only records that share a key, such as a ZIP code or name prefix, keeps the workload manageable. Without blocking, the work grows with the square of the row count.</li>
+
+    <li><strong>SQL can score similarity, but it cannot manage the full matching workflow.</strong> Survivorship, golden records, confidence tiers, and audit trails require a dedicated matching engine.</li>
+  </ul>
+</section></div>
+<h2><strong>Can you do fuzzy matching in SQL?</strong></h2>
+<p>Yes. SQL Server 2025 added four native fuzzy string functions (EDIT_DISTANCE, EDIT_DISTANCE_SIMILARITY, JARO_WINKLER_DISTANCE, and JARO_WINKLER_SIMILARITY), PostgreSQL offers fuzzystrmatch and pg_trgm, and most other dialects expose SOUNDEX or an edit-distance function. All of them compare strings pairwise, so a naive self-join on one million rows implies roughly 500 billion comparisons, which is why production matching relies on blocking or a dedicated engine.</p>
+<p>The functions are new in SQL Server and long-established in PostgreSQL, but the constraint is the same everywhere. A fuzzy function tells you how similar two strings are; it does not decide which records to compare, and comparing every pair is what gets expensive.</p>
+<p>Two shapes of the problem show up in practice. Deduplicating one table means matching it against itself, a self-join, which is the expensive case. Matching two separate tables, an incoming file against a master, is a cross-join bounded by the product of the two row counts rather than the square of one; it also grows fast, and both are why the naive version stops working.</p>
+<h2><strong>Native fuzzy matching in SQL Server 2025</strong></h2>
+<p>SQL Server 2025 is the first release with fuzzy string functions built into T-SQL, so you no longer need a CLR assembly or a hand-written UDF for basic similarity. There are four functions, split into two families.</p>
+<p>EDIT_DISTANCE returns the number of single-character edits (insert, delete, substitute) needed to turn one string into another, and EDIT_DISTANCE_SIMILARITY returns a 0 to 100 score derived from that distance. JARO_WINKLER_DISTANCE and JARO_WINKLER_SIMILARITY use the Jaro-Winkler algorithm, which weights matching prefixes more heavily and suits short strings like personal names; JARO_WINKLER_SIMILARITY returns a score from 0 to 1.</p>
+<p>Choosing between the two families is a practical decision. Edit distance is the better default for general strings, product codes, and SKUs, where any character can differ. Jaro-Winkler is the better default for short personal and company names, where a shared prefix is meaningful and a transposition is common. Running both and comparing scores is a reasonable way to calibrate thresholds on your own data.</p>
+<p>Two honest details that most tutorials skip. First, these functions are in preview at release and must be turned on with a database-scoped configuration, and they are tied to compatibility level 170. Second, they do not currently honor collation semantics, which means they are effectively case-sensitive no matter what your database collation says, so you should normalize case before comparing.</p>
+<div class="w-embed"><div style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;margin:0 0 16px 0;">SQL Server 2025 example</div>
+  <pre style="background:#111827;color:#d1d5db;font-size:14px;line-height:1.6;padding:18px 20px;border-radius:6px;overflow-x:auto;margin:0;font-family:Consolas,Monaco,&quot;Courier New&quot;,monospace;"><code>-- SQL Server 2025
+-- Functions in preview; enable via a database-scoped configuration
+
+SELECT 
+  JARO_WINKLER_SIMILARITY('Jon Smith','John Smith') AS jw,  -- 0 to 1
+  EDIT_DISTANCE('Jon Smith','John Smith') AS ed;            -- edit count
+
+-- Collation caveat:
+-- These functions are case-sensitive regardless of collation,
+-- so normalize case first.
+
+SELECT 
+  JARO_WINKLER_SIMILARITY(
+    UPPER('acme corp'), 
+    UPPER('ACME CORP')
+  ) AS jw;</code></pre>
+</div></div>
+<p>Microsoft has stated this collation behavior may change once collation support is added, so a query that relies on the current case-sensitivity could return different results after a later update. That is a reason to pin the behavior you depend on rather than assume it is stable.</p>
+<p>There is also a performance ceiling built into how these functions run. You call them in a WHERE clause or a join predicate, and because the result is computed per pair at query time, the optimizer cannot use an index on it. Every candidate pair is scanned. That is fine for a lookup against a small reference table, and it is the root of the scaling problem once both sides of the join are large.</p>
+<h2><strong>Fuzzy matching in PostgreSQL</strong></h2>
+<p>PostgreSQL has supported fuzzy matching for years through two extensions. fuzzystrmatch provides levenshtein, soundex, metaphone, and dmetaphone. pg_trgm provides trigram similarity through the similarity function and the percent operator.</p>
+<p>The feature that sets Postgres apart is indexing. A trigram GIN or GiST index lets a similarity filter use an index instead of scanning every row, which none of the other engines covered here offer for approximate matching. That does not remove the pairwise problem, but it makes candidate lookup far cheaper than a full scan.</p>
+<div class="w-embed"><div style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;margin:0 0 16px 0;">PostgreSQL trigram similarity example</div>
+  <pre style="background:#111827;color:#d1d5db;font-size:14px;line-height:1.6;padding:18px 20px;border-radius:6px;overflow-x:auto;margin:0;font-family:Consolas,Monaco,&quot;Courier New&quot;,monospace;"><code>-- PostgreSQL: trigram similarity with an index
+-- This is the scaling advantage.
+
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+CREATE INDEX idx_name_trgm 
+ON customers 
+USING gin (name gin_trgm_ops);
+
+SELECT 
+  a.id, 
+  b.id, 
+  similarity(a.name, b.name) AS sim
+FROM customers a
+JOIN customers b 
+  ON a.id &lt; b.id
+WHERE a.name % b.name;  -- The % operator can use the trigram index</code></pre>
+</div></div>
+<p>Two details matter when you use pg_trgm in production. The percent operator compares against a session threshold, pg_trgm.similarity_threshold, which defaults to 0.3, so set it to the value your data needs before relying on the operator. word_similarity is the variant to reach for when you are matching a short string inside a longer one, such as a company name embedded in a full legal name.</p>
+<p>The index accelerates finding candidates for one record. It does not change the arithmetic of comparing every record against every other record, which is the next problem.</p>
+<h2><strong>Fuzzy matching across other SQL dialects</strong></h2>
+<p>Native support varies widely. Oracle and Snowflake ship strong functions, MySQL ships almost nothing beyond SOUNDEX, and BigQuery covers edit distance but not Jaro-Winkler. The table below summarizes where each capability lives.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Engine</th>
+      <th>Edit distance</th>
+      <th>Jaro-Winkler</th>
+      <th>Phonetic</th>
+      <th>Indexable similarity</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SQL Server 2025</td>
+      <td>EDIT_DISTANCE</td>
+      <td>JARO_WINKLER_SIMILARITY</td>
+      <td>SOUNDEX, DIFFERENCE</td>
+      <td>No</td>
+      <td>Functions in preview; enable via a database-scoped config</td>
+    </tr>
+    <tr>
+      <td>PostgreSQL</td>
+      <td>levenshtein (fuzzystrmatch)</td>
+      <td>Extension or UDF</td>
+      <td>soundex, metaphone, dmetaphone</td>
+      <td>Yes (pg_trgm GIN or GiST)</td>
+      <td>Only engine here with an index for similarity</td>
+    </tr>
+    <tr>
+      <td>Oracle</td>
+      <td>UTL_MATCH.EDIT_DISTANCE</td>
+      <td>UTL_MATCH.JARO_WINKLER_SIMILARITY</td>
+      <td>SOUNDEX</td>
+      <td>No</td>
+      <td>Native UTL_MATCH package</td>
+    </tr>
+    <tr>
+      <td>Snowflake</td>
+      <td>EDITDISTANCE</td>
+      <td>JAROWINKLER_SIMILARITY</td>
+      <td>SOUNDEX</td>
+      <td>No</td>
+      <td>Good native coverage</td>
+    </tr>
+    <tr>
+      <td>MySQL</td>
+      <td>UDF required</td>
+      <td>UDF required</td>
+      <td>SOUNDEX</td>
+      <td>No</td>
+      <td>Weakest native support</td>
+    </tr>
+    <tr>
+      <td>BigQuery</td>
+      <td>EDIT_DISTANCE</td>
+      <td>UDF required</td>
+      <td>SOUNDEX</td>
+      <td>No</td>
+      <td>No native Jaro-Winkler</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Function names and availability shift between versions, so treat this as a starting map rather than a permanent one. The companion query set (linked at the end) has a runnable statement for each engine, which should be checked on the target version before it goes into production.</p>
+<h2><strong>SOUNDEX and phonetic matching</strong></h2>
+<p>SOUNDEX encodes a word by how it sounds, reducing it to a letter and three digits, so names that sound alike collapse to the same code. It is the one fuzzy technique available in almost every dialect, which is why people reach for it, and it is also the most misunderstood.</p>
+<p>Consider three surnames. Smith and Smyth both encode to S530, so SOUNDEX treats them as a match, which is the behavior you want. Schmidt encodes to S253, a different code, so SOUNDEX does not match it to Smith even though a human might consider them related.</p>
+<p>SQL Server pairs SOUNDEX with DIFFERENCE, which returns a 0 to 4 score for how close two SOUNDEX codes are, where 4 means the codes are identical. It is a blunt instrument, because it inherits every weakness of SOUNDEX. For non-English names, the double metaphone functions in Postgres (dmetaphone and dmetaphone_alt) handle more variation, though they remain phonetic approximations rather than match decisions.</p>
+<div class="w-embed"><div style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;margin:0 0 16px 0;">SQL SOUNDEX example</div>
+  <pre style="background:#111827;color:#d1d5db;font-size:14px;line-height:1.6;padding:18px 20px;border-radius:6px;overflow-x:auto;margin:0;font-family:Consolas,Monaco,&quot;Courier New&quot;,monospace;"><code>SELECT 
+  SOUNDEX('Smith'), 
+  SOUNDEX('Smyth'), 
+  SOUNDEX('Schmidt');
+
+-- Smith   -&gt; S530
+-- Smyth   -&gt; S530  matches Smith
+-- Schmidt -&gt; S253  does not match Smith</code></pre>
+</div></div>
+<p>That pattern is the lesson. SOUNDEX is English-centric, ignores vowels, and produces both false matches (unrelated names that share a code) and false negatives (real variants that diverge). It works well as a blocking key to narrow candidates, and poorly as the final decision about whether two records are the same.</p>
+<h2><strong>Why SQL fuzzy matching does not scale</strong></h2>
+<p>A fuzzy function compares two strings. Matching a table against itself means comparing every record with every other record, which is n(n-1)/2 pairs for n rows. That figure grows with the square of the row count, so each tenfold increase in rows is a hundredfold increase in work.</p>
+<p>The table below shows the pairwise comparison count at several row counts, with an illustrative time column that assumes one million comparisons per second on a single thread. Real throughput varies with hardware, function, and string length, so read the time column as an order of magnitude, not a promise. This complexity math is the core argument for <a href="/resources/data-matching-guide">data matching</a> that does not brute-force every pair.</p>
+<p>‍</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Rows (n)</th>
+      <th>Pairwise comparisons, n(n-1)/2</th>
+      <th>Time at 1M comparisons/sec (illustrative)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10,000</td>
+      <td>About 50 million</td>
+      <td>About 50 seconds</td>
+    </tr>
+    <tr>
+      <td>100,000</td>
+      <td>About 5 billion</td>
+      <td>About 1.4 hours</td>
+    </tr>
+    <tr>
+      <td>1,000,000</td>
+      <td>About 500 billion</td>
+      <td>About 5.8 days</td>
+    </tr>
+    <tr>
+      <td>10,000,000</td>
+      <td>About 50 trillion</td>
+      <td>About 1.6 years</td>
+    </tr>
+    <tr>
+      <td>100,000,000</td>
+      <td>About 5 quadrillion</td>
+      <td>About 158 years</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The pattern is unforgiving. A job that finishes in seconds at ten thousand rows takes days at a million and years at ten million. Somewhere in the low hundreds of thousands of rows, a naive self-join stops being a query you run and becomes a query you wait on, which is why the next section exists.</p>
+<p>Hardware does not rescue this. Doubling cores or moving to a bigger box buys a constant factor, while the problem grows with the square of the row count. Ten times the cores is one order of magnitude; ten times the rows is two. The gap widens as the data grows, which is why the fix is fewer comparisons through blocking, not more compute thrown at all of them.</p>
+<h2><strong>Blocking: how to make it tractable</strong></h2>
+<p>Blocking is the standard record-linkage technique for cutting the comparison count. Instead of comparing every pair, you partition records into blocks that share a key, such as a ZIP code, the first three letters of a surname, or a SOUNDEX code, and you compare only records inside the same block.</p>
+<p>The effect is large. Splitting one million rows into 5,000 blocks of roughly 200 records each drops the comparison count from about 500 billion to about 100 million, a reduction of several thousand times. The comparisons that remain are the ones most likely to be real matches, because the block key already forced some agreement.</p>
+<p>A concrete two-pass setup makes the multi-pass idea clear. Pass one blocks on the first three characters of the surname and compares within each block. Pass two blocks on the SOUNDEX code of the surname and compares again, then you union the candidate pairs from both passes. A record with a typo in its first three characters is still caught in pass two if it sounds the same, which is the reason to run more than one key.</p>
+<p>Blocking has one cost: a record whose block key contains a typo lands in the wrong block and its true match is never compared. Production systems handle this by blocking on several different keys across multiple passes, so a record has more than one chance to meet its match. That multi-pass logic is straightforward to describe and tedious to maintain by hand in SQL.</p>
+<h2><strong>What SQL fuzzy matching cannot give you</strong></h2>
+<p>Scoring string similarity is one step of a matching program, not the whole of it. Once you move from finding similar pairs to producing a clean, trustworthy set of unified records, several requirements appear that a fuzzy function does not address.</p>
+<ul role="list"><li>Clustering and transitive closure: if record A matches B and B matches C, grouping A, B, and C into one entity. A pairwise query returns pairs, not groups.</li><li>Survivorship and golden records: deciding which value wins when a group is merged, and producing one canonical record per entity.</li><li>Confidence tiers and review: routing the ambiguous band to a human instead of forcing every pair through a single hard threshold.</li><li>Cross-column matching: comparing a value in one field against a differently named field in another source, which a same-column function cannot express.</li><li>Auditability: showing an examiner or auditor why two records were merged, with the rule and the score that produced the decision.</li></ul>
+<p>This is the line where teams move from SQL to a matching engine. MatchLogic’s MatchCore runs the same fuzzy comparison (Jaro-Winkler, Levenshtein, phonetic, plus proprietary logic) under transparent, configurable rules, and it adds the clustering, survivorship, confidence tiers, and audit trail a query cannot. For <a href="/resources/entity-resolution-guide">entity resolution</a>, where records must be unified into a single identity across systems, MatchSense handles the grouping and canonicalization that SQL cannot express.</p>
+<p>Because MatchLogic runs on-premise, the data and the matching both stay inside your environment, which matters when the records are regulated. The practical result is that the work you would otherwise script as a growing pile of self-joins and <a href="/resources/dedupe-software-explained">dedupe software</a> queries becomes a configured, reviewable process with a record of every decision.</p>
+<h2><strong>When to keep fuzzy matching in SQL, and when to move off it</strong></h2>
+<p>SQL fuzzy matching is the right tool for a real set of jobs, and the wrong tool past a clear line. The checklist below is a quick way to decide which side you are on.</p>
+<h3><strong>Keep it in SQL when</strong></h3>
+<ul role="list"><li>The job is one-time or ad hoc, not a recurring production process.</li><li>The data is under roughly 100,000 rows, or you can block it down to that scale per pass.</li><li>You are matching on a single field, with no weighting across fields.</li><li>Both datasets already live in one database, and you have no audit requirement.</li></ul>
+<h3><strong>Move off SQL when</strong></h3>
+<ul role="list"><li>Matching is recurring, feeds a production system, or runs across millions of rows.</li><li>You need weighted matching across several fields and confidence tiers, not a single threshold.</li><li>You need survivorship, golden records, cross-column matching, or an audit trail.</li><li>You are matching across systems or databases, or the data is regulated and must stay on-premise.</li></ul>
+<div class="w-embed"><blockquote style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;margin:0 0 16px 0;">Cut a two-day SQL job to under an hour with real blocking and auditability</div>
+  <p style="font-size:16px;line-height:1.6;color:#d1d5db;font-style:italic;margin:0 0 12px 0;">“Our nightly Levenshtein self-join was taking most of a weekend. Moving the match to an engine with real blocking brought it under an hour, and gave us an audit trail we never had.”</p>
+  <div style="font-size:14px;color:#9ca3af;margin-top:4px;">Lena Ostrowski, Data Engineering Lead, Cascade Freight Systems</div>
+</blockquote></div>
+<h2><strong>Making the call on SQL fuzzy matching</strong></h2>
+<p>SQL fuzzy matching is a legitimate technique with a hard ceiling, and knowing where the ceiling sits is more useful than knowing every function name. Native functions now exist in most major engines, and for one-time work under roughly a hundred thousand rows they are the fastest path to an answer.</p>
+<p>The ceiling is arithmetic rather than a limitation of any particular database. Pairwise comparison grows with the square of the row count, so the decision is not which function to use but whether you can reduce the number of comparisons enough for the job to finish. Blocking is the answer inside SQL, and it is also the point where the maintenance burden starts to exceed the value of staying in SQL.</p>
+<p>Before optimizing a query further, run the comparison count for your actual row counts. If the number lands in the billions and the job is recurring, the useful next step is scoping a matching engine rather than tuning the join.</p>
+<h2><strong>Frequently asked questions</strong></h2>
+<h3><strong>Does SQL Server have a built-in fuzzy match function?</strong></h3>
+<p>Yes. SQL Server 2025 added four native fuzzy functions: EDIT_DISTANCE, EDIT_DISTANCE_SIMILARITY, JARO_WINKLER_DISTANCE, and JARO_WINKLER_SIMILARITY. They are in preview, must be enabled with a database-scoped configuration, and do not yet honor collation, so they behave case-sensitively. Earlier versions have only SOUNDEX and DIFFERENCE.</p>
+<h3><strong>How do I do a Levenshtein join in Postgres?</strong></h3>
+<p>Enable the fuzzystrmatch extension and call levenshtein(a.name, b.name) in the join or WHERE clause. A full self-join does not scale, so in practice you filter candidates first with pg_trgm and a GIN or GiST trigram index, then compute Levenshtein only on the survivors.</p>
+<h3><strong>Is SOUNDEX good enough for name matching?</strong></h3>
+<p>Not on its own. SOUNDEX is a crude English-phonetic code that ignores vowels, so it both misses real variants (Schmidt and Smith get different codes) and over-groups unrelated names that share a code. Use it as a blocking key to reduce candidate pairs, not as the final match decision.</p>
+<h3><strong>How many records can SQL fuzzy match before it becomes impractical?</strong></h3>
+<p>A naive self-join compares n(n-1)/2 pairs, so cost grows with the square of the row count. Around 100,000 rows a self-join is already billions of comparisons and takes hours; at one million rows it is roughly 500 billion comparisons. Past low hundreds of thousands of rows you need blocking or a dedicated engine.</p>
+<h3><strong>What is blocking in record linkage?</strong></h3>
+<p>Blocking partitions records into groups that share a key, such as a ZIP code or the first three letters of a surname, and compares only records within the same group. It cuts comparisons from the square of the row count toward linear, at the cost of missing matches that disagree on the block key, which is why production systems block on several keys across passes.</p>
+<h3><strong>Can you fuzzy match across two databases in SQL?</strong></h3>
+<p>Not directly. Fuzzy functions operate within one database, so cross-database or cross-server matching requires linked servers, a federated query, or copying both datasets into one place first. This is one of the points where teams move the match out of SQL and into an engine or ETL layer that reads from multiple sources.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Does SQL Server have a built-in fuzzy match function?","acceptedAnswer":{"@type":"Answer","text":"Yes. SQL Server 2025 added four native fuzzy functions: EDIT_DISTANCE, EDIT_DISTANCE_SIMILARITY, JARO_WINKLER_DISTANCE, and JARO_WINKLER_SIMILARITY. They are in preview, must be enabled with a database-scoped configuration, and do not yet honor collation, so they behave case-sensitively. Earlier SQL Server versions have only SOUNDEX and DIFFERENCE."}},
+    {"@type":"Question","name":"How do I do a Levenshtein join in Postgres?","acceptedAnswer":{"@type":"Answer","text":"Enable the fuzzystrmatch extension and call levenshtein(a.name, b.name) in the join or WHERE clause. A full self-join does not scale, so in practice you filter candidates first with pg_trgm and a GIN or GiST trigram index, then compute Levenshtein only on the survivors."}},
+    {"@type":"Question","name":"Is SOUNDEX good enough for name matching?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. SOUNDEX is a crude English-phonetic code that ignores vowels, so it both misses real variants (Schmidt and Smith get different codes) and over-groups unrelated names that share a code. Use it as a blocking key to reduce candidate pairs, not as the final match decision."}},
+    {"@type":"Question","name":"How many records can SQL fuzzy match before it becomes impractical?","acceptedAnswer":{"@type":"Answer","text":"A naive self-join compares n(n-1)/2 pairs, so cost grows with the square of the row count. Around 100,000 rows a self-join is already billions of comparisons and takes hours; at one million rows it is roughly 500 billion comparisons. Past low hundreds of thousands of rows you need blocking or a dedicated engine."}},
+    {"@type":"Question","name":"What is blocking in record linkage?","acceptedAnswer":{"@type":"Answer","text":"Blocking partitions records into groups that share a key, such as a ZIP code or the first three letters of a surname, and compares only records within the same group. It cuts comparisons from the square of the row count toward linear, at the cost of missing matches that disagree on the block key, which is why production systems block on several keys across passes."}},
+    {"@type":"Question","name":"Can you fuzzy match across two databases in SQL?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Fuzzy functions operate within one database, so cross-database or cross-server matching requires linked servers, a federated query, or copying both datasets into one place first. This is one of the points where teams move the match out of SQL and into an engine or ETL layer that reads from multiple sources."}}
+  ]
+}
+</script></div>
