@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:links": "node tools/check-links.mjs",
-    "visual:diff": "node tools/visual-diff.mjs"
+    "visual:diff": "node tools/visual-diff.mjs",
+    "optimize:svg": "node tools/optimize-svg.mjs"
   },
   "engines": {
     "node": ">=20"
