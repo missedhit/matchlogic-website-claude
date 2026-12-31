@@ -31,7 +31,7 @@ Under Settings, Variables and secrets, separately for **Production** and **Previ
 
 | Name | Now | What it does |
 | --- | --- | --- |
-| `LEADS_NOTIFY_TO` | two addresses | Who is emailed about a new lead and may sign in to `/leads`. Comma separated. See [leads.md](leads.md). |
+| `LEADS_NOTIFY_TO` | one address | Who is emailed about a new lead and may sign in to `/leads`. Comma separated. See [leads.md](leads.md). |
 | `LEADS_ADMINS` | not set | Optional. If set, only these addresses may sign in to `/leads`. |
 | `PUBLIC_TRACKING` | `off` | `off` builds without analytics, chat and cookie scripts. **Remove it from Production when the real domain goes live**, keep it on Preview. |
 | `PUBLIC_ENHANCE` | not set | `off` builds the pages exactly as they were on Webflow. |
@@ -51,7 +51,6 @@ Names starting with `PUBLIC_` are read while building, so a change needs a new d
 
 ## Before the domain is switched
 
-- [ ] **Recipients.** Confirm who should get lead emails, and that each address has been verified (see leads.md).
 - [ ] **Redirects.** `public/_redirects` holds the 7 redirects the Webflow site answered with, found by probing 143 likely addresses, plus 15 new ones for addresses that returned 404. Webflow's own list (Site settings, Publishing, 301 redirects) could not be read from outside. Export it and add anything that is missing.
 - [ ] **Font licence.** Agrandir is a paid typeface. On Webflow it was served from Webflow's CDN; here the same files are served from `/fonts/`. Confirm the licence covers self-hosting.
 - [ ] **Decide the open questions** in [improvements.md](improvements.md#needs-your-decision), above all the `noindex` on the seven feature pages.
