@@ -12,6 +12,12 @@ export const site = {
  * PUBLIC_TRACKING=off (set that on the Cloudflare Pages *Preview* environment so preview deployments
  * do not send hits to the production analytics, ads and chat accounts).
  */
+/**
+ * Design improvements made on top of the Webflow original (testimonials, artwork depth).
+ * Build with PUBLIC_ENHANCE=off to get the page exactly as it was, for comparison.
+ */
+export const enhancements = import.meta.env.PUBLIC_ENHANCE !== "off";
+
 const on = !import.meta.env.DEV && import.meta.env.PUBLIC_TRACKING !== 'off';
 
 /** Set an id to '' (or enabled to false) to stop loading that integration. */

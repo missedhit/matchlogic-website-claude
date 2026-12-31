@@ -1,0 +1,515 @@
+/*
+ * Design improvements made on top of the Webflow original.
+ * Everything here either styles markup that only exists when enhancements are on
+ * (the tm- classes) or is scoped under html.enh, so a build with PUBLIC_ENHANCE=off
+ * is untouched by this file. docs/improvements.md explains each block.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Testimonials on the home page: a stacked deck of cards               */
+/* ------------------------------------------------------------------ */
+
+.tm.section.testimonial {
+  min-height: 0;
+}
+
+.tm .heading-94 {
+  margin-bottom: 48px;
+}
+
+.tm-stage {
+  width: 100%;
+}
+
+.tm-deck {
+  display: grid;
+  margin: 0;
+  padding: 0 0 30px;
+  list-style: none;
+  touch-action: pan-y;
+}
+
+.tm-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 0.8, 0.24, 1),
+    filter 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.tm-slide[data-pos='0'] {
+  z-index: 3;
+}
+
+.tm-slide[data-pos='1'] {
+  z-index: 2;
+  filter: brightness(0.6);
+  transform: translateY(15px) scale(0.955);
+}
+
+.tm-slide[data-pos='2'] {
+  z-index: 1;
+  filter: brightness(0.36);
+  transform: translateY(30px) scale(0.91);
+}
+
+.tm-slide[data-pos='1'] .tm-card {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tm-slide[data-pos='2'] .tm-card {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.tm-slide[data-pos='x'] {
+  z-index: 0;
+  opacity: 0;
+  transform: translateY(30px) scale(0.91);
+}
+
+/* without JavaScript the quotes are simply listed one under the other */
+.tm-deck:not([data-ready]) {
+  row-gap: 16px;
+  padding-bottom: 0;
+}
+
+.tm-deck:not([data-ready]) .tm-slide {
+  grid-area: auto;
+}
+
+.tm-deck:not([data-ready]) ~ .tm-controls .tm-arrows,
+.tm-deck:not([data-ready]) ~ .tm-controls .tm-progress {
+  display: none;
+}
+
+.tm-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'quote stat'
+    'by    stat';
+  gap: 40px 48px;
+  width: 100%;
+  min-height: 310px;
+  margin: 0;
+  padding: 44px 48px 40px;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(140, 82, 255, 0.26) 0%, rgba(140, 82, 255, 0) 55%),
+    linear-gradient(155deg, #241c30 0%, #1b1a1d 48%, #151516 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 28px 50px -22px rgba(0, 0, 0, 0.85),
+    0 0 90px -34px rgba(193, 137, 248, 0.45);
+}
+
+.tm-quote {
+  grid-area: quote;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.tm-mark {
+  display: block;
+  width: 34px;
+  height: 26px;
+  margin-bottom: 22px;
+  fill: #c189f8;
+}
+
+.tm-quote p {
+  margin: 0;
+  max-width: 34em;
+  font-size: 24px;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.tm-by {
+  grid-area: by;
+  display: flex;
+  align-items: center;
+  align-self: end;
+  gap: 14px;
+  margin: 0;
+  text-align: left;
+}
+
+.tm-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(140deg, #c189f8 0%, #7b2cbf 55%, #5a189a 100%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px -6px rgba(193, 137, 248, 0.7);
+}
+
+.tm-person {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tm-name {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.tm-role {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tm-stat {
+  grid-area: stat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 190px;
+  margin: 0;
+  padding-left: 48px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tm-stat-value {
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1;
+  color: #e9d8fd;
+  background: linear-gradient(180deg, #fff 18%, #c9a0fb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 22px rgba(160, 100, 255, 0.35));
+}
+
+.tm-stat-label {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 14px;
+}
+
+.tm-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.tm-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tm-arrow svg,
+.tm-more svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .tm-arrow:hover {
+    color: #2a1640;
+    background-color: #c189f8;
+    border-color: #c189f8;
+  }
+}
+
+.tm-arrow:active {
+  transform: scale(0.94);
+}
+
+.tm-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tm-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tm-count b {
+  font-weight: 400;
+  color: #fff;
+}
+
+.tm-bars {
+  display: flex;
+}
+
+/* the visible bar is 2px high; the button around it stays 24px high so it is easy to hit */
+.tm-bar {
+  width: 32px;
+  height: 24px;
+  padding: 0 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: width 0.4s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.tm-bar::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.26);
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+.tm-bar:hover::before {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.tm-bar[aria-current='true'] {
+  width: 52px;
+}
+
+.tm-bar[aria-current='true']::before {
+  background-color: #c189f8;
+}
+
+.tm-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #d9b8fb;
+  text-decoration: none;
+}
+
+.tm-more svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.tm-more:hover {
+  color: #fff;
+}
+
+.tm-more:hover svg {
+  transform: translateX(3px);
+}
+
+.tm-arrow:focus-visible,
+.tm-bar:focus-visible,
+.tm-more:focus-visible {
+  outline: 2px solid #c189f8;
+  outline-offset: 3px;
+}
+
+.tm-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  /* keeps the deck clear of the white shape in the section background */
+  .tm-stage {
+    width: 76.5%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .tm-quote p {
+    font-size: 26px;
+  }
+
+  .tm-stat-value {
+    font-size: 78px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .tm-card {
+    min-height: 360px;
+    padding: 56px 60px 52px;
+  }
+
+  .tm-quote p {
+    font-size: 30px;
+  }
+
+  .tm-stat-value {
+    font-size: 92px;
+  }
+
+  .tm-stat-label {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .tm-card {
+    gap: 32px;
+    padding: 36px 34px 34px;
+  }
+
+  .tm-quote p {
+    font-size: 21px;
+  }
+
+  .tm-stat {
+    min-width: 150px;
+    padding-left: 32px;
+  }
+
+  .tm-stat-value {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .tm .heading-94 {
+    margin-bottom: 28px;
+  }
+
+  .tm-deck {
+    padding-bottom: 24px;
+  }
+
+  .tm-slide[data-pos='1'] {
+    transform: translateY(12px) scale(0.95);
+  }
+
+  .tm-slide[data-pos='2'],
+  .tm-slide[data-pos='x'] {
+    transform: translateY(24px) scale(0.9);
+  }
+
+  .tm-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'stat'
+      'quote'
+      'by';
+    gap: 22px;
+    min-height: 0;
+    padding: 24px 22px 26px;
+    border-radius: 16px;
+  }
+
+  .tm-stat {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 0 0 18px;
+    border-left: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .tm-stat-value {
+    font-size: 44px;
+  }
+
+  .tm-stat-label {
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .tm-mark {
+    width: 26px;
+    height: 20px;
+    margin-bottom: 14px;
+  }
+
+  .tm-quote p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .tm-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .tm-name {
+    font-size: 16px;
+  }
+
+  .tm-role {
+    font-size: 14px;
+  }
+
+  .tm-controls {
+    gap: 14px 20px;
+    margin-top: 10px;
+  }
+
+  .tm-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tm-more {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-slide,
+  .tm-bar,
+  .tm-arrow,
+  .tm-more svg {
+    transition: none;
+  }
+}
