@@ -19,7 +19,9 @@ Cloudflare now steers new projects towards Workers, and Pages still works. Pages
 | Mailer | Worker `matchlogic-mailer`, bound as `MAILER` |
 | Sender address | `leads@notify.matchlogic.io` |
 
-Every push to the production branch redeploys `matchlogic.pages.dev`. Every other branch and pull request gets its own preview address (`<branch>.matchlogic.pages.dev`).
+**Pushes do not deploy by themselves yet.** The repository is public, so Cloudflare can read it, but its GitHub app has not been given access to this repository and therefore never hears about a push. Until that is done, each deployment is started by hand (Pages project, Deployments, Create deployment, or through the API). To fix it once: on GitHub, open Settings, Applications, Cloudflare Workers and Pages, Configure, and add this repository. After that every push to the production branch redeploys `matchlogic.pages.dev`, and every other branch and pull request gets its own preview address (`<branch>.matchlogic.pages.dev`).
+
+The same access is required if the repository is ever made private; without it the builds would stop being able to read the code.
 
 **The production branch is the working branch for now**, because `main` does not contain the site until the pull request is merged. After merging, change the project's production branch to `main` (Settings, Builds, Branch control).
 

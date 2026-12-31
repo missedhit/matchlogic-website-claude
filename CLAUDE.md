@@ -18,5 +18,6 @@ The matchlogic.io marketing site as a static Astro build, hosted on Cloudflare P
 - Design changes on top of the original go in `src/styles/enhance.css` and `src/scripts/enhance.js`, behind the `PUBLIC_ENHANCE` switch. A build with `PUBLIC_ENHANCE=off` must stay identical to the original pages.
 - Never invent customer quotes, names or figures. Use only what is already on the site.
 - Before pushing: `PUBLIC_TRACKING=off npm run build`, `npm run check:links` and `npm run test:functions`.
-- A push to the production branch deploys. The production branch is `claude/great-gates-tmm8ew` until the pull request is merged, then it must be changed to `main` on the Pages project.
+- The production branch of the Pages project is `claude/great-gates-tmm8ew` until the pull request is merged; then it must be changed to `main` on the project.
+- A push does not deploy by itself yet: Cloudflare's GitHub app has no access to this repository, so no push event reaches it. After pushing, start a deployment for the branch through the Cloudflare API (`POST /accounts/{account}/pages/projects/matchlogic/deployments` with the form field `branch`) and check that it succeeded. Once the owner gives the app access, pushes deploy on their own.
 - Test builds use `PUBLIC_TRACKING=off` so analytics are not polluted.
