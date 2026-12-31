@@ -1,0 +1,28 @@
+# Cloudflare Pages redirects. Format: <from> <to> <status>
+# Pages itself already redirects /page/ and /page.html to /page.
+
+# --- carried over from the Webflow site (same targets, same 301)
+/resources                        /blog                                         301
+/case-study                       /case-studies                                 301
+/platform                         /platform/matchsense                          301
+/data-profiling                   /features/data-profiling                      301
+/data-cleansing-standardization   /features/data-cleansing-standardization      301
+/entity-resolution                /features/entity-resolution                   301
+/merge-purge                      /features/merge-purge                         301
+
+# --- addresses that returned 404 on the Webflow site although articles or llms.txt link to them
+/about                                            /about-us                                        301
+/contact                                          /contact-us                                      301
+/data-matching                                    /features/data-matching                          301
+/data-deduplication                               /features/data-deduplication                     301
+/data-cleansing                                   /features/data-cleansing-standardization         301
+/data-standardization                             /features/data-cleansing-standardization         301
+/resources/merge-purge                            /resources/merge-purge-explained                 301
+/resources/business-case-deduplication            /resources/duplicate-record-cost                 301
+/resources/data-deduplication-crm                 /resources/crm-deduplication-explained           301
+/resources/fuzzy-matching-guide                   /resources/fuzzy-matching-techniques             301
+/resources/dedupe-software                        /resources/dedupe-software-explained             301
+/resources/data-deduplication-software            /resources/data-deduplication-software-explained 301
+/resources/building-data-quality-program          /resources/data-quality-program                  301
+/resources/data-cleansing-vs-scrubbing-vs-washing /resources/data-cleansing-vs-scrubbing-washing   301
+/resources/data-standardization-migration         /resources/data-standardization-for-migration    301

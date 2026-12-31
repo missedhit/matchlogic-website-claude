@@ -1,0 +1,27 @@
+{
+  "name": "matchlogic-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "matchlogic.io marketing site. Static Astro build deployed on Cloudflare Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node tools/check-links.mjs",
+    "visual:diff": "node tools/visual-diff.mjs",
+    "optimize:svg": "node tools/optimize-svg.mjs",
+    "split:hero": "node tools/split-hero.mjs",
+    "test:functions": "node tools/test-functions.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@fontsource-variable/exo": "^6.0.2",
+    "prettier": "^3.10.3"
+  }
+}

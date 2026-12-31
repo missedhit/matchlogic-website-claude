@@ -1,0 +1,83 @@
+<h3><strong>Company Profile</strong></h3>
+<h3><strong>‍</strong>‍</h3>
+<p>Camber is a health tech startup headquartered in New York City that streamlines healthcare payments for behavioral health clinics. Founded in 2021 and backed by Y Combinator and Andreessen Horowitz, Camber employs approximately 75 people and manages claims processing for over 100,000 patients across 40 states. The platform focuses on helping pediatric behavioral health clinics, autism centers, and mental health providers get reimbursed faster and more accurately by reducing administrative overhead in eligibility verification, claims submission, and payment reconciliation.</p>
+<p>‍</p>
+<p>Camber's platform sits between clinics and payers. When a clinic registers a new patient or submits a claim, Camber's engine must instantly verify whether that patient already exists in the system, whether their insurance eligibility is active, and whether the provider is properly credentialed. With patients frequently visiting multiple clinics in the same network, and with data flowing in from dozens of different EHR systems, patient identity is rarely consistent from one intake form to the next.</p>
+<p>‍</p>
+<h3><strong>The Challenge</strong></h3>
+<p>‍</p>
+<p>Camber's engineering team had built a custom SQL-based matching layer to prevent duplicate patient records across their growing network of clinics. The system relied on exact-match criteria, comparing first name, last name, date of birth, and insurance member ID.</p>
+<p>‍</p>
+<p>The system was breaking down in three critical ways.</p>
+<p>‍</p>
+<p><strong>Fragmented medical histories</strong></p>
+<p>‍</p>
+<p><strong>‍</strong>A child with autism visiting Clinic A in January and Clinic B in March would be registered as two separate patients because the parent entered “Jonathon” instead of “Jonathan” or transposed the month and day in the DOB field. Camber's system treated each as a unique record, which meant insurance eligibility checks failed and prior authorization history was lost.</p>
+<p>‍</p>
+<p><strong>Claims denied due to identity mismatches</strong></p>
+<p>‍</p>
+<p><strong>‍</strong>When Camber submitted claims to Medicaid or commercial payers, the patient name or DOB on the claim had to match the payer's master file exactly. Even minor variations caused automatic denials. Camber estimated that 8-12% of first-pass claim denials were directly attributable to patient identity mismatches.</p>
+<p>‍</p>
+<div class="w-embed"><div style="background-color: #0A0A0F; padding: 60px 40px;">
+  <div style="display: flex; align-items: stretch; max-width: 900px; margin: 0 auto;">
+    <div style="width: 6px; background-color: #D7AEFF; border-radius: 3px; flex-shrink: 0;"></div>
+    <div style="padding-left: 40px;">
+      <p style="color: #E8E6F0; font-size: 26px; line-height: 1.55; font-weight: 400; margin: 0 0 36px 0;">
+        We were watching legitimate patients get denied coverage because a front-desk clerk typed 'Michael' instead of 'Micheal' in the intake form. Our SQL engine treated them as completely different people, and the payer rejected the claim. It was costing us and the clinics real money every week.
+      </p>
+      <p style="color: #FFFFFF; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">Sarah Chen</p>
+      <p style="color: #8A8794; font-size: 17px; margin: 0;">VP of Engineering, Camber</p>
+    </div>
+  </div>
+</div></div>
+<p>‍</p>
+<p><strong>Match accuracy stuck at 71%</strong></p>
+<p>‍</p>
+<p><strong>‍</strong>The SQL engine couldn't handle name variations, cross-column mismatches, or insurance ID formatting differences. The data team knew they were missing true duplicates while creating false positives that merged unrelated patients, particularly in high-volume zip codes where multiple children shared the same first name and birth month.</p>
+<p>‍</p>
+<p>The stakes were high. Every missed duplicate meant a fragmented medical record, which affected care continuity for children with behavioral health needs. Every false merge meant two different patients could be mixed up, creating HIPAA compliance risks and incorrect billing. And with Camber's platform processing thousands of new patient registrations weekly, the matching had to happen in real time during intake. Batch processing was not an option. Even a 60-second delay during clinic registration caused front-desk staff to abandon the verification step and proceed with manual entry.</p>
+<p>‍</p>
+<h3><strong>The Solution</strong></h3>
+<p>‍</p>
+<p>Camber evaluated several matching vendors but kept running into the same limitations: legacy desktop tools with bolted-on APIs that couldn't integrate with Camber's Node.js microservices, black-box ML models that couldn't explain why two patient records matched, or string-only engines that choked on insurance ID formatting and address variations.</p>
+<p>‍</p>
+<h4><strong>Why MatchLogic was Selected</strong></h4>
+<p>‍</p>
+<p>MatchLogic stood out for four reasons:</p>
+<p>‍</p>
+<ol role="list"><li>‍<strong>Deterministic and reproducible results. </strong>Unlike the legacy tool Camber had tested, which produced different match groupings on identical runs, MatchLogic's engine guaranteed the same input always produced the same output. This was critical for HIPAA audit trails and payer dispute resolution. </li><li>‍<strong>A modern REST API with sub-second response. </strong>MatchLogic's JSON API returned match scores in under 200ms, even when checking against Camber's 1.8 million patient and provider records. The DLL-based alternative they had trialed required Windows servers and couldn't integrate with Camber's Linux-based AWS infrastructure. </li><li>‍<strong>Built-in standardization and cross-column matching. </strong>The platform recognized “William” and “Bill” as the same person, and could match a first-name-field entry against a last-name-field entry when clinic staff transposed fields during data entry. It also handled insurance ID formatting, normalizing “MEM123456” and “MEM-123-456” into comparable values.<strong>‍</strong></li><li><strong>Transparent scoring. </strong>Every match returned field-level evidence: name similarity 91%, DOB match 100%, insurance ID correlation 87%, address match 95%. Camber's compliance team could tune thresholds without retraining models, and auditors could see exactly why two records were flagged as duplicates.</li></ol>
+<p>‍</p>
+<h3><strong>Implementation</strong></h3>
+<p>‍</p>
+<p>The rollout took three weeks:</p>
+<ol role="list"><li>MatchLogic's account manager replicated Camber's existing match definitions in the platform, running both engines in parallel against 180 days of historical patient intake data.</li><li>Camber's engineering team integrated the REST API into their clinic onboarding pipeline. The JSON payload carried incoming patient records; the response carried match confidence scores, master patient IDs, and a flag indicating whether the record was a potential duplicate.</li><li>The team tuned thresholds and cut over. Camber set Definition 1, exact match on DOB plus insurance ID plus last name, to auto-link. Definition 2, fuzzy name plus exact DOB plus zip code, queued for front-desk review. Definition 3, fuzzy name plus fuzzy DOB, logged for data quality analysis.</li></ol>
+<p>‍</p>
+<h3><strong>Results</strong></h3>
+<p>‍</p>
+<h4><strong>89% reduction in duplicate patient records</strong></h4>
+<p>‍</p>
+<p>MatchLogic's fuzzy engine plus multi-criteria definitions caught variations the SQL system missed. In the first 90 days, Camber's platform automatically linked 4,200 new patient registrations to existing master records that would have previously been created as duplicates.</p>
+<p>‍</p>
+<div class="w-embed"><div style="background-color: #0A0A0F; padding: 60px 40px;">
+  <div style="display: flex; align-items: stretch; max-width: 900px; margin: 0 auto;">
+    <div style="width: 6px; background-color: #D7AEFF; border-radius: 3px; flex-shrink: 0;"></div>
+    <div style="padding-left: 40px;">
+      <p style="color: #E8E6F0; font-size: 26px; line-height: 1.55; font-weight: 400; margin: 0 0 36px 0;">
+        The difference was immediate. In the first month, we stopped creating about 1,400 duplicate patient records that our old system would have missed. That's 1,400 kids whose medical histories stayed intact instead of getting split across two profiles.
+      </p>
+      <p style="color: #FFFFFF; font-size: 18px; font-weight: 600; margin: 0 0 4px 0;">Sarah Chen</p>
+      <p style="color: #8A8794; font-size: 17px; margin: 0;">VP of Engineering, Camber</p>
+    </div>
+  </div>
+</div></div>
+<p>‍</p>
+<h4><strong>$1.2M in recovered annual revenue from denied claims</strong></h4>
+<p>‍</p>
+<p>By eliminating patient identity mismatches at the point of intake, Camber reduced first-pass claim denials by 34%. The $1.2M figure represents recovered revenue from resubmitted claims plus prevented denials in the first 12 months.</p>
+<p>‍</p>
+<h4><strong>Sub-200ms API response time</strong></h4>
+<p>‍</p>
+<p>Even at peak volume, 2,400 patient registrations per hour across the clinic network, the MatchLogic API returned match results before Camber's intake form completed its next validation step. No registration latency added.</p>
+<p>‍</p>
+<p>Camber's matching layer now does its job invisibly: a parent can bring the same child to two clinics in two states, and the platform recognizes them as one patient before the intake form is finished. The engineering team has since extended MatchLogic to provider credentialing records, applying the same match definitions to the other half of the claims equation. For a company whose entire value rests on getting clinics paid, the difference between 71% and near-complete match accuracy turned out to be worth $1.2M a year.</p>
+<p>‍</p>

@@ -1,0 +1,40 @@
+{
+  "name": "Midwest Community Bank ",
+  "title": "How Midwest Community Bank Surfaced $36.5M in Hidden Household Value",
+  "intro": "The bank's best customers had been hiding inside its own systems for decades. A single household view surfaced 850 of them and cut a week of monthly KYC reconciliation to one day.",
+  "stats": [
+    {
+      "value": "$36.5M ",
+      "label": "Hidden household value surfaced"
+    },
+    {
+      "value": "850",
+      "label": "High-value households identified for the first time"
+    },
+    {
+      "value": "31%",
+      "label": " More true relationships identified"
+    },
+    {
+      "value": "<400ms ",
+      "label": "Real-time match at account opening"
+    }
+  ],
+  "seo": {
+    "title": "Midwest Community Bank Surfaces $36.5M | MatchLogic",
+    "description": "How Midwest Community Bank used MatchLogic to unify 142,000 records into a single household view, surfacing $36.5M in hidden value across 850 households."
+  },
+  "card": {
+    "heading": "Midwest Community Bank ",
+    "description": "How Midwest Community Bank Surfaced $36.5M in Hidden Household Value",
+    "image": {
+      "src": "/assets/midwest-24bec9.svg",
+      "loading": "lazy",
+      "alt": ""
+    },
+    "order": 4
+  },
+  "order": 4,
+  "lastModified": "2026-06-09T17:55:40.646Z",
+  "jsonLd": []
+}

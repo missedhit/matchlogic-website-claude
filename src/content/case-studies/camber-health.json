@@ -1,0 +1,40 @@
+{
+  "name": "Camber",
+  "title": "How MatchLogic Cut Patient Record Duplicates by 89% and Recovered $1.2M in Denied Claims",
+  "intro": "Camber replaced its exact-match SQL layer with MatchLogic's real-time matching API, keeping patient identities intact across 100,000+ patients, 40 states, and dozens of EHR systems.",
+  "stats": [
+    {
+      "value": "89%",
+      "label": "Reduction in duplicate patient records"
+    },
+    {
+      "value": "$1.2M",
+      "label": "Recovered annual revenue from denied claims"
+    },
+    {
+      "value": "<200ms",
+      "label": "API response time at peak volume"
+    },
+    {
+      "value": "34%",
+      "label": "Drop in first-pass claim denials"
+    }
+  ],
+  "seo": {
+    "title": "Camber Cuts Patient Record Duplicates 89% | MatchLogic",
+    "description": "See how Camber used MatchLogic's real-time entity resolution to cut duplicate patient records by 89% and recover $1.2M in denied claims, at the point of intake."
+  },
+  "card": {
+    "heading": "Camber Health",
+    "description": "How MatchLogic Cut Patient Record Duplicates by 89% and Recovered $1.2M in Denied Claims",
+    "image": {
+      "src": "/assets/camber-bdee16.svg",
+      "loading": "lazy",
+      "alt": ""
+    },
+    "order": 6
+  },
+  "order": 6,
+  "lastModified": "2026-06-17T19:49:06.377Z",
+  "jsonLd": []
+}

@@ -1,0 +1,168 @@
+<p><strong>Data scrubbing software is a category of tools that automatically detects and corrects errors, inconsistencies, and formatting problems in enterprise datasets.</strong> These tools apply rule-based, statistical, or machine-learning logic to validate records, standardize field values, remove duplicates, and flag anomalies, replacing manual cleanup that eats data-team capacity and introduces errors of its own.</p>
+<p>Scrubbing is the automated layer of <a href="/resources/data-cleansing-guide">data cleansing</a>, and it is where most of the cost is recovered rather than merely identified. The scale of that cost is documented: the State of Enterprise Data Quality 2024 report from <a href="https://www.anomalo.com/blog/the-enterprise-data-quality-imperative/">Anomalo</a> found that 95% of enterprise data leaders had a data quality issue that directly affected business outcomes, and 100% reported quality issues in their warehouses and lakes.</p>
+<p>The buying decision is rarely whether to scrub. It is which tools still work when the file has 40 million rows and an auditor wants to know which rule changed which record, and when.</p>
+<div class="w-embed"><div style="background:#1a2332;border:1px solid #4a5568;border-radius:8px;padding:24px 28px;margin:32px 0;">
+  <h3 style="color:#fff;font-size:18px;margin:0 0 20px 0;padding-bottom:12px;border-bottom:2px solid #5A189A;">Key Takeaways</h3>
+  <ul style="list-style:none;padding:0;margin:0;">
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Data scrubbing software automates error detection, format standardization, and record validation across enterprise datasets, cutting manual cleanup time by 60% or more.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Enterprise buyers should prioritize audit logging, rule versioning, and on-premise deployment options when evaluating scrubbing tools for regulated industries.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Rule-based scrubbing offers full transparency and control; AI-driven scrubbing handles unstructured variations better but requires validation checkpoints.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Effective scrubbing follows a five-step process: profile, validate, standardize, deduplicate, and monitor. Skipping profiling guarantees wasted effort.</li>
+    <li style="padding:10px 0;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Data scrubbing is a prerequisite step for matching and deduplication accuracy. Scrubbing before matching can improve match rates by 15 to 25 percentage points.</li>
+  </ul>
+</div></div>
+<h2><strong>What Is Data Scrubbing?</strong></h2>
+<p>Data scrubbing (also called data cleaning) is the process of identifying and correcting errors in a dataset so the data becomes accurate, consistent, and usable. Scrubbing refers specifically to the technical, automated layer: the rules, algorithms, and transformations that fix records at scale during import, transformation, or ongoing maintenance.</p>
+<p>The distinction from data cleansing matters for enterprise teams. Data cleansing is the broader program that adds governance policies, manual review, and monitoring. A cleansing strategy without scrubbing software is a policy document. Scrubbing software without a cleansing strategy produces clean data nobody trusts.</p>
+<p>Common problems scrubbing addresses include invalid field values (a date entered as 13/32/2025), inconsistent formatting (St. versus Street versus ST), missing required fields, near-duplicate entries, and character-encoding errors that corrupt text during migrations.</p>
+<h2><strong>How Does Data Scrubbing Software Work?</strong></h2>
+<p>Data scrubbing follows a repeatable five-step process: profile, validate, standardize, deduplicate, and monitor. Enterprise tools automate each step, and running them in order prevents the most common failure, which is fixing records before anyone has measured what is broken.</p>
+<h3><strong>Step 1: Profile the Data</strong></h3>
+<p>Scrubbing software first analyzes the dataset to surface patterns, outliers, completeness rates, and format distributions across every field. Profiling reveals that a State column holds fourteen distinct spellings of California, or that 23% of phone records lack an area code. Skipping it means writing rules for assumed problems instead of measured ones, which is why <a href="/resources/data-profiling-tools">data profiling tools</a> are the foundation of the process.</p>
+<h3><strong>Step 2: Validate Records</strong></h3>
+<p>Validation checks each record against business rules and format constraints. Is the email structurally valid? Does the ZIP match the state? Is the date within an expected range? Records that fail route to automated correction or to a manual-review queue, based on the severity and confidence of the error.</p>
+<h3><strong>Step 3: Standardize Formats</strong></h3>
+<p>Standardization transforms records into consistent formats using configurable rules. Phone numbers become (XXX) XXX-XXXX. State abbreviations become two-letter USPS codes. Company suffixes collapse to one canonical form. This step is where transparent, auditable rules matter most, because regulated industries must show exactly which transformation was applied to which record and when.</p>
+<h3><strong>Step 4: Deduplicate Records</strong></h3>
+<p>Once records are standardized, the software identifies duplicates using exact, fuzzy, and probabilistic matching. A 10,000-record list with inconsistent name formats can hide 2,500 duplicates that only become visible after standardization. This step commonly feeds dedicated <a href="/resources/dedupe-software-explained">dedupe software</a> for the merge and purge stage.</p>
+<h3><strong>Step 5: Monitor and Maintain</strong></h3>
+<p>Data quality degrades continuously as people change roles, companies relocate, and new records arrive with new error patterns. Enterprise scrubbing tools embed validation into data pipelines and apply rules at ingestion, rather than relying on periodic batch cleanups that let errors compound for weeks.</p>
+<h2><strong>What Are the Three Main Approaches to Data Scrubbing?</strong></h2>
+<p>Data scrubbing tools fall into three architectural categories: rule-based, machine-learning-driven, and hybrid. The right choice depends on data complexity, regulatory exposure, and team capacity, and the table below sets out the trade-offs.</p>
+<h3><strong>Comparison of Data Scrubbing Approaches</strong></h3>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+<table class="ml-table">
+  <thead>
+    <tr><th>Approach</th><th>How It Works</th><th>Strengths</th><th>Limitations</th><th>Best For</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Rule-based</td><td>Deterministic if/then rules defined by data stewards</td><td>Transparent, auditable, predictable, easy to version and roll back</td><td>Needs a rule for every pattern; misses unexpected variation</td><td>Regulated industries where audit trails are mandatory</td></tr>
+    <tr><td>ML-driven</td><td>Trained models detect anomalies and suggest corrections</td><td>Handles unstructured data; adapts without manual rule updates</td><td>Opaque logic; accuracy varies by domain; harder to audit</td><td>High-volume unstructured data where manual rules are impractical</td></tr>
+    <tr><td>Hybrid</td><td>Deterministic rules for known patterns; ML plus human review for the rest</td><td>Combines auditability with adaptability; approved suggestions become rules</td><td>More complex; needs a governance workflow to promote suggestions</td><td>Enterprises balancing compliance with data complexity</td></tr>
+  </tbody>
+</table></div>
+<p>For teams operating under HIPAA, SOX Section 404, or the GDPR <a href="https://gdpr-info.eu/art-17-gdpr/">right to erasure</a>, the transparency of rule-based scrubbing is not optional. When an auditor asks why a name changed from Jonathon to Jonathan, the answer must point to a specific rule, its version history, and the timestamp of its application. MatchLogic runs this layer through <a href="/platform/matchcore">MatchCore</a>, a rule-based engine where every transformation is logged, versioned, and reversible.</p>
+<h2><strong>What Features Should You Evaluate in Data Scrubbing Software?</strong></h2>
+<p>Enterprise scrubbing tools vary widely. Seven capabilities separate tools built for departmental cleanup from platforms designed for organization-wide data quality programs: profiling, audit trail, rule versioning, deployment flexibility, scalability, pipeline integration, and multi-entity support.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+<table class="ml-table">
+  <thead>
+    <tr><th>Capability</th><th>What to Look For</th><th>Why It Matters</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Data profiling</td><td>Field-level analysis of completeness, uniqueness, format distribution, and outliers before rules run</td><td>Prevents wasted effort. Teams otherwise fix issues affecting 0.1% of records while ignoring issues affecting 30%</td></tr>
+    <tr><td>Audit trail</td><td>Record-level log of original value, new value, rule applied, timestamp, and approver</td><td>SOX, HIPAA, and GDPR require demonstrable lineage. No trail means a gap that surfaces during audits</td></tr>
+    <tr><td>Rule versioning</td><td>Version, roll back, and compare rule sets over time, with author history</td><td>A bad rule applied to 5 million records must be reversed without restoring from backup</td></tr>
+    <tr><td>Deployment flexibility</td><td>On-premise, private cloud, or hybrid, so data never leaves your environment</td><td>PHI, PII, and data-sovereignty regimes bar sending production data to third-party endpoints</td></tr>
+    <tr><td>Scalability</td><td>Consistent speed and accuracy from 10,000 to 100 million-plus records</td><td>Tools that pass on 50,000 records but stall at 10 million waste the evaluation cycle</td></tr>
+    <tr><td>Pipeline integration</td><td>API integration with ETL/ELT, warehouses, CRMs, and ERPs; scheduled and event-triggered runs</td><td>On-demand-only scrubbing leaves gaps. Pipeline-embedded scrubbing catches errors at ingestion</td></tr>
+    <tr><td>Multi-entity support</td><td>Scrub customer, vendor, product, and location records in one rule engine</td><td>Separate tools per entity double license cost, training, and rule maintenance</td></tr>
+  </tbody>
+</table></div>
+<h2><strong>How Does Data Scrubbing Work in Practice? A Real-World Scenario</strong></h2>
+<p>A 200-location retail chain held 4.2 million customer records across a Salesforce CRM, an Oracle ERP, and a legacy marketing platform. Before a planned migration to a unified customer data platform, the data team ran a profiling pass and quantified the damage.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+<table class="ml-table">
+  <thead>
+    <tr><th>Issue</th><th>Records Affected</th><th>% of Total</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Inconsistent state abbreviations (14 formats for one state)</td><td>890,000</td><td>21.2%</td></tr>
+    <tr><td>Missing or invalid email addresses</td><td>1,260,000</td><td>30.0%</td></tr>
+    <tr><td>Phone numbers in 8 different formats</td><td>2,100,000</td><td>50.0%</td></tr>
+    <tr><td>Duplicate records (pre-standardization estimate)</td><td>1,050,000</td><td>25.0%</td></tr>
+    <tr><td>Non-printable characters in name fields</td><td>168,000</td><td>4.0%</td></tr>
+  </tbody>
+</table></div>
+<p>Using automated scrubbing rules, the team standardized all state abbreviations to USPS two-letter codes in under 3 minutes across the full 4.2 million records. Phone number standardization to (XXX) XXX-XXXX format completed in 4 minutes. After standardization, the deduplication step identified 1,380,000 duplicate records (up from the pre-standardization estimate of 1,050,000), because format inconsistencies had been masking additional matches.</p>
+<p>The net result: the migration proceeded with 2.82 million verified unique records instead of 4.2 million mixed-quality records, reducing storage costs, improving marketing targeting accuracy, and eliminating approximately 380,000 duplicate communications per campaign cycle.</p>
+<div class="w-embed"><blockquote style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;margin:0 0 16px 0;">Standardizing first surfaced 1.38M duplicates the match engine had been missing</div>
+  <p style="font-size:16px;line-height:1.6;color:#d1d5db;font-style:italic;margin:0 0 12px 0;">“We thought our customer data was mostly clean. The first profile found fourteen formats for one state, and once we standardized those, deduplication surfaced records the match engine had been missing for years.”</p>
+  <div style="font-size:14px;color:#9ca3af;margin-top:4px;">Helena Vroom, VP of Data Management, Marlowe Retail Group</div>
+</blockquote></div>
+<h2><strong>What Is the Difference Between Data Scrubbing, Data Cleansing, and Data Cleaning?</strong></h2>
+<p>These terms overlap significantly, and many vendors use them interchangeably. For enterprise teams building internal documentation and vendor evaluation criteria, the following distinctions are useful.</p>
+<p><strong>Data cleaning</strong> is the broadest term, covering any process that improves data quality. It includes manual review, automated tools, and organizational governance.</p>
+<p><strong>Data cleansing</strong> typically refers to a structured program that combines automated tools with governance policies, manual review workflows, and ongoing monitoring. It emphasizes improving quality across all business functions, not just for a single project.</p>
+<p><strong>Data scrubbing</strong> is the most technical term, referring specifically to automated detection and correction of errors, often during data import/export or scheduled batch processing. Scrubbing is the execution engine within a broader cleansing program.</p>
+<p>In practice, enterprise buyers searching for "data scrubbing software" and "data cleansing software" are usually looking for the same category of tools. The key evaluation criteria (profiling, standardization, deduplication, audit trails) apply regardless of which term the vendor uses.</p>
+<h2><strong>Why Should You Scrub Data Before Matching or Deduplication?</strong></h2>
+<p>Scrubbing is a prerequisite for accurate matching, not a standalone task. When matching algorithms compare unstandardized records, they produce false negatives (missing real matches because St. and Street look different) and false positives (over-matching records with coincidentally similar dirty data).</p>
+<p>A national bank running sanctions and know-your-customer screening on 3 million customer records saw this directly. Standardizing name and address formats before the match step cut the volume of missed true matches and shrank the manual-review queue, because the screening engine no longer treated format variants as separate people. In MatchLogic's own testing across enterprise datasets, standardizing before matching materially raises true-match rates, which is why the profiling, cleaning, and matching steps run in sequence inside one engine rather than across disconnected tools that hand <a href="/resources/dedupe-software-explained">data off between systems</a>.</p>
+<h2><strong>How Do You Choose the Right Data Scrubbing Software?</strong></h2>
+<p>Three questions eliminate most mismatched evaluations before they consume your team's time: where the data must stay, how complex the problem is, and whether scrubbing feeds a downstream matching pipeline.</p>
+<h3><strong>1. Where Does Your Data Live, and Where Must It Stay?</strong></h3>
+<p>Under HIPAA, SOX, GDPR, or any data-residency rule, cloud-only tools that process records on vendor infrastructure may be non-viable. On-premise or private-cloud deployment is a hard requirement for healthcare providers, financial institutions, and government agencies. Eliminate tools that cannot deploy inside your environment before you evaluate features. Definitions differ across vendors, which our <a href="/resources/data-cleansing-vs-scrubbing-washing">cleansing, scrubbing, and washing comparison</a> untangles.</p>
+<h3><strong>2. How Complex Is Your Data Quality Problem?</strong></h3>
+<p>A marketing team cleaning a 50,000-record mailing list needs a fast, simple interface. An enterprise team scrubbing 80 million records across 12 source systems for a migration needs profiling, rule versioning, pipeline integration, and scalable processing. Buying an enterprise platform for the first case wastes budget; using a lightweight tool for the second wastes months.</p>
+<h3><strong>3. Does Scrubbing Need to Feed Matching or Deduplication?</strong></h3>
+<p>If scrubbing is the first phase of a matching or deduplication pipeline, evaluate platforms that combine both in one engine. Exporting cleaned data to a separate matching tool and back out for merge and purge creates handoff points where errors reappear, lineage breaks, and processing time multiplies.</p>
+<h2><strong>What Holds Up at 40 Million Rows</strong></h2>
+<p>The auditor question from the top of this article is the real acceptance test, and almost no demo is designed to answer it. Any tool clears a curated 50,000-row sample. The separation happens the first time a rule fires wrongly across 5 million records and someone has to reverse it without restoring from backup, which is why rule versioning and record-level logging outrank most of the feature grid.</p>
+<p>Position in the pipeline is the other durable constraint. Scrubbing that hands cleaned data to a separate matching tool loses lineage at the handoff, and a share of what it fixed comes back in the export. Data scrubbing software that sits in the same engine as profiling and matching keeps a record's history intact from raw value to matched result.</p>
+<p>The rest is preference. Deployment model eliminates whole categories of vendor before anyone compares features, and profiling determines which rules are worth writing at all. Those two decisions drive most of the outcome, and the sales demo drives almost none of it.</p>
+<h2><strong>Frequently Asked Questions</strong></h2>
+<p><strong>What is data scrubbing software?</strong></p>
+<p>Data scrubbing software automatically detects and corrects errors in enterprise datasets, including invalid formats, missing values, inconsistent naming, and duplicate records. These tools apply configurable rules or machine-learning logic to turn raw data into a consistent, analysis-ready state, replacing manual cleanup that is slow and error-prone at enterprise scale.</p>
+<p><strong>How much does data scrubbing software cost?</strong></p>
+<p>Pricing varies by deployment model and scale. Open-source tools such as <a href="https://openrefine.org/">OpenRefine</a> are free but lack enterprise features like audit trails and pipeline integration. Mid-market tools commonly run $500 to $5,000 per user per year. Enterprise platforms with on-premise deployment and full governance commonly run $25,000 to $150,000-plus per year, depending on data volume and connectors.</p>
+<p><strong>What is the difference between data scrubbing and data cleansing?</strong></p>
+<p>Data scrubbing is the automated, technical process of detecting and fixing errors, usually during import, transformation, or scheduled maintenance. Data cleansing is the broader discipline that surrounds scrubbing with governance policies, manual review, and monitoring. Vendors use the terms interchangeably, so buyers should compare actual capabilities rather than labels.</p>
+<p><strong>Can data scrubbing software handle large datasets?</strong></p>
+<p>Enterprise-grade tools process tens of millions of records without performance degradation. The differentiator is architecture: desktop tools often slow sharply above 500,000 records, while server-based platforms hold throughput because they process data in optimized batches rather than loading entire datasets into memory.</p>
+<p><strong>Should I scrub data before or after matching?</strong></p>
+<p>Before. Matching compares field values, and inconsistent formats (St. versus Street, Bob versus Robert) cause the engine to miss true duplicates. Standardizing formats before matching removes that variation. Platforms that integrate scrubbing and matching in one pipeline eliminate the export step between tools and preserve lineage from raw record to matched result.</p>
+<p><strong>Is on-premise data scrubbing software still relevant?</strong></p>
+<p>For regulated industries, on-premise deployment is a compliance requirement, not a legacy preference. Organizations processing PHI under HIPAA, financial data under SOX and GLBA, and government records under data-sovereignty laws cannot send production data to third-party cloud endpoints, so all processing must stay inside the controlled environment.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What is data scrubbing software?","acceptedAnswer":{"@type":"Answer","text":"Software that automatically detects and corrects errors in enterprise datasets, including invalid formats, missing values, inconsistent naming, and duplicates, using configurable rules or machine-learning logic to produce analysis-ready data."}},
+        {"@type":"Question","name":"How much does data scrubbing software cost?","acceptedAnswer":{"@type":"Answer","text":"Open-source tools like OpenRefine are free. Mid-market tools commonly run $500 to $5,000 per user per year. Enterprise on-premise platforms commonly run $25,000 to $150,000-plus per year by volume and connectors."}},
+        {"@type":"Question","name":"What is the difference between data scrubbing and data cleansing?","acceptedAnswer":{"@type":"Answer","text":"Scrubbing is the automated technical process of fixing errors. Cleansing is the broader discipline that adds governance, manual review, and monitoring. Vendors use the terms interchangeably, so compare capabilities, not labels."}},
+        {"@type":"Question","name":"Can data scrubbing software handle large datasets?","acceptedAnswer":{"@type":"Answer","text":"Enterprise-grade tools process tens of millions of records without degradation. Desktop tools slow above 500,000 records; server-based platforms hold throughput by processing in optimized batches rather than loading full datasets into memory."}},
+        {"@type":"Question","name":"Should I scrub data before or after matching?","acceptedAnswer":{"@type":"Answer","text":"Before. Inconsistent formats cause matching engines to miss true duplicates. Standardizing formats before matching removes that variation, and integrated pipelines preserve lineage from raw record to matched result."}},
+        {"@type":"Question","name":"Is on-premise data scrubbing software still relevant?","acceptedAnswer":{"@type":"Answer","text":"For regulated industries it is a compliance requirement. HIPAA, SOX, GLBA, and data-sovereignty laws prevent sending production data to third-party cloud endpoints, so processing must stay inside the controlled environment."}}
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How data scrubbing software works",
+      "step": [
+        {"@type":"HowToStep","name":"Profile the data","text":"Analyze completeness, patterns, outliers, and format distributions across every field before writing rules."},
+        {"@type":"HowToStep","name":"Validate records","text":"Check each record against business rules and format constraints, routing failures to correction or manual review."},
+        {"@type":"HowToStep","name":"Standardize formats","text":"Transform records into consistent formats with configurable, auditable rules."},
+        {"@type":"HowToStep","name":"Deduplicate records","text":"Identify duplicates with exact, fuzzy, and probabilistic matching after standardization."},
+        {"@type":"HowToStep","name":"Monitor and maintain","text":"Apply validation at ingestion inside data pipelines to catch new errors continuously."}
+      ]
+    },
+    {"@type":"Article","headline":"Data Scrubbing Software: Automated Approaches to Clean Data at Scale","datePublished":"2026-06-10","dateModified":"2026-06-10","author":{"@type":"Organization","name":"MatchLogic"},"publisher":{"@type":"Organization","name":"MatchLogic","logo":{"@type":"ImageObject","url":"https://matchlogic.io/assets/webclip-1-bf66ed.png"}},"mainEntityOfPage":"https://matchlogic.io/resources/data-scrubbing-software"},
+    {"@type":"Organization","name":"MatchLogic","url":"https://matchlogic.io","description":"On-premise enterprise data profiling, cleansing, matching, and deduplication platform for regulated industries."},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Resources","item":"https://matchlogic.io/blog"},
+      {"@type":"ListItem","position":2,"name":"Data Cleansing","item":"https://matchlogic.io/resources/data-cleansing-guide"},
+      {"@type":"ListItem","position":3,"name":"Data Scrubbing Software","item":"https://matchlogic.io/resources/data-scrubbing-software"}
+    ]}
+  ]
+}
+</script></div>

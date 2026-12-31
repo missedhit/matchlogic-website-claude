@@ -1,0 +1,40 @@
+{
+  "name": "Ancira Auto Group",
+  "title": "How Ancira Auto Group Cut $2.6M in Annual Marketing Waste",
+  "intro": "The group was mailing trade-in and conquest offers to customers who had already bought three vehicles from it. One customer view across twelve rooftops ended the waste and showed Ancira who its loyal buyers really were.",
+  "stats": [
+    {
+      "value": "$2.6M ",
+      "label": "Annual marketing waste eliminated"
+    },
+    {
+      "value": "460,000 ",
+      "label": "Customer households unified across 12 rooftops"
+    },
+    {
+      "value": "22% ",
+      "label": "Duplicate records cut from the customer master "
+    },
+    {
+      "value": "+6 pts ",
+      "label": "Manufacturer-reported customer retention, corrected"
+    }
+  ],
+  "seo": {
+    "title": "Ancira Auto Group Cuts $2.6M in Marketing Waste | MatchLogic",
+    "description": "How Ancira Auto Group used MatchLogic to unify 3.6M records across twelve rooftops into a single customer view, cutting $2.6M a year in wasted marketing spend."
+  },
+  "card": {
+    "heading": "Ancira Auto Group",
+    "description": "How Ancira Auto Group Cut $2.6M in Annual Marketing Waste",
+    "image": {
+      "src": "/assets/ancira-ef6001.svg",
+      "loading": "lazy",
+      "alt": ""
+    },
+    "order": 3
+  },
+  "order": 3,
+  "lastModified": "2026-06-18T15:56:15.935Z",
+  "jsonLd": []
+}

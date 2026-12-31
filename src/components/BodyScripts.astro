@@ -1,0 +1,17 @@
+---
+// Tags that the Webflow site injected at the end of <body>.
+import { integrations as i } from '../config/site';
+---
+
+{
+  i.cookieBanner2.enabled && i.cookieBanner2.src && (
+    <script is:inline define:vars={{ cookieSrc: i.cookieBanner2.src }}>
+      (function () {
+        document.querySelectorAll('#cookieId').forEach(function (el) { el.remove(); });
+        var s = document.createElement('script');
+        s.type = 'text/javascript'; s.async = true; s.id = 'cookieId'; s.src = cookieSrc;
+        document.body.appendChild(s);
+      })();
+    </script>
+  )
+}

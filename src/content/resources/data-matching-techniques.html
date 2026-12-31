@@ -1,0 +1,114 @@
+<p><strong>Data matching techniques are the algorithms and methods used to compare records across datasets and determine whether they refer to the same real-world entity.</strong> The four primary categories are deterministic (exact-rule) matching, probabilistic (weighted-score) matching, fuzzy (string-similarity) matching, and machine learning-based matching. Each technique differs in accuracy, computational cost, transparency, and the data conditions it handles best.</p>
+<p>Choosing the right technique depends on the quality, completeness, and volume of your data. Poor data quality costs organizations an average of $12.9 million a year, according to <a href="https://www.gartner.com/en/data-analytics/topics/data-quality">Gartner</a>, and the wrong matching approach contributes directly through missed duplicates and false merges. For the complete end-to-end process, see our <a href="/resources/data-matching-guide">data matching guide</a>.</p>
+<p>This article breaks down each technique at the algorithm level, compares them directly, and shows how enterprise teams combine them in hybrid workflows. A dataset with reliable unique identifiers favors deterministic matching, while inconsistent spellings and missing fields call for probabilistic or fuzzy approaches.</p>
+<div class="w-embed"><div style="background:#1a2332;border:1px solid #4a5568;border-radius:8px;padding:24px 28px;margin:32px 0;">
+  <h3 style="color:#fff;font-size:18px;margin:0 0 20px 0;padding-bottom:12px;border-bottom:2px solid #5A189A;">Key Takeaways</h3>
+  <ul style="list-style:none;padding:0;margin:0;">
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>The four primary <a href="/resources/data-matching-guide" class="internal-link">data matching</a> techniques are deterministic, probabilistic, fuzzy, and ML-based; enterprise implementations combine multiple methods.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Deterministic matching is fastest and most transparent but fails when identifiers are missing or inconsistent (38% of records in typical enterprise datasets).</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Probabilistic matching (Fellegi-Sunter model) handles missing data and partial agreement by weighting field comparisons by discriminating power.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Fuzzy matching algorithms (Jaro-Winkler, Levenshtein, Soundex) each have specific strengths: Jaro-Winkler for names, Levenshtein for addresses, Soundex for phonetic variants.</li>
+    <li style="padding:10px 0;border-bottom:1px solid #2d3748;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>ML-based matching achieves the highest accuracy (F1 0.95-0.99) but requires labeled training data and offers lower explainability.</li>
+    <li style="padding:10px 0;color:#d1d5db;font-size:14px;line-height:1.6;padding-left:20px;position:relative;"><span style="position:absolute;left:0;color:#5A189A;font-weight:bold;">✓</span>Hybrid workflows that apply deterministic matching first, then probabilistic/fuzzy for remaining records, then ML for edge cases, produce the best results.</li>
+  </ul>
+</div></div>
+<p>‍</p>
+<figure class="w-richtext-figure-type-image"><div><img alt="MatchLogic data matching interface showing multiple matching techniques applied with confidence scores and field-by-field comparison results" src="/assets/69dcdf4e7fe1f1afc725ed1e-696524fa9709297c6add9203-fuzzy-2520-8a9d8e.svg" loading="lazy" /></div><figcaption>MatchLogic Fuzzy Matching Interface</figcaption></figure>
+<h2>What Is Deterministic Matching?</h2>
+<p>Deterministic matching (also called exact or rule-based matching) compares records against explicit rules. If a field in one record equals the same field in another, the records match, and rules can combine fields (“if SSN matches AND last name matches, declare a match”). The logic is binary: a rule either fires or it does not.</p>
+<p><strong>Its main advantages are speed and transparency.</strong> Deterministic rules execute in microseconds per comparison and create an audit trail that a compliance officer can read without statistical training. When the rules are well designed, they also produce very few false positives.</p>
+<p>The limitation is recall. A regional bank processing 4 million customer records found that matching on SSN and email resolved only 62 percent of true duplicates, because 38 percent of records lacked one or both identifiers. For those records the method returned nothing: it could neither confirm nor rule out a match, because it had no basis for comparison.</p>
+<p>The duplicates that later passes identify are then merged through the survivorship rules that <a href="/resources/data-deduplication-guide">data deduplication</a> governs.</p>
+<h2>What Is Probabilistic Matching?</h2>
+<p>Probabilistic matching, formalized by <a href="https://doi.org/10.1080/01621459.1969.10501049">Fellegi and Sunter in 1969</a>, assigns agreement and disagreement weights to each field comparison. The weights derive from two probabilities: the chance that field values agree when records truly match (the m-probability), and the chance they agree when records do not match (the u-probability).</p>
+<p>Agreement on a rare value (an unusual surname such as “Wojciechowski”) carries a higher weight than agreement on a common one (“Smith”), because a rare match is stronger evidence. The combined weighted score produces a match likelihood: scores above an upper threshold are matches, scores below a lower threshold are non-matches, and scores in between are flagged for manual review.</p>
+<p><strong>Probabilistic matching handles missing data gracefully, since a null field contributes zero weight rather than failing the comparison outright.</strong> This makes it the standard approach for healthcare patient matching, government records, and any scenario with incomplete data. The same probabilistic logic underpins <a href="/resources/record-linkage-software">record linkage software</a> when datasets share no common identifier.</p>
+<h2>What Is Fuzzy Matching and Which Algorithms Are Used?</h2>
+<p>Fuzzy matching uses string-similarity algorithms to identify records that are similar but not identical. Unlike deterministic matching, which requires exact equality, fuzzy matching produces a continuous similarity score between 0 and 1 for each field comparison. The algorithms that generate those scores, and the contexts where each one fits, are the subject of <a href="/resources/fuzzy-matching-techniques">fuzzy matching techniques</a>.</p>
+<h3>Algorithm Comparison: Levenshtein, Jaro-Winkler, Soundex, and Cosine</h3>
+<p>No single fuzzy algorithm is best for every field type, since each one models a different kind of string variation. That is why <a href="/resources/address-matching-software">address matching software</a> runs Levenshtein on street strings while applying Jaro-Winkler to contact names in parallel. The table below compares the four most common algorithms by how they work, where they perform best, and their main weakness.</p>
+<div class="w-embed"><table style="width:100%; border-collapse:collapse; font-family:Arial, sans-serif; font-size:14px; line-height:1.5; color:#1a1a1a; margin:24px 0;">
+  <thead>
+    <tr style="background-color:#1e3a5f;">
+      <th style="padding:12px 16px; text-align:left; color:#ffffff; font-weight:600; border:1px solid #1e3a5f;">Algorithm</th>
+      <th style="padding:12px 16px; text-align:left; color:#ffffff; font-weight:600; border:1px solid #1e3a5f;">How It Works</th>
+      <th style="padding:12px 16px; text-align:left; color:#ffffff; font-weight:600; border:1px solid #1e3a5f;">Best For</th>
+      <th style="padding:12px 16px; text-align:left; color:#ffffff; font-weight:600; border:1px solid #1e3a5f;">Weakness</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color:#f8fbff;">
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Levenshtein</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Counts the minimum edits to transform one string into another</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Addresses, product codes, and short strings</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Sensitive to length differences; Bob versus Robert scores poorly</td>
+    </tr>
+    <tr style="background-color:#ffffff;">
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Jaro-Winkler</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Measures character transpositions with a shared-prefix bonus</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Person names, where the prefix bonus captures variants</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Less effective for long strings or mid-string variation</td>
+    </tr>
+    <tr style="background-color:#f8fbff;">
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Soundex / Metaphone</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Encodes strings by phonetic sound</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Transliteration, accent, and phonetic variants</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">False positives for similar-sounding different names; no score granularity</td>
+    </tr>
+    <tr style="background-color:#ffffff;">
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Cosine Similarity</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Builds token vectors and measures the cosine angle</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Long strings, company names, and addresses</td>
+      <td style="padding:12px 16px; border:1px solid #c5d5e5; vertical-align:top;">Ignores character-level typos within a token</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>‍</p>
+<figure class="w-richtext-figure-type-image"><div><img alt="MatchLogic fuzzy match mapping showing how different algorithms score name and address variations with similarity percentages" src="/assets/69dcdf4f7fe1f1afc725ed61-696524f9b8e934fd907bc5ca-fuzzy-2520-dfc848.svg" loading="lazy" /></div><figcaption><em>MatchLogic applies multiple fuzzy algorithms simultaneously, showing per-field similarity scores so you can see exactly which algorithm contributed to each match decision.</em></figcaption></figure>
+<p>‍</p>
+<h2>What Is Machine Learning-Based Matching?</h2>
+<p>Machine learning matching trains a classifier on labeled record pairs (match versus non-match) to learn how field-level similarity features interact. Where probabilistic matching uses predefined weights, an ML model learns the weights, and the non-linear interactions between them, from training data.</p>
+<p>The strongest approaches use gradient-boosted trees (XGBoost, LightGBM) or transformer-based models that capture semantic similarity, recognizing that “IBM” and “International Business Machines” denote the same entity. <strong>In published entity-matching benchmarks, deep learning methods reach the highest F1 scores on clean structured datasets, though accuracy varies by data type and degrades on noisy data (</strong><a href="https://pages.cs.wisc.edu/~anhai/papers1/deepmatcher-sigmod18.pdf">Mudgal et al., SIGMOD 2018</a><strong>).</strong></p>
+<p>The trade-off is threefold. ML models need labeled training data, often thousands of balanced match and non-match pairs; their decisions are harder to explain than deterministic or probabilistic rules; and they require retraining as data distributions shift. For regulated industries where every match must be auditable under HIPAA, SOX, or GDPR, opaque ML approaches face real compliance obstacles.</p>
+<p>This is the gap MatchSense closes. <strong>MatchSense is pre-trained AI entity resolution that runs on-premise and returns an explainable reason for every match, so teams get machine-learning recall without giving up the auditability regulated environments require.</strong></p>
+<p>MatchSense is deterministic, not generative, and is not a large language model, so the same input always produces the same output. For exact-rule and fuzzy matching with fully transparent scoring and no training period, <a href="/platform/matchcore">MatchCore</a> handles the deterministic and probabilistic passes, while <a href="/platform/matchsense">MatchSense</a> handles the AI-driven resolution of the hardest records.</p>
+<h2>How Should You Combine Techniques in a Hybrid Workflow?</h2>
+<p>The most effective enterprise implementations do not pick one technique; they layer them. A typical hybrid workflow runs in three passes, each handling the records the previous pass could not resolve.</p>
+<h3>Pass 1: Deterministic (High-Confidence Exact Matches)</h3>
+<p>Apply deterministic rules on strong identifiers (SSN, email, account number) to resolve the easiest matches instantly, with no review required. A typical pass clears 50 to 70 percent of true duplicates.</p>
+<h3>Pass 2: Probabilistic and Fuzzy (Moderate-Confidence Matches)</h3>
+<p>For records left unresolved, apply probabilistic scoring with fuzzy comparison functions on names, addresses, phone numbers, and dates. Records above the upper threshold merge automatically, and records between thresholds go to review. This pass typically resolves another 20 to 35 percent.</p>
+<h3>Pass 3: Machine Learning for Edge Cases</h3>
+<p>For the remaining ambiguous pairs, often 5 to 10 percent of candidates, apply an ML model trained on the organization's own data patterns. The model catches cases where no single field is decisive but the combination of weak signals indicates a match, feeding a review queue with confidence scores and feature explanations.</p>
+<p><strong>This layered approach maximizes accuracy while preserving transparency: explainable rules resolve the bulk of matches, and ML is reserved for the cases rules cannot settle.</strong></p>
+<div class="w-embed">&lt;<blockquote style="border-left:4px solid #5A189A;padding:20px 24px;margin:32px 0;background:#1a2332;border-radius:0 8px 8px 0;">
+  <p style="font-size:16px;line-height:1.6;color:#fff;font-style:italic;margin:0 0 12px 0;">"Layering deterministic, probabilistic, and fuzzy passes meant 91 percent of our duplicates were resolved automatically. The review queue shrank to a fraction of what it had been."</p>
+  <p style="color:#fff;font-size:14px;margin:0 0 16px 0;">— Devin Walsh, Lead Data Engineer, Allerton Systems Group</p>
+  <div style="display:inline-block;background:#5A189A;color:#fff;font-size:13px;font-weight:bold;padding:6px 14px;border-radius:4px;letter-spacing:0.5px;">Hybrid matching resolved 91% of duplicates without manual review</div>
+</blockquote></div>
+<h2>How Do You Measure Matching Accuracy?</h2>
+<p>Matching accuracy is measured with three metrics borrowed from information retrieval: precision, recall, and the F1 score. <strong>Precision is the share of declared matches that are correct, recall is the share of true matches the system actually found, and F1 is their harmonic mean, a single number that balances the two.</strong></p>
+<p>A high-precision, low-recall configuration merges only the obvious duplicates and misses harder ones, while high recall with low precision over-merges distinct records. The right balance depends on cost: in healthcare, a false merge of two patients is more dangerous than a missed duplicate, so precision is weighted higher. Thresholds are the control that moves a configuration along this precision-recall curve.</p>
+<h2>How Do You Tune Match Thresholds?</h2>
+<p>Thresholds set the score above which a pair is auto-merged and below which it is rejected, with a review band in between. <strong>Start by labeling a representative sample of pairs, then choose thresholds that hit your target precision on that sample before applying them to the full dataset.</strong></p>
+<p>Raising the upper threshold increases precision and shrinks the auto-merge set, while lowering it increases recall but sends more borderline pairs through. Most enterprise teams tune per entity type and per field, because the score distribution for company names differs from the distribution for personal names. Reviewing the pairs that fall in the manual-review band is the fastest way to calibrate.</p>
+<h2>Real-Time Versus Batch Matching</h2>
+<p>Matching runs in two modes: batch, which processes large volumes on a schedule, and real-time, which matches a single record the moment it is created or queried. <strong>Real-time matching through an API prevents duplicates at the point of entry, while batch matching cleans accumulated records overnight.</strong></p>
+<p>Batch suits migrations, periodic deduplication, and nightly consolidation. Real-time suits customer onboarding, fraud checks, and any workflow where a duplicate must be caught before it is saved. Many teams run both: a nightly batch job for maintenance and a real-time API for new records.</p>
+<h2>How Does Blocking Affect Technique Selection?</h2>
+<p>Blocking (partitioning records into subsets so the system avoids comparing every record to every other) is not a matching technique, but it determines which techniques are computationally feasible. At 10 million records, the O(n squared) comparison space is roughly 50 trillion pairs, and without blocking only the simplest deterministic rules can run in reasonable time.</p>
+<p><strong>Effective blocking removes the vast majority of non-candidate pairs while retaining nearly all true matches.</strong> The blocking key interacts with technique choice: blocking on last name plus ZIP code works for deterministic and probabilistic matching, but phonetic blocking (grouping by Soundex code) is needed so fuzzy matching can catch name variants that cross blocks.</p>
+<h2>Choosing the Right Technique for Your Data</h2>
+<p>There is no universally best data matching technique; the right choice depends on data quality, completeness, volume, and your regulatory environment. <a href="/resources/data-profiling-tools">Data profiling tools</a> are the standard first step for assessing quality and completeness before any technique is selected.</p>
+<p>For most enterprise datasets, a hybrid approach that layers deterministic, probabilistic, fuzzy, and optionally ML techniques in sequence delivers the highest accuracy with the strongest auditability. When matching is extended with clustering and canonicalization to produce one unified record per entity, the discipline becomes entity resolution; our <a href="/resources/entity-resolution-guide">entity resolution guide</a> covers that progression.</p>
+<p>MatchLogic supports all four technique categories on a single on-premise platform, with configurable thresholds per entity type and per field. Every match decision is logged in full: which algorithms fired, what scores they produced, and which threshold classified the pair.</p>
+<p>‍</p>
+<h2><strong>Frequently Asked Questions</strong></h2>
+<h3><strong>What are the four main data matching techniques?</strong></h3>
+<p>The four main techniques are deterministic (exact-rule matching on identifiers), probabilistic (weighted-score matching based on the Fellegi-Sunter model), fuzzy (string-similarity algorithms like Jaro-Winkler and Levenshtein), and machine learning-based (trained classifiers that learn matching patterns from labeled data). Enterprise implementations typically combine all four in hybrid workflows.</p>
+<h3><strong>Which fuzzy matching algorithm is best for person names?</strong></h3>
+<p>Jaro-Winkler is generally the best algorithm for person names because its prefix bonus rewards strings that share the same first characters (capturing that "Robert" and "Roberto" are likely the same person). For phonetic name variants ("Catherine" vs. "Katherine"), Soundex or Double Metaphone is more effective. Most enterprise tools apply both in parallel.</p>
+<h3><strong>How much labeled data does ML-based matching require?</strong></h3>
+<p>ML-based matching typically requires at least 1,000 labeled record pairs (balanced between matches and non-matches) for acceptable accuracy. Larger training sets (5,000+ pairs) produce more reliable models, especially for complex data with multiple entity types. Active learning approaches can reduce labeling effort by focusing human review on the most informative pairs.</p>
+<h3><strong>Can matching techniques run on-premise?</strong></h3>
+<p>Yes. On-premise platforms like MatchLogic execute all matching techniques (deterministic, probabilistic, fuzzy, and ML) within your secured infrastructure. Match scores, algorithms, and audit trails are generated and stored locally, ensuring sensitive data never leaves your network.</p>

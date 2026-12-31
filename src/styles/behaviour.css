@@ -1,0 +1,152 @@
+/*
+ * Styles that the Webflow site applied through custom code or at runtime with
+ * JavaScript (interactions). They live here so pages render correctly before,
+ * and without, any script.
+ */
+
+/* ---- site-wide custom code */
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- rich text: figures and quotes (was blog_image_fixer.js setting inline styles) */
+.w-richtext figure,
+.w-richtext [class*='richtext-figure'] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 2em auto !important;
+  text-align: center !important;
+}
+.w-richtext figure img,
+.w-richtext [class*='richtext-figure'] img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+.w-richtext blockquote {
+  max-width: 90% !important;
+  margin: 2em auto !important;
+}
+
+/* ---- FAQ accordion */
+.w-mod-js [data-faq]:not(.is-open) > [data-faq-answer] {
+  height: 0;
+}
+.faq-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.faq-icon-v {
+  transform-box: view-box;
+  transform-origin: 16.283px 16.185px;
+}
+[data-faq].is-open .faq-icon-v {
+  transform: rotate(90deg);
+}
+[data-faq] > :first-child:focus-visible {
+  outline: 2px solid #9b5de5;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---- mobile menu button: three lines become a cross */
+.menu-button-line {
+  transition:
+    rotate 250ms cubic-bezier(0, 0, 0.58, 1),
+    translate 500ms cubic-bezier(0.075, 0.82, 0.165, 1) 250ms,
+    opacity 0s 250ms;
+}
+.w-nav-button.w--open .menu-button-line {
+  transition:
+    translate 250ms cubic-bezier(0, 0, 0.58, 1),
+    rotate 500ms cubic-bezier(0.075, 0.82, 0.165, 1) 250ms,
+    opacity 0s 250ms;
+}
+.w-nav-button.w--open .menu-button-line.top {
+  translate: 0 6px;
+  rotate: 225deg;
+}
+.w-nav-button.w--open .menu-button-line.middle {
+  opacity: 0;
+}
+.w-nav-button.w--open .menu-button-line.last {
+  translate: 0 -6px;
+  rotate: 315deg;
+}
+.w-mod-js .dropdown-footer-wrapper.tablet {
+  display: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+/* the open menu can be taller than the screen */
+.w-nav-overlay {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---- article hero image: slow parallax driven by src/scripts/site.js */
+.w-mod-js .subpage-hero-image {
+  transform: scale3d(1.2, 1.2, 1);
+  will-change: transform;
+}
+
+/* ---- arrow button (404 page): arrow slides through on hover. Desktop only, as on the Webflow site. */
+@media (min-width: 992px) {
+  .button .button-arrow {
+    transition: transform 750ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .button .button-arrow-left {
+    transform: translate3d(-100%, 0, 0);
+    transition: transform 500ms cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .button:hover .button-arrow {
+    transform: translate3d(100%, 0, 0);
+    transition: transform 250ms cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .button:hover .button-arrow-left {
+    transform: translate3d(0, 0, 0);
+    transition: transform 750ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button-line,
+  .w-nav-button.w--open .menu-button-line,
+  .button .button-arrow,
+  .button .button-arrow-left {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+  .w-mod-js .subpage-hero-image {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Demo request form on /get-demo (a native form; it used to be a Fillout embed)
+   --------------------------------------------------------------------------- */
+select.ft-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: auto;
+  padding-right: 42px;
+  color-scheme: dark;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1aa' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+/* nothing chosen yet: looks like a placeholder */
+select.ft-input:invalid {
+  color: #7d7d86;
+}
+
+.ft-input:focus-visible {
+  outline: 2px solid #9d4edd;
+  outline-offset: 1px;
+}

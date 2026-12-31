@@ -1,0 +1,153 @@
+<p>Connecting an LLM to a data quality platform means registering the platform's MCP server with an MCP-compatible client, so the model can discover the platform's tools and direct its workflows. The connection carries instructions and status, and in a control-plane design it never carries records. Once connected, an operator can direct cleansing and matching work in plain language, with each run confirmed before it executes.</p>
+<p>The setup is deliberately unglamorous. There is no pipeline to build and no SDK to learn; the work is choosing a client, registering the server, and establishing who approves what, after which the platform's <a href="/resources/data-matching-guide">data matching</a> operations become something the team can direct conversationally.</p>
+<p>This walkthrough covers the prerequisites, the client choice, the connection steps, and the first workflow to run.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><strong>The connection is a client registration, not an integration project.</strong> You register the platform’s MCP server with an MCP-compatible client, and the client discovers the available tools.</li>
+    <li><strong>Any MCP-compatible LLM works.</strong> Claude Desktop and Claude Code are the common starting points; agent frameworks and self-hosted models fit automation and isolated environments.</li>
+    <li><strong>Instructions travel, records do not.</strong> In a control-plane design the connection carries workflow direction and status while the data stays inside the platform.</li>
+    <li><strong>Run a supervised sample workflow first.</strong> It verifies discovery, exercises the approval gate, and lets you inspect exactly what crosses the protocol.</li>
+    <li><strong>The AI proposes, you confirm.</strong> Set the approval owner before the first production run, not after it.</li>
+  </ul>
+</section></div>
+<h2>What Do You Need Before You Start?</h2>
+<p>Four things, and three of them are decisions rather than software. You need a platform that ships a workflow-class MCP server, a client to connect from, a network path between client and server, and a named person who owns approvals.</p>
+<p>The last one matters most. The propose-and-confirm model only works if confirmation is somebody's job, so decide before connecting whether that is the data steward, the platform specialist, or the requesting analyst for low-stakes runs.</p>
+<h2>Which MCP Client Should You Use?</h2>
+<p>The client is where the conversation happens and where the model runs or is reached from. The table covers the common options.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Client</th>
+      <th>Best for</th>
+      <th>Where the model runs</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Claude Desktop</td>
+      <td>Operators and analysts directing runs conversationally</td>
+      <td>Cloud (Anthropic)</td>
+      <td>Fastest start; control conversation leaves the network, records do not</td>
+    </tr>
+    <tr>
+      <td>Claude Code</td>
+      <td>Technical teams scripting and supervising workflows</td>
+      <td>Cloud (Anthropic)</td>
+      <td>Suits teams already working in terminal or IDE contexts</td>
+    </tr>
+    <tr>
+      <td>Agent framework</td>
+      <td>Scheduled and multi-step orchestration</td>
+      <td>Depends on the model configured</td>
+      <td>Approval gates must be preserved in the framework’s flow</td>
+    </tr>
+    <tr>
+      <td>Self-hosted model stack</td>
+      <td>Isolated and high-sensitivity environments</td>
+      <td>Inside your network</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The choice is reversible. Because the server side does not change, teams commonly start with Claude Desktop for the pilot and add a framework or a self-hosted stack once the operating pattern settles.</p>
+<h2>How Do You Connect, Step by Step?</h2>
+<h3>1. Choose the client and the approval owner</h3>
+<p>Pick from the table above based on who will direct runs and what may leave your network. Name the approval owner at the same time; the two decisions belong together.</p>
+<h3>2. Register the MCP server with the client</h3>
+<p>Add the platform's MCP server to the client's configuration using the registration details from your deployment; the exact snippet comes from your platform's documentation, and the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> site documents the client-side format for each supported client.</p>
+<h3>3. Verify discovery</h3>
+<p>A successful connection shows the platform's tools in the client's tool list. If the list is empty, the problem is the network path or the registration, not the model.</p>
+<h3>4. Run a supervised sample workflow</h3>
+<p>Direct a small run on sample data: a <a href="/resources/data-cleansing-guide">data cleansing</a> pass or a limited dedupe against a test file. Watch the proposal appear, confirm it deliberately, and inspect what crossed the protocol.</p>
+<h3>5. Set the operating routine</h3>
+<p>Agree which request types are pre-approved for immediate confirmation and which require the specialist's review. Write it down; the routine is the difference between a pilot and a practice.</p>
+<h2>What Should the First Production Workflow Be?</h2>
+<p>Choose the run your team already trusts, executed the new way. A routine deduplication or standardization job with known expected results verifies the whole chain (proposal quality, approval flow, result reporting) without introducing a new data question at the same time; what to check during that run is covered in our guide to <a href="/resources/mcp-server-data-security">MCP server data security</a>.</p>
+<p>Resist starting with the hardest problem. The first workflow is infrastructure validation, and the exotic use cases go better once the routine ones are boring.</p>
+<h2>What Changes for the Team Afterward?</h2>
+<p>A university system shows the shift. Its data services group maintains 2.4 million student, applicant, and alumni records, roughly 130,000 unique individuals once enrollment and interaction history is separated, and every matching request used to queue behind one data engineer who knew the tool.</p>
+<p>After connecting a client, the registrar's office directs routine matching in plain language and the engineer reviews proposals instead of building every run by hand. The mechanics of what the agent can and cannot do in that arrangement are in our walkthrough of the <a href="/resources/mcp-server-entity-resolution">MCP server for entity resolution</a> and data matching.</p>
+<p>For institutions where instructions themselves cannot leave the network, the same setup runs with a self-hosted model; that posture is covered in our guide to <a href="/resources/air-gapped-agentic-workflows">air-gapped agentic workflows</a>.</p>
+<h2>Conclusion</h2>
+<p>Connecting Claude or any LLM to a data quality platform is a small technical step attached to two important decisions: which client fits your network posture, and who owns confirmation. Get those right and the connection itself is a configuration entry.</p>
+<p>The pattern to preserve through every choice is constant. The AI proposes, you confirm, and the records never enter the conversation.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Which LLMs can connect to a data quality platform?</h3>
+<p>Any model reachable through an MCP-compatible client: Claude through Claude Desktop or Claude Code, models wired into agent frameworks, or self-hosted models for isolated environments. The platform side is the same in every case.</p>
+<h3>Does connecting an LLM expose my data to the model?</h3>
+<p>Not in a control-plane design. The connection carries workflow instructions, identifiers, and status; the records stay inside the platform's environment. Verify it during the supervised first run by inspecting tool-call payloads.</p>
+<h3>Do I need developers to set up the connection?</h3>
+<p>Registration is a configuration task rather than a development project, though technical review belongs in the loop for the network path and the payload inspection. No SDK work or pipeline building is involved.</p>
+<h3>Can the agent run workflows on a schedule?</h3>
+<p>Yes, through an agent framework, provided the framework preserves the approval step. Scheduled proposals that wait for confirmation keep the operating rule intact; scheduled execution without confirmation does not.</p>
+<h3>What if my environment is air-gapped?</h3>
+<p>Use a self-hosted model as the client's LLM so the agent, the protocol traffic, and the platform all run inside your boundary. The connection steps are the same; only the model location changes.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which LLMs can connect to a data quality platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any model reachable through an MCP-compatible client: Claude through Claude Desktop or Claude Code, models wired into agent frameworks, or self-hosted models for isolated environments. The platform side is the same in every case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does connecting an LLM expose my data to the model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in a control-plane design. The connection carries workflow instructions, identifiers, and status; the records stay inside the platform's environment. Verify it during the supervised first run by inspecting tool-call payloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need developers to set up the connection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Registration is a configuration task rather than a development project, though technical review belongs in the loop for the network path and the payload inspection. No SDK work or pipeline building is involved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent run workflows on a schedule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, through an agent framework, provided the framework preserves the approval step. Scheduled proposals that wait for confirmation keep the operating rule intact; scheduled execution without confirmation does not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my environment is air-gapped?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a self-hosted model as the client's LLM so the agent, the protocol traffic, and the platform all run inside your boundary. The connection steps are the same; only the model location changes."
+      }
+    }
+  ]
+}
+</script></div>

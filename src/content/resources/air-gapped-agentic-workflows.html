@@ -1,0 +1,141 @@
+<p>An air-gapped agentic workflow is an AI-agent-operated process in which the model, the protocol traffic, and the executing platform all run inside a network with no external connectivity. With MCP, the pattern pairs a self-hosted LLM with an on-premise platform: the agent proposes and sequences work locally, a human confirms, and nothing leaves the boundary, neither data nor instructions.</p>
+<p>The question comes up because agent tooling assumes the cloud by default, while the environments that most need automated data work, in government, defense-adjacent industries, healthcare, and finance, often forbid it. This article covers the postures available and what a fully contained deployment of <a href="/resources/entity-resolution-guide">entity resolution</a> and matching workflows requires.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><strong>An air-gapped agentic workflow keeps everything inside the boundary.</strong> The model, the protocol traffic, and the executing platform all run in a network with no external connectivity.</li>
+    <li><strong>A cloud-hosted LLM breaks the gap even when the data wall holds.</strong> The control conversation itself leaves the network, which some environments cannot permit.</li>
+    <li><strong>Three network postures cover the field.</strong> Cloud control plane, private network with a self-hosted model, and fully air-gapped; each has a defined footprint.</li>
+    <li><strong>The operating rule survives isolation.</strong> The AI proposes, you confirm, and every action is logged, whether the model runs in a cloud or in a sealed rack.</li>
+    <li><strong>On-premise platforms make the pattern practical.</strong> When the engine already runs inside the boundary, adding a self-hosted model completes the loop.</li>
+  </ul>
+</section></div>
+<h2>Why Does the Usual Agent Stack Break the Air Gap?</h2>
+<p>The standard setup reaches a cloud-hosted model. Even in a strong control-plane design where records never cross the protocol, the conversation itself does: goals, workflow proposals, confirmations, and status summaries all transit to wherever the model runs.</p>
+<p>For most enterprises that is an acceptable footprint, because the sensitive asset is the data and the data stays home. For an air-gapped environment it is disqualifying by definition, since the gap admits no external traffic of any kind.</p>
+<p>The fix is not to abandon the pattern but to relocate the model. Everything else about agent operation works identically inside the boundary.</p>
+<h2>What are the Three Network Postures for MCP Workflows?</h2>
+<p>Deployments cluster into three postures, distinguished by exactly one question: what leaves the network.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Posture</th>
+      <th>What leaves the network</th>
+      <th>Model location</th>
+      <th>Fits</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cloud control plane</td>
+      <td>Instructions and status only; never records</td>
+      <td>Hosted (for example, Claude via Claude Desktop)</td>
+      <td>Most regulated enterprises where data residency is the binding constraint</td>
+    </tr>
+    <tr>
+      <td>Private network</td>
+      <td>Nothing in normal operation</td>
+      <td>Self-hosted model inside the corporate network</td>
+      <td>High-sensitivity environments with strict egress policies</td>
+    </tr>
+    <tr>
+      <td>Fully air-gapped</td>
+      <td>Nothing, by physical or logical isolation</td>
+      <td>Self-hosted model inside the isolated enclave</td>
+      <td>Classified, defense-adjacent, and sealed operational environments</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The postures are a spectrum of the same architecture rather than three products. Moving between them changes where the model runs and how updates arrive, and nothing about the operating rule.</p>
+<h2>What Does a Fully Air-Gapped Deployment Require?</h2>
+<p>Four components, all inside the boundary. A self-hosted model, typically an open-weight model on local hardware; an MCP client that runs locally; the on-premise platform with its MCP server; and an offline update process for moving model weights and software versions across the gap under change control.</p>
+<p>The protocol itself cooperates. The <a href="https://modelcontextprotocol.io">Model Context Protocol</a> supports local transports between client and server, so no part of the connection depends on external services once the components are inside.</p>
+<p>Capability trade-offs deserve honest treatment. Self-hosted models trail the strongest hosted models on complex orchestration, which argues for keeping air-gapped agent scope focused on routine, well-defined workflows where the proposal quality gap matters least.</p>
+<h2>Does the Operating Rule Change Inside the Gap?</h2>
+<p>No, and that is the point worth internalizing. The AI proposes, you confirm; the approval gate, the data wall between the model and the records, and per-action logging all function identically whether the model is hosted or sealed in the enclave.</p>
+<p>If anything, isolation raises the value of the gate. Air-gapped environments are usually air-gapped because the records are exceptionally sensitive, and a logged human confirmation in front of every change is what makes agent operations defensible there at all; the full security stack is laid out in our guide to <a href="/resources/mcp-server-data-security">MCP server data security</a>.</p>
+<h2>What Does This Look Like in a Working Deployment?</h2>
+<p>Consider a government benefits agency whose case systems hold 5.6 million case and constituent records, roughly 310,000 unique constituents once case history and correspondence are separated. Policy forbids any external connectivity for the enclave that processes them, and the agency still faces the same duplicate-constituent problem as any large organization.</p>
+<p>Inside the enclave, a self-hosted model connects to the platform's MCP server and a data steward directs monthly <a href="/resources/data-deduplication-guide">data deduplication</a> passes in plain language. Proposals appear, the steward confirms, the engine executes, and the complete log stays inside the boundary with everything else.</p>
+<p>MatchCore fits this posture because the platform side is already inside: it deploys on-premise, and pairing its MCP server with a self-hosted model extends the same containment to agent operations. The run mechanics are identical to the connected case described in our walkthrough of the <a href="/resources/mcp-server-entity-resolution">MCP server for entity resolution</a> and data matching.</p>
+<h2>Conclusion</h2>
+<p>Air-gapped agentic workflows are not a contradiction; they are a relocation. Move the model inside the boundary, keep the on-premise platform where it already runs, and agent-operated matching works in environments that will never touch a cloud API.</p>
+<p>The constants matter more than the posture. The AI proposes, you confirm, the model never accesses the records, and the log stays wherever your rules require it to stay.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Can AI agents work without internet access?</h3>
+<p>Yes. A self-hosted model running on local hardware, an MCP client running locally, and an on-premise platform form a complete agent loop with no external connectivity. The pattern is in production use in isolated environments as of mid 2026.</p>
+<h3>Does MCP require cloud connectivity?</h3>
+<p>No. The protocol supports local transports between client and server, so the connection works entirely inside a private network or an air-gapped enclave. Cloud involvement is a property of where the model runs, not of the protocol.</p>
+<h3>What kind of LLM can run air-gapped?</h3>
+<p>Self-hosted open-weight models deployed on local hardware. They trail the strongest hosted models on complex orchestration, so scoped, routine workflows are the right assignment, with a human confirming each proposal as in any posture.</p>
+<h3>Does any data leave the network in the private or air-gapped postures?</h3>
+<p>No. In the private network posture nothing leaves in normal operation, and in the fully air-gapped posture nothing can leave by construction. In the cloud control-plane posture, instructions and status transit to the hosted model while records stay inside.</p>
+<h3>Is agent operation auditable in an air-gapped environment?</h3>
+<p>Yes, and the audit trail is often stronger there. Every proposal, confirmation, and tool call is logged inside the boundary, so attribution of each change survives without depending on any external service.</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can AI agents work without internet access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A self-hosted model running on local hardware, an MCP client running locally, and an on-premise platform form a complete agent loop with no external connectivity. The pattern is in production use in isolated environments as of mid 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MCP require cloud connectivity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The protocol supports local transports between client and server, so the connection works entirely inside a private network or an air-gapped enclave. Cloud involvement is a property of where the model runs, not of the protocol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kind of LLM can run air-gapped?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Self-hosted open-weight models deployed on local hardware. They trail the strongest hosted models on complex orchestration, so scoped, routine workflows are the right assignment, with a human confirming each proposal as in any posture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does any data leave the network in the private or air-gapped postures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In the private network posture nothing leaves in normal operation, and in the fully air-gapped posture nothing can leave by construction. In the cloud control-plane posture, instructions and status transit to the hosted model while records stay inside."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is agent operation auditable in an air-gapped environment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and the audit trail is often stronger there. Every proposal, confirmation, and tool call is logged inside the boundary, so attribution of each change survives without depending on any external service."
+      }
+    }
+  ]
+}
+</script></div>

@@ -1,0 +1,95 @@
+---
+// Shared page shell: <head>, navigation, footer and third-party tags.
+import '../styles/fonts.css';
+import '../styles/framework.css';
+import '../styles/site.css';
+import '../styles/behaviour.css';
+import '../styles/enhance.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import HeadScripts from '../components/HeadScripts.astro';
+import BodyScripts from '../components/BodyScripts.astro';
+import { site, integrations, forms, enhancements } from '../config/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
+  twitterCard?: string;
+  robots?: string;
+  /** schema.org objects (or raw JSON strings) rendered as JSON-LD in <head> */
+  jsonLd?: unknown[];
+  bodyClass?: string;
+  /** Path used to highlight the current link in nav and footer. Defaults to the page URL. */
+  currentPath?: string;
+  /** Canonical path or absolute URL. Defaults to the page URL. */
+  canonical?: string;
+  /** ISO date of the last content change. Read by the sitemap, not rendered. */
+  lastModified?: string;
+  nav?: boolean;
+  footer?: boolean;
+}
+
+const p = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+const currentPath = p.currentPath ?? path;
+const canonical = new URL(p.canonical ?? path, site.url).href.replace(/\/$/, '');
+const ld = (p.jsonLd ?? []).map((x) => (typeof x === 'string' ? x : JSON.stringify(x, null, 2)));
+---
+
+<!doctype html>
+<html lang={site.locale} class={enhancements ? 'enh' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{p.title}</title>
+    {p.description !== undefined && <meta content={p.description} name="description" />}
+    {p.ogTitle !== undefined && <meta content={p.ogTitle} property="og:title" />}
+    {p.ogDescription !== undefined && <meta content={p.ogDescription} property="og:description" />}
+    {p.ogImage !== undefined && <meta content={p.ogImage} property="og:image" />}
+    {p.twitterTitle !== undefined && <meta content={p.twitterTitle} name="twitter:title" />}
+    {p.twitterDescription !== undefined && <meta content={p.twitterDescription} name="twitter:description" />}
+    {p.twitterImage !== undefined && <meta content={p.twitterImage} name="twitter:image" />}
+    {p.ogType !== undefined && <meta property="og:type" content={p.ogType} />}
+    {p.twitterCard !== undefined && <meta content={p.twitterCard} name="twitter:card" />}
+    {p.robots !== undefined && <meta content={p.robots} name="robots" />}
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link rel="canonical" href={canonical} />
+    <script is:inline>
+      !(function (o, c) {
+        var n = c.documentElement, t = ' w-mod-';
+        (n.className += t + 'js'), ('ontouchstart' in o || (o.DocumentTouch && c instanceof DocumentTouch)) && (n.className += t + 'touch');
+      })(window, document);
+    </script>
+    <link rel="preload" href="/fonts/agrandir-regular-fe8c1e.woff2" as="font" type="font/woff2" crossorigin />
+    <link href="/assets/fav-icon-web-profile-b64d5c.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" />
+    <link href="/assets/favicon-dark-theme-c0e596.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" />
+    <link href="/assets/webclip-1-bf66ed.png" rel="apple-touch-icon" />
+    {ld.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
+    <slot name="head" />
+    <HeadScripts />
+  </head>
+  <body class={p.bodyClass} data-turnstile-sitekey={forms.turnstileSiteKey || undefined}>
+    {
+      integrations.gtm.enabled && integrations.gtm.id && (
+        <noscript>
+          <iframe src={`https://www.googletagmanager.com/ns.html?id=${integrations.gtm.id}`} height="0" width="0" style="display:none;visibility:hidden" />
+        </noscript>
+      )
+    }
+    {p.nav !== false && <Nav currentPath={currentPath} />}
+    <main>
+      <slot />
+    </main>
+    {p.footer !== false && <Footer currentPath={currentPath} />}
+    <slot name="after-footer" />
+    <script src="../scripts/site.js"></script>
+    {enhancements && <script src="../scripts/enhance.js"></script>}
+    <BodyScripts />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+// Blog index: /blog, /blog/2, ... 9 articles per page, newest first.
+import Base from '../../layouts/Base.astro';
+import { getResources } from '../../lib/content';
+
+export async function getStaticPaths({ paginate }) {
+  const posts = (await getResources()).filter((p) => p.card);
+  return paginate(posts, { pageSize: 9 });
+}
+const { page } = Astro.props;
+const meta = {
+  "title": "Data Matching & Quality Blog | MatchLogic",
+  "description": "Practical guides on data matching, entity resolution, deduplication, and data quality. Built for data engineers, architects, and MDM practitioners.",
+  "ogTitle": "Data Matching & Quality Blog | MatchLogic",
+  "ogDescription": "Practical guides on data matching, entity resolution, deduplication, and data quality. Built for data engineers, architects, and MDM practitioners.",
+  "ogType": "website",
+  "twitterTitle": "Data Matching & Quality Blog | MatchLogic",
+  "twitterDescription": "Practical guides on data matching, entity resolution, deduplication, and data quality. Built for data engineers, architects, and MDM practitioners.",
+  "twitterCard": "summary_large_image"
+};
+---
+
+<Base {...meta} currentPath="/blog">
+<section class="hero-stack white"><div class="container-7"><div class="hero-wrapper-two"><h1 class="heading-147">MatchLogic Blogs</h1><p class="margin-bottom-24px">Expert guides on data matching, entity resolution, deduplication, cleansing, and standardization, built for data engineers, architects, and IT leaders.</p></div></div></section><section class="section-14 white"><div class="w-layout-blockcontainer container w-container"><div class="w-dyn-list"><div role="list" class="collection-list w-dyn-items w-row">{page.data.map((post) => (<div role="listitem" class="collection-item w-dyn-item w-col w-col-4"><img {...post.card.image} /><div class="w-layout-vflex flex-block"><h3 class="heading-146 dark-blue">{post.card.title}</h3><div class:list={["text-block-126 dark-blue", !post.card.summary && "w-dyn-bind-empty"]}>{post.card.summary}</div><a href={`/resources/${post.slug}`} class="button-13 w-button">Read More</a></div></div>))}</div><div role="navigation" aria-label="List" class="w-pagination-wrapper">{page.url.prev && <a href={page.url.prev} aria-label="Previous Page" class="w-pagination-previous"><svg class="w-pagination-previous-icon" height="12px" width="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" transform="translate(0, 1)"><path fill="none" stroke="currentColor" fill-rule="evenodd" d="M8 10L4 6l4-4"></path></svg><div class="w-inline-block">Previous</div></a>}{page.url.next && <a href={page.url.next} aria-label="Next Page" class="w-pagination-next next"><div class="w-inline-block">Next</div><svg class="w-pagination-next-icon" height="12px" width="12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" transform="translate(0, 1)"><path fill="none" stroke="currentColor" fill-rule="evenodd" d="M4 2l4 4-4 4"></path></svg></a>}</div></div></div></section>
+</Base>

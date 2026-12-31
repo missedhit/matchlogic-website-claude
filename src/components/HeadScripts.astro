@@ -1,0 +1,75 @@
+---
+// Third-party tags, loaded in the same order as the Webflow site did.
+// IDs live in src/config/site.ts.
+import { integrations as i } from '../config/site';
+---
+
+{
+  i.googleAds.enabled && i.googleAds.id && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${i.googleAds.id}`} />
+      <script is:inline define:vars={{ adsId: i.googleAds.id }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', adsId);
+      </script>
+    </>
+  )
+}
+{
+  i.gtm.enabled && i.gtm.id && (
+    <script is:inline define:vars={{ gtmId: i.gtm.id }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', gtmId);
+    </script>
+  )
+}
+{i.enzuzo.enabled && i.enzuzo.src && <script is:inline src={i.enzuzo.src} />}
+{
+  i.helpScout.enabled && i.helpScout.id && (
+    <script is:inline define:vars={{ beaconId: i.helpScout.id }}>
+      !(function (e, t, n) {
+        function a() {
+          var e = t.getElementsByTagName('script')[0], n = t.createElement('script');
+          (n.type = 'text/javascript'), (n.async = !0), (n.src = 'https://beacon-v2.helpscout.net'), e.parentNode.insertBefore(n, e);
+        }
+        if (((e.Beacon = n = function (t, n, a) { e.Beacon.readyQueue.push({ method: t, options: n, data: a }); }), (n.readyQueue = []), 'complete' === t.readyState)) return a();
+        e.attachEvent ? e.attachEvent('onload', a) : e.addEventListener('load', a, !1);
+      })(window, document, window.Beacon || function () {});
+      window.Beacon('init', beaconId);
+    </script>
+  )
+}
+{
+  i.leadfeeder.enabled && i.leadfeeder.id && (
+    <script is:inline define:vars={{ lfId: i.leadfeeder.id }}>
+      (function (ss, ex) {
+        window.ldfdr = window.ldfdr || function () { (ldfdr._q = ldfdr._q || []).push([].slice.call(arguments)); };
+        (function (d, s) {
+          var fs = d.getElementsByTagName(s)[0];
+          function ce(src) { var cs = d.createElement(s); cs.src = src; cs.async = 1; fs.parentNode.insertBefore(cs, fs); }
+          ce('https://sc.lfeeder.com/lftracker_v1_' + ss + (ex ? '_' + ex : '') + '.js');
+        })(document, 'script');
+      })(lfId);
+    </script>
+  )
+}
+{i.contentsquare.enabled && i.contentsquare.src && <script is:inline src={i.contentsquare.src} />}
+{
+  i.clarity.enabled && i.clarity.id && (
+    <script is:inline define:vars={{ clarityId: i.clarity.id }}>
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', clarityId);
+    </script>
+  )
+}

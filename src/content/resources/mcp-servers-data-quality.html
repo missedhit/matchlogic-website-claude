@@ -1,0 +1,157 @@
+<p>An MCP server for data quality is any implementation of the Model Context Protocol that connects an AI assistant to a data quality tool, and as of mid 2026 they are close to standard across the category. What each one does varies enormously: some answer questions about metadata, some monitor results, some assist configuration, and a small minority operate workflows. Mapping those differences matters more than counting the checkboxes.</p>
+<p>The variation is invisible in vendor language, because every implementation earns the same AI-ready label. This blog maps the field by tool category and server class, with particular attention to <a href="/resources/data-matching-guide">data matching</a> and deduplication platforms, where the gap between the label and the capability is widest.</p>
+<div class="w-embed"><style>
+.ml-takeaways{font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f5f6f8;border-left:4px solid #5A189A;padding:22px 26px;margin:2em 0;border-radius:0 8px 8px 0}
+.ml-takeaways h2{font-size:24px;line-height:1.3;margin:0 0 10px 0;color:#1f2433}
+.ml-takeaways p{font-size:15px;line-height:1.6;margin:0 0 16px 0;color:#4b5563}
+.ml-takeaways ul{margin:0;padding-left:20px}
+.ml-takeaways li{font-size:15px;line-height:1.6;margin:0 0 12px 0}
+.ml-takeaways li:last-child{margin-bottom:0}
+.ml-takeaways strong{color:#1f2433}
+</style>
+
+
+<section class="ml-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><strong>MCP servers are close to standard across data quality tooling.</strong> Observability platforms, catalogs, pipeline tools, and matching platforms all ship them, and they do very different jobs.</li>
+    <li><strong>Most servers read; few operate.</strong> The common patterns are querying metadata, monitoring results, and answering documentation questions, not running workflows.</li>
+    <li><strong>Three classes sort the field.</strong> Documentation assistants, configuration assistants, and workflow operators; the class matters more than the checkbox.</li>
+    <li><strong>Matching and deduplication is the least served category.</strong> Agent-operated matching workflows under human approval remain rare as of mid 2026.</li>
+    <li><strong>One demo request classifies any server.</strong> Ask the assistant to run a small pass and watch whether anything can execute, and what approval stands in front of it.</li>
+  </ul>
+</section></div>
+<h2>Which Tool Categories Ship MCP Servers?</h2>
+<p>Four categories account for most of the servers now published. The table maps what their implementations typically expose.</p>
+<div class="w-embed"><style>
+.ml-table{width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;margin:1.5em 0}
+.ml-table th,.ml-table td{border:1px solid #e2e5ea;padding:10px 12px;text-align:left;vertical-align:top}
+.ml-table thead th{background:#1f2433;color:#ffffff;font-weight:600}
+.ml-table tbody tr:nth-child(even){background:#f5f6f8}
+</style>
+
+
+<table class="ml-table">
+  <thead>
+    <tr>
+      <th>Tool category</th>
+      <th>What their MCP servers typically do</th>
+      <th>Dominant server class</th>
+      <th>What that means for you</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Observability and monitoring platforms</td>
+      <td>Query test results, alerts, and quality metrics; summarize incidents</td>
+      <td>Configuration assistant (read-heavy)</td>
+      <td>Faster triage and reporting; detection stays the product’s job</td>
+    </tr>
+    <tr>
+      <td>Catalogs and governance platforms</td>
+      <td>Look up lineage, definitions, ownership, and policy metadata</td>
+      <td>Configuration assistant (read-heavy)</td>
+      <td>Context on tap for analysts; no data operations involved</td>
+    </tr>
+    <tr>
+      <td>ETL and pipeline tools</td>
+      <td>Generate and validate transformations; inspect job status</td>
+      <td>Configuration assistant, some execution</td>
+      <td>Development speed; production execution varies by design</td>
+    </tr>
+    <tr>
+      <td>Matching and deduplication platforms</td>
+      <td>Mostly documentation and SDK assistance where servers exist at all</td>
+      <td>Documentation assistant</td>
+      <td>Helps developers integrate; matching operations stay manual</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>The pattern across the table is consistent. Reading and assisting are common, and operating is rare, because operation forces the hard design questions of approval, logging, and data access that read-only servers never face.</p>
+<h2>Why Does the Same Checkbox Mean Different Things?</h2>
+<p>Because MCP standardizes the connection, not the capability. The protocol defines how an assistant discovers and calls tools; it says nothing about whether those tools read a metrics table or execute a matching run.</p>
+<p>The three-class taxonomy sorts the field faster than any feature list: documentation assistants, configuration assistants, and workflow operators, defined in our guide to <a href="/resources/agentic-entity-resolution">agentic entity resolution</a>. Every server in the table above lands in one of the three.</p>
+<p>A buyer who asks only whether a tool has an MCP server will shortlist four products that share nothing operationally. A buyer who asks which class it is compares like with like.</p>
+<h2>How Should a Buyer Cut Through the Label?</h2>
+<p>One demo request settles it. Ask the connected assistant to run a small matching or quality pass on sample data and watch what happens next.</p>
+<p>Through a documentation server, nothing can execute and the assistant explains instead. Through a read-heavy configuration server, you get information about existing results but no new run; through a workflow operator, a proposal appears with a confirmation step in front of it.</p>
+<p>The observation takes minutes and cannot be faked, because the tool surface either includes execution or it does not.</p>
+<h2>What Questions Belong in an RFP?</h2>
+<p>Five questions turn the classification into procurement language.</p>
+<h3>1. Which class is the server?</h3>
+<p>Ask the vendor to state whether the server documents, configures, or operates, using whatever terms they prefer, and demonstrate it live. The demo request above verifies the answer.</p>
+<h3>2. What crosses the protocol?</h3>
+<p>Request a sample tool-call payload for the most sensitive operation offered. Instructions, identifiers, and status are the expected contents; record data is a finding.</p>
+<h3>3. Where does execution run?</h3>
+<p>For operators: identify the executing environment and whether it can sit inside your infrastructure. For read-heavy servers, ask where the queried metadata lives instead.</p>
+<h3>4. What stands between proposal and change?</h3>
+<p>For any server that can execute, require a described approval model. Propose-and-confirm with named ownership is the answer that survives an audit.</p>
+<h3>5. What is logged?</h3>
+<p>Require per-action logging: proposals, confirmations, and tool calls as discrete attributable events. Ask to see the log from the demo you just ran.</p>
+<h2>Where Do Matching Platforms Stand?</h2>
+<p>Matching and deduplication is the least served category in the map, which is consequential because it is also the category that changes records. Where servers exist they mostly assist integration work, so <a href="/resources/data-deduplication-guide">data deduplication</a> and matching operations remain manual or scheduler-bound in most stacks.</p>
+<p>MatchCore is the exception the map predicts should be rare: a workflow-class server through which any LLM proposes and orchestrates cleansing and matching runs, with a human confirming each one and the model never accessing the records. The architecture behind that design is covered in our walkthrough of the <a href="/resources/mcp-server-entity-resolution">MCP server for entity resolution</a> and data matching.</p>
+<p>A retail chain evaluating the category shows the method in practice. Its data team, responsible for 4.5 million customer and loyalty-transaction records covering roughly 260,000 unique customers, ran the demo request against three shortlisted tools and reclassified two of them from AI-ready to documentation-assist within a single evaluation call.</p>
+<h2>Conclusion</h2>
+<p>The MCP server field across data quality tooling is broad, real, and unevenly capable. Most implementations read and assist, a minority operate, and the AI-ready label covers all of them equally.</p>
+<p>Buyers do not need to track the field vendor by vendor to get this right. Classify by the three server classes, verify with the demo request, and put the five RFP questions in writing; the map takes care of itself from there.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Which data quality tools have MCP servers?</h3>
+<p>As of mid 2026, MCP servers are close to standard across observability platforms, data catalogs, and pipeline tools, and they are appearing in matching and deduplication platforms. Capability varies more than coverage: most servers read metadata or assist configuration, while workflow operation remains rare.</p>
+<h3>Are all data quality MCP servers the same?</h3>
+<p>No. They fall into three classes: documentation assistants that answer questions from vendor docs, configuration assistants that read metadata and help with setup, and workflow operators that propose and run actual operations under human approval. The class determines what the AI can do for you.</p>
+<h3>How do I test what a vendor's MCP server can do?</h3>
+<p>Ask the connected assistant to run a small matching or quality pass on sample data during the demo. Nothing executing means a documentation or read-only server; a workflow proposal with a confirmation step means an operator. The test takes minutes.</p>
+<h3>Do MCP servers for data quality access my data?</h3>
+<p>Read-heavy servers access metadata such as test results and lineage, which itself deserves review. Workflow operators vary by design: in a control-plane implementation the model directs runs while the records stay inside the platform's environment, verifiable by inspecting tool-call payloads.</p>
+<h3>Is there an MCP server that runs deduplication workflows?</h3>
+<p>Workflow-class servers in the matching and deduplication category are rare as of mid 2026. MatchCore ships one: any LLM proposes and orchestrates cleansing and matching workflows, a human confirms each run, and the model never accesses the records.</p>
+<p>‍</p>
+<div class="w-embed w-script"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which data quality tools have MCP servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As of mid 2026, MCP servers are close to standard across observability platforms, data catalogs, and pipeline tools, and they are appearing in matching and deduplication platforms. Capability varies more than coverage: most servers read metadata or assist configuration, while workflow operation remains rare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are all data quality MCP servers the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They fall into three classes: documentation assistants that answer questions from vendor docs, configuration assistants that read metadata and help with setup, and workflow operators that propose and run actual operations under human approval. The class determines what the AI can do for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test what a vendor's MCP server can do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask the connected assistant to run a small matching or quality pass on sample data during the demo. Nothing executing means a documentation or read-only server; a workflow proposal with a confirmation step means an operator. The test takes minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do MCP servers for data quality access my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read-heavy servers access metadata such as test results and lineage, which itself deserves review. Workflow operators vary by design: in a control-plane implementation the model directs runs while the records stay inside the platform's environment, verifiable by inspecting tool-call payloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an MCP server that runs deduplication workflows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Workflow-class servers in the matching and deduplication category are rare as of mid 2026. MatchCore ships one: any LLM proposes and orchestrates cleansing and matching workflows, a human confirms each run, and the model never accesses the records."
+      }
+    }
+  ]
+}
+</script></div>

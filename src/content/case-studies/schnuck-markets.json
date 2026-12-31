@@ -1,0 +1,40 @@
+{
+  "name": "Schnuck Markets",
+  "title": "How Schnucks Merged an Acquired Chain Into One Customer View in 9 Weeks",
+  "intro": "After Schnucks brought acquired stores under its banner and launched a rewards program, longtime shoppers from those stores scanned in as strangers, while many already existed in the system under a second identity. Matching the customer data into one household view took nine weeks, not the months a manual merge would have needed.",
+  "stats": [
+    {
+      "value": "9 weeks ",
+      "label": "Acquired stores folded into one customer view"
+    },
+    {
+      "value": "1.4M ",
+      "label": "Unique households unified across banners and channels"
+    },
+    {
+      "value": "85% ",
+      "label": "Manual loyalty-record merging eliminated"
+    },
+    {
+      "value": "+22 pts ",
+      "label": "Transactions tied to a known household"
+    }
+  ],
+  "seo": {
+    "title": "Schnucks Unifies Shopper Data in 9 Weeks | MatchLogic",
+    "description": "How Schnucks used MatchLogic to merge an acquired chain and its scattered customer data into one household view in nine weeks, ending manual record merging."
+  },
+  "card": {
+    "heading": "Schnuck Markets",
+    "description": "How Schnucks Merged an Acquired Chain Into One Customer View in 9 Weeks",
+    "image": {
+      "src": "/assets/schnucks-card-81f5a3.svg",
+      "loading": "lazy",
+      "alt": ""
+    },
+    "order": 2
+  },
+  "order": 2,
+  "lastModified": "2026-06-26T18:07:49.811Z",
+  "jsonLd": []
+}

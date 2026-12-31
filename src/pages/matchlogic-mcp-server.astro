@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+
+export const meta = {
+  "title": "MCP Server",
+  "description": "Resolve scattered enterprise records into accurate real-world identities with MatchSense, a pre-trained AI entity resolution engine. No rules, no model training, no LLMs.",
+  "ogTitle": "MCP Server",
+  "ogDescription": "Resolve scattered enterprise records into accurate real-world identities with MatchSense, a pre-trained AI entity resolution engine. No rules, no model training, no LLMs.",
+  "ogType": "website",
+  "twitterTitle": "MCP Server",
+  "twitterDescription": "Resolve scattered enterprise records into accurate real-world identities with MatchSense, a pre-trained AI entity resolution engine. No rules, no model training, no LLMs.",
+  "twitterCard": "summary_large_image",
+  "bodyClass": "body",
+  "lastModified": "2026-09-09T18:05:30.975Z"
+};
+---
+
+<Base {...meta}>
+<style slot="head" is:inline>
+/* hide in all tab links */
+.w-tab-link .tab-subtext { 
+  display: none;
+}
+
+/* show only in current tab link */
+.w-tab-link.w--current .tab-subtext { 
+  display: block;
+}
+</style>
+<section class="section platform"><div class="w-layout-blockcontainer container w-container"><div id="w-node-_9e2881c2-8e3a-44e7-0355-b9e580d85257-a97e3d37" class="w-layout-layout quick-stack-13-copy wf-layout-layout"><div class="w-layout-cell"><h1 class="heading-78-copy">MCP Server for Entity Resolution and Data Matching</h1><div class="div-block-113"><a href="/get-demo" class="button-14 w-button">Get a Demo</a><a href="/free-trial" class="button-11 w-button">Start Free Trial</a></div></div><div class="w-layout-cell cell-15-copy"><p class="paragraph-44">The MatchLogic MCP Server lets AI agents match, deduplicate, and resolve entity records through the Model Context Protocol, with all matching running inside your own environment. Any MCP-compatible agent, including Claude, ChatGPT, and Microsoft Copilot Studio, can call MatchLogic's matching engine as a tool: checking whether two records are the same supplier, deduplicating a contact list before a campaign, or resolving an account against master data before acting on it.</p><div class="div-block-113 mobile"><a href="/get-demo" class="button-14 w-button">Book a Demo</a><a href="/free-trial" class="button-11 w-button">Start Free Trial</a></div></div></div><img src="/assets/mcp-hero-visual-37818b.svg" loading="lazy" alt="" class="image-129" /></div><section class="section-24 spacing"><section class="section-25"><img src="/assets/camber-logo-94ebe9.svg" loading="lazy" alt="" class="portfolio-logo" /><img src="/assets/ja-frate-logistics-b03df1.svg" loading="lazy" alt="" class="portfolio-logo" /><img src="/assets/acuity-d981a0.svg" loading="lazy" alt="" class="portfolio-logo" /><img src="/assets/mid-michigan-community-actions-48c976.svg" loading="lazy" alt="" class="portfolio-logo" /><img src="/assets/the-medcor-group-67305b.svg" loading="lazy" alt="" class="portfolio-logo" /><img src="/assets/midwest-community-673058.svg" loading="lazy" alt="" class="portfolio-logo" /></section></section></section><section class="section bg-black"><div class="w-layout-blockcontainer container w-container"><div id="w-node-cfafa041-84bc-7b42-6e63-b1ff5c3c724a-a97e3d37" class="w-layout-layout wf-layout-layout"><div class="w-layout-cell"><h2 class="heading-137">What is an MCP server for data matching?</h2><div class="text-block-109">An MCP server for data matching exposes a matching engine's capabilities, such as fuzzy matching, deduplication, and entity resolution, as standardized tools that AI agents can discover and call.A golden record is the single best version of an entity, drawn from the strongest fields across every system. The AI decides which records describe the same entity; survivorship rules you control decide which of their values to keep. <br /><br />MCP (Model Context Protocol) is an open standard introduced by Anthropic in November 2024 and since adopted across major AI platforms, including OpenAI and Microsoft.You write the field-level rules: trust this source over that one, prefer the most complete value, favor the most recent, or apply your own logic. The rules then run across every resolved entity without manual work.<br /><br />Instead of building a separate integration for every agent framework, you connect MatchLogic once over MCP, and every compatible agent, copilot, and workflow can use the same matching tools with the same permissions and the same audit trail.</div></div><div class="w-layout-cell cell-43"><img loading="lazy" src="/assets/what-is-an-mcp-server-for-data-matching-40b9a4.svg" alt="" class="image-132" /></div></div></div></section><section class="section f8f6ff d-none"><div class="w-layout-blockcontainer container w-container"><div id="w-node-_5f90710f-80a4-7a3d-10ef-02fe429d27af-a97e3d37" class="w-layout-layout quick-stack-36 wf-layout-layout"><div class="w-layout-cell"><h2 class="heading-137">Why do AI agents need entity resolution?</h2><div class="text-block-109">AI agents fail on duplicate and fragmented data in a way traditional software does not: they act on it. An agent that sees "Acme Corp", "ACME Corporation", and "Acme Inc." as three different companies will email the same customer three times, approve a supplier that was blocked under a different spelling, or report pipeline numbers that double count accounts. Poor data quality already costs organizations an average of $12.9 million per year, according to Gartner, and agents compound the problem by making decisions at machine speed and at scale.An MCP server for data matching exposes a matching engine's capabilities, such as fuzzy matching, deduplication, and entity resolution, as standardized tools that AI agents can discover and call.A golden record is the single best version of an entity, drawn from the strongest fields across every system. The AI decides which records describe the same entity; survivorship rules you control decide which of their values to keep. <br /><br />Entity resolution is the trust layer that fixes this. It gives every agent one accurate answer to the question that underpins almost every business action: which of these records refer to the same real-world supplier, customer, contact, or product. With the MatchLogic MCP Server, agents get that answer from a governed matching engine instead of guessing from raw CRM or ERP data.</div></div><div class="w-layout-cell cell-43"><img loading="lazy" src="/assets/before-after-332a4c.svg" alt="" class="image-132" /></div></div></div></section><section class="section _121212 speaker"><div class="w-layout-blockcontainer container w-container"><div class="div-block-122"><div class="div-block-121"><h2 class="heading-141">What can AI agents do with the MatchLogic MCP Server?</h2><p class="paragraph-47">The MCP server exposes MatchLogic’s core matching capabilities as callable tools. In practice, connected agents can:</p></div></div><div id="w-node-_19f339c1-1703-e583-a829-5f9dd2968c29-a97e3d37" class="w-layout-layout quick-stack-38 wf-layout-layout"><div class="w-layout-cell cell-47"><div class="text-block-110">Compare records on demand.</div><div class="text-block-111">An agent passes two or more records and receives a match decision with a confidence score and a plain-language explanation of which fields matched and how. Useful inside approval flows, onboarding checks, and support workflows.</div></div><div class="w-layout-cell cell-47"><div class="text-block-110">Deduplicate datasets.</div><div class="text-block-111">An agent points MatchLogic at a table, file, or query result and receives duplicate groups ranked by confidence. Useful before campaign sends, data migrations, and reporting runs.</div></div><div class="w-layout-cell cell-47"><div class="text-block-110">Resolve an entity against master data.</div><div class="text-block-111">An agent submits a single record, such as a new vendor from an invoice, and receives the best existing match from your supplier, customer, contact, or product data, or confirmation that no match exists. Useful for preventing duplicate creation at the point of entry.</div></div><div class="w-layout-cell cell-47"><div class="text-block-110">Search matched data with natural language.</div><div class="text-block-111">An agent can ask questions like "do we already have this supplier under another name" and get an answer grounded in MatchLogic's fuzzy matching rather than exact string search.</div></div></div><div class="div-block-114"></div><h2 class="heading-142">How does it work?</h2><div id="w-node-_1e6c0842-3294-46d0-f575-f1a9b8502254-a97e3d37" class="w-layout-layout quick-stack-39 wf-layout-layout"><div class="w-layout-cell cell-48"><h3 class="heading-143">Deploy the MCP server alongside MatchLogic.</h3><p class="paragraph-49">It runs on the same on-premise infrastructure as your existing MatchLogic installation. There is no separate cloud service to stand up.</p></div><div class="w-layout-cell cell-49"><div><h3 class="heading-143">Register the endpoint with your agent platform.</h3><p class="paragraph-48">Add the MatchLogic MCP Server as a connector in Claude, ChatGPT, Copilot Studio, or any custom MCP client, with the credentials and permissions you choose.</p></div><img src="/assets/register-the-endpoint-with-your-agent-platform-a34023.svg" loading="lazy" alt="" class="image-124" /></div></div><div id="w-node-f50d2c66-a16a-12cf-cb4f-d3d3ba6c295d-a97e3d37" class="w-layout-layout quick-stack-40 wf-layout-layout"><div class="w-layout-cell cell-49"><div><h3 class="heading-143">Agents discover and call the tools.</h3><p class="paragraph-48">Connected agents see the available matching tools automatically and call them as part of their workflows, passing records or dataset references.</p></div><img src="/assets/agents-discover-and-call-the-tools-bc9e53.svg" loading="lazy" alt="" class="image-124" /></div><div class="w-layout-cell cell-48"><h3 class="heading-143">MatchLogic runs the match and returns governed results.</h3><p class="paragraph-49">The same fuzzy and exact matching engine you already trust processes the request locally and returns decisions, confidence scores, and explanations, all captured in the audit log.</p></div></div><div class="div-block-173"><img src="/assets/agent-screenshot-d8ea43.svg" loading="lazy" alt="" /></div></div></section><section class="section f8f6ff d-none"><div class="w-layout-blockcontainer container w-container"><div id="w-node-f66d26b3-5f97-5bcf-dc47-647cdd1c839c-a97e3d37" class="w-layout-layout quick-stack-36 wf-layout-layout"><div class="w-layout-cell"><h2 class="heading-137">Does your data leave your environment?</h2><div class="text-block-109">Matching runs entirely on your infrastructure. MatchLogic does not send your datasets to any external service, and the MCP server does not require your data to be uploaded anywhere.<br /><br />The only data in transit is what your agent explicitly includes in a tool call and the result it receives, which stays inside the agent platform you already govern.<br /><br />For organizations in finance, healthcare, and the public sector, this is the difference between adopting agentic workflows and waiting on the sidelines: the matching layer meets the same residency and security requirements as the rest of your stack.</div></div><div class="w-layout-cell cell-43"><img loading="lazy" src="/assets/image-03-e99c88.svg" alt="" class="image-132" /></div></div></div></section><section><section class="mcpby-section"><div class="mcpby-container"><h2 class="mcpby-heading">Who is the MatchLogic<br />MCP Server for?</h2><div class="mcpby-grid"><div class="mcpby-card"><div class="mcpby-icon"><img src="/assets/data-and-operations-teams-already-running-matchlogic-e4b7f6.svg" loading="lazy" alt="" /></div><div class="mcpby-copy"><h3 class="mcpby-card-title">Data and operations teams already running MatchLogic</h3><p class="mcpby-card-desc">who want matching and deduplication available inside the copilots their business users already work in, instead of only inside the MatchLogic interface.</p></div></div><div class="mcpby-card"><div class="mcpby-icon"><img src="/assets/ai-platform-teams-building-agents-1cedab.svg" loading="lazy" alt="" /></div><div class="mcpby-copy"><h3 class="mcpby-card-title">AI platform teams building agents</h3><p class="mcpby-card-desc">that create, update, or act on customer, supplier, contact, or product records and need those agents grounded in resolved entities rather than raw source data.</p></div></div><div class="mcpby-card"><div class="mcpby-icon"><img src="/assets/organizations-with-on-premise-or-data-residency-requirements-2c8a11.svg" loading="lazy" alt="" /></div><div class="mcpby-copy"><h3 class="mcpby-card-title">Organizations with on-premise or data residency requirements</h3><p class="mcpby-card-desc">that rule out cloud-only entity resolution services.</p></div></div><div class="mcpby-card mcpby-card-highlight"><span class="mcpby-badge">One honest boundary</span><div class="mcpby-copy mcpby-copy-highlight"><p class="mcpby-card-desc mcpby-card-desc-strong">MatchLogic is a data matching and entity resolution engine, not a full master data management platform.</p><p class="mcpby-card-desc mcpby-card-desc-light">If you need multidomain governance, survivorship rules, and hierarchy management delivered as a suite, that is the MDM category, and MatchLogic works alongside those systems as the matching layer. If your problem is duplicates and unresolved entities, MatchLogic solves it directly, at a fraction of the footprint of an MDM program.</p></div></div></div></div></section></section><section><section class="mcpby-section"><div class="mcpby-container"><h2 class="mcpby-heading">How does MCP compare to other ways<br />of giving agents matching capabilities?</h2><div><div class="w-embed"><style is:inline>
+
+  table.compare-table {
+    width: 100%;
+    margin: 0 auto;
+    background: #121212;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    text-align: left;
+    padding: 20px 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .compare-table thead th {
+    padding: 32px 24px 24px 24px;
+    font-size: 19px;
+    font-weight: 500;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .compare-table thead th.highlight {
+    color: #b98ff2;
+  }
+
+  .compare-table thead th:first-child {
+    visibility: hidden;
+  }
+
+  .compare-table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .compare-table tbody td:first-child {
+    color: #d4d4d4;
+  }
+
+  .compare-table tbody td.highlight {
+    color: #b98ff2;
+    font-weight: 600;
+  }
+
+  .compare-table tbody td:not(:first-child):not(.highlight) {
+    color: #8a8a8a;
+  }
+
+  @media (max-width: 900px) {
+    .compare-table thead { display: none; }
+
+    .compare-table, .compare-table tbody, .compare-table tr, .compare-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .compare-table tbody tr {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .compare-table tbody td {
+      padding: 4px 0;
+      border-bottom: none !important;
+    }
+
+    .compare-table tbody td:first-child {
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .compare-table tbody td:not(:first-child)::before {
+      content: attr(data-label) ": ";
+      color: #666;
+      font-weight: 400;
+    }
+  }
+</style>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th class="highlight">MatchLogic MCP Server</th>
+      <th>Custom API integration</th>
+      <th>Manual export and review</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Setup effort</td>
+      <td class="highlight" data-label="MatchLogic MCP Server">Connect once, works across MCP clients</td>
+      <td data-label="Custom API integration">Separate build per agent framework</td>
+      <td data-label="Manual export and review">None, but repeated per task</td>
+    </tr>
+    <tr>
+      <td>Agent platform coverage</td>
+      <td class="highlight" data-label="MatchLogic MCP Server">Claude, ChatGPT, Copilot Studio, custom MCP clients</td>
+      <td data-label="Custom API integration">Only the frameworks you build for</td>
+      <td data-label="Manual export and review">Not agent-accessible</td>
+    </tr>
+    <tr>
+      <td>Where matching runs</td>
+      <td class="highlight" data-label="MatchLogic MCP Server">Your infrastructure</td>
+      <td data-label="Custom API integration">Your infrastructure</td>
+      <td data-label="Manual export and review">Analyst desktops, spreadsheets</td>
+    </tr>
+    <tr>
+      <td>Match quality</td>
+      <td class="highlight" data-label="MatchLogic MCP Server">MatchLogic fuzzy and exact engine</td>
+      <td data-label="Custom API integration">MatchLogic engine, if integrated correctly</td>
+      <td data-label="Manual export and review">Eyeballing and exact filters</td>
+    </tr>
+    <tr>
+      <td>Auditability</td>
+      <td class="highlight" data-label="MatchLogic MCP Server">Every tool call logged centrally</td>
+      <td data-label="Custom API integration">Depends on each integration</td>
+      <td data-label="Manual export and review">Minimal</td>
+    </tr>
+    <tr>
+      <td>Maintenance</td>
+      <td class="highlight" data-label="MatchLogic MCP Server">Maintained by MatchLogic</td>
+      <td data-label="Custom API integration">Maintained by your team, per framework</td>
+      <td data-label="Manual export and review">Ongoing manual effort</td>
+    </tr>
+  </tbody>
+</table></div></div></div></section></section><section class="section _121212"><div class="w-layout-blockcontainer container w-container"><div class="div-block-123"><h2 class="heading-144">Watch MatchSense resolve your data in minutes</h2><p class="paragraph-50">Every demo starts with your data. Bring a sample file and we will walk through profiling, cleansing, AI resolution, and golden record assembly live. You will see how the engine handles your specific identity challenges, with no slide decks and no hypothetical scenarios.</p><a href="/get-demo" class="button-12 w-button">Schedule a Demo</a></div></div></section><section class="section _121212"><div class="w-layout-blockcontainer container w-container"><div id="w-node-dbd84b5d-f138-ee62-52bf-c59e0a42e552-a97e3d37" class="w-layout-layout quick-stack-10 wf-layout-layout"><div class="w-layout-cell"><h2 class="heading-93-copy">Frequently Asked Questions</h2></div><div class="w-layout-cell"><div class="div-block-49"><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">What is AI entity resolution?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">AI entity resolution links records that point to the same real-world person or company, even when names, formats, and identifiers differ, using a pre-trained engine rather than hand-written rules. MatchSense groups records into entities automatically and gets sharper as it processes more data.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">How is it different from traditional data matching?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Traditional matching depends on rules and thresholds someone sets and maintains by hand. AI entity resolution runs on a pre-trained engine that groups records on its own, learns from new data, and corrects earlier work over time. MatchSense is accurate from the first run, with no rule-building phase.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">Does MatchSense rely on generative AI or large language models?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">No. The engine does one job, entity resolution. It runs no language model and generates no text, so it cannot hallucinate, and identical inputs always produce identical, explainable results.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">Is there training data or a setup period?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">No. The engine comes pre-trained on global name, nickname, and address libraries and is accurate on the first run. There is no labeled dataset to build and no training phase to sit through.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">Where does my data go during resolution?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">It stays on your infrastructure. The engine runs and learns locally, and nothing is sent to an outside service, which keeps MatchSense suitable for HIPAA, GDPR, and government data.</p></div></div><div class="faq-pricing-dropdown-copy"><div class="div-block-18-faq-solutions"><h4 class="heading-40-faq-solutions-copy">Can it catch fraud and fake identities?</h4><div class="lottie-animation"><svg class="faq-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true" focusable="false"><circle cx="16.283" cy="16.186" r="13" stroke="#140126" stroke-width="1.97"></circle><path class="faq-icon-v" d="M16.283 6.961V25.409" stroke="#140126" stroke-width="2" stroke-linecap="round"></path><path d="M7.059 16.186H25.507" stroke="#140126" stroke-width="2" stroke-linecap="round"></path></svg></div></div><div class="div-block-19-faq-solutions"><p class="paragraph-28-faq-pricing-copy">Yes. The engine resolves the relationships between entities and watches feature statistics, so it surfaces linked entities and flags anomalies, such as one identifier shared by many records, a frequent sign of fabricated data.</p></div></div></div></div></div></div></section>
+</Base>
