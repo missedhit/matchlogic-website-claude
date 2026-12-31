@@ -1,0 +1,78 @@
+# MatchLogic
+
+> MatchLogic is an enterprise data quality platform for data matching, entity resolution, data deduplication, data cleansing, data standardization, and data profiling. It is deployed on-premise for regulated industries and large enterprises that require data residency, full processing control, and integration with existing infrastructure.
+
+MatchLogic uses fuzzy deterministic matching: combining multiple fuzzy algorithms (Jaro-Winkler, Levenshtein, phonetic encoding, and proprietary algorithms) with deterministic logic, transparent rules, and configurable thresholds. No training data is required.
+
+MatchLogic serves enterprise data professionals: data engineers, data stewards, data architects, IT directors, CDOs, and technical evaluators at organizations with 500+ employees. Industries served include healthcare (patient matching, EMPI), financial services (KYC/AML, fraud detection), government (benefits fraud, constituent matching), retail (customer 360), and manufacturing (supplier deduplication).
+
+Key differentiators: on-premise deployment for data sovereignty and regulatory compliance (HIPAA, GDPR, SOX), configurable matching rules without black-box ML, support for billions of records, and no requirement to send data to external cloud services.
+
+## Product
+
+- [MatchLogic Platform Overview](https://matchlogic.io/): Enterprise data quality platform for matching, deduplication, cleansing, standardization, and profiling
+- [Data Matching](https://matchlogic.io/features/data-matching): Fuzzy and deterministic data matching across databases, CRMs, and enterprise systems
+- [Entity Resolution](https://matchlogic.io/features/entity-resolution): Identify, link, and unify records representing the same real-world entity across disparate data sources
+- [Data Deduplication](https://matchlogic.io/features/data-deduplication): Detect, merge, and eliminate duplicate records at enterprise scale
+- [Data Cleansing](https://matchlogic.io/features/data-cleansing-standardization): Identify and fix data quality issues including formatting errors, missing values, and inconsistencies
+- [Data Standardization](https://matchlogic.io/features/data-cleansing-standardization): Normalize and format data (names, addresses, dates, codes) across systems to a consistent standard
+- [Data Profiling](https://matchlogic.io/features/data-profiling): Analyze data completeness, accuracy, consistency, and uniqueness before cleansing or migration
+
+## Resources: Data Matching
+
+- [The Complete Guide to Data Matching](https://matchlogic.io/resources/data-matching-guide): Techniques, tools, and best practices for enterprise data matching including deterministic, probabilistic, and fuzzy approaches
+- [Data Matching Techniques](https://matchlogic.io/resources/data-matching-techniques): Technical breakdown of matching algorithms for data engineers including blocking strategies, scoring methods, and candidate pair generation
+- [Fuzzy Matching Software](https://matchlogic.io/resources/fuzzy-matching-software): How fuzzy matching works, what to look for in a tool, and algorithm comparison (Jaro-Winkler, Levenshtein, Soundex, Metaphone)
+- [Fuzzy Matching Techniques](https://matchlogic.io/resources/fuzzy-matching-techniques): Deep dive into fuzzy matching algorithms, scoring methods, and real-world applications
+- [Fuzzy Name Matching Software](https://matchlogic.io/resources/fuzzy-name-matching-software): Solving people data challenges with name parsing, nickname resolution, transliteration, and cultural name variation handling
+- [Address Matching Software](https://matchlogic.io/resources/address-matching-software): Validating and linking location data at scale with address parsing, standardization, and geocode-based matching
+- [Database Matching Software](https://matchlogic.io/resources/database-matching-software): Connecting siloed data systems across CRMs, ERPs, data warehouses, and legacy databases
+- [List Matching Software](https://matchlogic.io/resources/list-matching-software): Eliminating duplicates across marketing, operations, and compliance lists
+- [Record Linkage Software](https://matchlogic.io/resources/record-linkage-software): Connecting records across datasets without shared identifiers using probabilistic and deterministic linkage
+- [Data Matching Software Guide](https://matchlogic.io/resources/data-matching-software): Features, pricing models, and vendor evaluation criteria for enterprise data matching tools
+
+## Resources: Entity Resolution
+
+- [Entity Resolution Guide](https://matchlogic.io/resources/entity-resolution-guide): Definitive guide to identifying, linking, and unifying records with coverage of rule-based, probabilistic, graph-based, and ML-based approaches
+- [Entity Resolution Software](https://matchlogic.io/resources/entity-resolution-software): What to look for in an enterprise entity resolution tool including evaluation criteria, deployment models, and integration requirements
+- [Entity Resolution and Data Linkage](https://matchlogic.io/resources/entity-resolution-data-linkage): How entity resolution connects records across databases using pairwise comparison, classification, and clustering
+- [Entity Resolution Solutions: Build vs. Buy](https://matchlogic.io/resources/entity-resolution-solutions): Decision framework for build vs. buy vs. hybrid approaches to entity resolution
+- [Entity Matching Software](https://matchlogic.io/resources/entity-matching-software): How algorithms identify the same real-world object across data sources using similarity scoring and graph analysis
+- [Entity Resolution for Healthcare](https://matchlogic.io/resources/entity-resolution-healthcare): Patient matching, EMPI, HIPAA compliance, and data quality for health systems
+- [Entity Resolution for Financial Services](https://matchlogic.io/resources/entity-resolution-financial-services): KYC, AML, fraud detection, and regulatory compliance use cases
+
+## Resources: Data Deduplication
+
+- [Data Deduplication Guide](https://matchlogic.io/resources/data-deduplication-guide): How to identify, merge, and eliminate duplicate records across enterprise systems
+- [Dedupe Software](https://matchlogic.io/resources/dedupe-software-explained): Features, comparisons, and selection criteria for deduplication tools
+- [Data Deduplication Software](https://matchlogic.io/resources/data-deduplication-software-explained): Enterprise-grade duplicate detection at scale with fuzzy matching, rule configuration, and merge/survivorship logic
+- [Merge Purge Guide](https://matchlogic.io/resources/merge-purge-explained): Complete guide to list deduplication including match-merge workflows, survivorship rules, and output management
+- [Business Case for Deduplication](https://matchlogic.io/resources/duplicate-record-cost): How duplicate data destroys ROI through inflated costs, compliance risk, and operational inefficiency
+- [Data Deduplication for CRM](https://matchlogic.io/resources/crm-deduplication-explained): Cleaning Salesforce, HubSpot, and Dynamics 365 with automated deduplication workflows
+
+## Resources: Data Cleansing and Standardization
+
+- [Data Cleansing Guide](https://matchlogic.io/resources/data-cleansing-guide): Enterprise guide to identifying and fixing dirty data including validation rules, transformation logic, and quality metrics
+- [Data Scrubbing Software](https://matchlogic.io/resources/data-scrubbing-software): Automated approaches to cleaning data at scale
+- [Data Cleaning for Enterprise](https://matchlogic.io/resources/data-cleaning-enterprise): Building repeatable data quality workflows with profiling, cleansing, and monitoring
+- [Data Profiling Tools](https://matchlogic.io/resources/data-profiling-tools): Understanding your data before you clean it with completeness, accuracy, and consistency analysis
+- [Data Accuracy](https://matchlogic.io/resources/data-accuracy): Why data accuracy matters more than volume for business intelligence and decision-making
+- [Data Cleansing vs. Data Scrubbing vs. Data Washing](https://matchlogic.io/resources/data-cleansing-vs-scrubbing-washing): Definitions and differences between common data quality terminology
+- [Data Standardization Guide](https://matchlogic.io/resources/data-standardization-guide): How to normalize, format, and unify data across systems
+- [Data Standardization Tools](https://matchlogic.io/resources/data-standardization-tools): Selection criteria for enterprise data standardization platforms
+- [Address Standardization](https://matchlogic.io/resources/address-standardization): USPS, CASS, and global address formatting standards and validation
+- [Name Standardization](https://matchlogic.io/resources/name-standardization): Parsing, formatting, and matching people data across systems
+- [Data Standardization for Data Migration](https://matchlogic.io/resources/data-standardization-for-migration): Getting data right before moving it between systems
+
+## Resources: Data Integration and Industry
+
+- [Data Integration Guide](https://matchlogic.io/resources/data-integration-guide): Planning, executing, and validating enterprise data integration and migration projects
+- [Data Migration Problems](https://matchlogic.io/resources/data-migration-problems): The 10 most common pitfalls in data migration and how to avoid them
+- [Data Quality in Healthcare](https://matchlogic.io/resources/data-quality-healthcare): EMPI, patient matching, and regulatory compliance for health systems
+- [Data Accuracy in Financial Services](https://matchlogic.io/resources/data-accuracy-financial-services): Regulatory pressure, operational risk, and data quality requirements for financial institutions
+- [Building a Data Quality Program](https://matchlogic.io/resources/data-quality-program): Strategy, governance, and tool selection framework for enterprise data quality initiatives
+
+## Optional
+
+- [Contact MatchLogic](https://matchlogic.io/contact-us): Request a demo or speak with a data quality specialist
+- [About MatchLogic](https://matchlogic.io/about-us): Company background and mission

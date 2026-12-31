@@ -478,6 +478,42 @@ function initHeroParallax() {
 
 /* -------------------------------------------------------------------- forms */
 
+// Cloudflare Turnstile is used only when the build was given PUBLIC_TURNSTILE_SITE_KEY.
+// Its script is fetched the first time a visitor touches a form, not on page load.
+const turnstileKey = document.body.dataset.turnstileSitekey;
+let turnstileApi;
+
+function loadTurnstile() {
+  turnstileApi ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = () => resolve(window.turnstile);
+    script.onerror = () => reject(new Error('Turnstile did not load'));
+    document.head.appendChild(script);
+  });
+  return turnstileApi;
+}
+
+async function turnstileToken(form) {
+  const api = await loadTurnstile();
+  let holder = form.querySelector('.turnstile-holder');
+  if (!holder) {
+    holder = document.createElement('div');
+    holder.className = 'turnstile-holder';
+    form.appendChild(holder);
+  }
+  holder.replaceChildren();
+  return new Promise((resolve, reject) => {
+    api.render(holder, {
+      sitekey: turnstileKey,
+      appearance: 'interaction-only',
+      callback: resolve,
+      'error-callback': () => reject(new Error('Turnstile failed')),
+    });
+  });
+}
+
 function initForms() {
   $$('.w-form form').forEach((form) => {
     const wrapper = form.closest('.w-form');
@@ -485,6 +521,8 @@ function initForms() {
     const fail = wrapper.querySelector('.w-form-fail');
     const submit = form.querySelector('[type="submit"]');
     const label = submit?.value;
+
+    if (turnstileKey) form.addEventListener('focusin', () => loadTurnstile().catch(() => {}), { once: true });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -494,12 +532,14 @@ function initForms() {
       if (submit?.dataset.wait) submit.value = submit.dataset.wait;
 
       const fields = Object.fromEntries(new FormData(form).entries());
+      delete fields['cf-turnstile-response'];
       let ok = false;
       try {
+        const token = turnstileKey ? await turnstileToken(form) : undefined;
         const response = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({ form: form.dataset.name || form.name || '', page: location.pathname, fields }),
+          body: JSON.stringify({ form: form.dataset.name || form.name || '', page: location.pathname, fields, token }),
         });
         ok = response.ok;
       } catch {

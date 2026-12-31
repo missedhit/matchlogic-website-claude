@@ -3,8 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCaseStudies } from '../../lib/content';
 
-const stories = (await getCaseStudies()).filter((cs) => cs.card);
-const meta = {
+export const meta = {
   "title": "Case Study",
   "description": "Expert guides on data matching, entity resolution, deduplication, cleansing, and standardization for data engineers, architects, and IT leaders.",
   "ogTitle": "Case Study",
@@ -12,8 +11,10 @@ const meta = {
   "ogType": "website",
   "twitterTitle": "Case Study",
   "twitterDescription": "Expert guides on data matching, entity resolution, deduplication, cleansing, and standardization for data engineers, architects, and IT leaders.",
-  "twitterCard": "summary_large_image"
+  "twitterCard": "summary_large_image",
+  "lastModified": "2026-08-03T08:40:07.410Z"
 };
+const stories = (await getCaseStudies()).filter((cs) => cs.card);
 ---
 
 <Base {...meta}>

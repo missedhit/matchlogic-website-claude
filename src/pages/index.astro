@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const meta = {
+export const meta = {
   "title": "MatchLogic | Enterprise Data Matching & Entity Resolution",
   "description": "Enterprise-grade data matching, entity resolution, and deduplication software built for regulated enterprises. Process millions of records with full data control and auditability.",
   "ogTitle": "MatchLogic | Enterprise Data Matching & Entity Resolution",
@@ -11,7 +11,8 @@ const meta = {
   "twitterTitle": "MatchLogic | Enterprise Data Matching & Entity Resolution",
   "twitterDescription": "Enterprise-grade data matching, entity resolution, and deduplication software built for regulated enterprises. Process millions of records with full data control and auditability.",
   "twitterCard": "summary_large_image",
-  "bodyClass": "body"
+  "bodyClass": "body",
+  "lastModified": "2026-09-11T19:31:00.561Z"
 };
 
 const jsonLd = [
@@ -21,7 +22,7 @@ const jsonLd = [
       "@type": "Organization",
       "name": "MatchLogic",
       "url": "https://matchlogic.io",
-      "logo": "https://matchlogic.io/images/matchlogic-logo.png",
+      "logo": "https://matchlogic.io/assets/webclip-1-bf66ed.png",
       "description": "Enterprise data quality platform specializing in data matching, entity resolution, deduplication, data cleansing, data standardization, and data profiling. On-premise software built for regulated industries.",
       "foundingDate": "2024",
       "sameAs": [
@@ -30,7 +31,7 @@ const jsonLd = [
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
-        "url": "https://matchlogic.io/contact",
+        "url": "https://matchlogic.io/contact-us",
         "availableLanguage": [
           "English"
         ]
@@ -55,15 +56,7 @@ const jsonLd = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "MatchLogic",
-      "url": "https://matchlogic.io",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://matchlogic.io/search?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "url": "https://matchlogic.io"
     },
     {
       "@context": "https://schema.org",
@@ -78,7 +71,7 @@ const jsonLd = [
         "price": "0",
         "priceCurrency": "USD",
         "description": "Contact for enterprise pricing",
-        "url": "https://matchlogic.io/contact"
+        "url": "https://matchlogic.io/contact-us"
       },
       "featureList": [
         "Fuzzy data matching with configurable algorithms",
