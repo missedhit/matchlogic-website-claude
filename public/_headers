@@ -14,3 +14,10 @@
 # Images keep their name when replaced, so they are revalidated daily.
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The pages.dev copies of the site (the project address and every preview) are for
+# checking, not for search engines. Only the real domain should be indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

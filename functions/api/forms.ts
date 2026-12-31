@@ -1,30 +1,28 @@
-// POST /api/forms : receives the site's lead forms (free trial, contact, newsletter).
+// POST /api/forms : receives every form on the site (trial, demo, contact, newsletter).
 //
-// Cloudflare Pages Function. Settings (Pages project > Settings > Variables and secrets):
-//   FORMS_WEBHOOK_URL      required. Each submission is POSTed there as JSON
-//                          (Zoho Flow, Zapier, Make, n8n or any endpoint of your own).
-//   FORMS_WEBHOOK_SECRET   optional. Sent as "Authorization: Bearer <secret>".
-//   TURNSTILE_SECRET_KEY   optional. When set, a valid Turnstile token is required
-//                          (pair it with PUBLIC_TURNSTILE_SITE_KEY at build time).
+// What happens to a submission:
+//   1. it is checked (same site, sane size, has an email address),
+//   2. it is saved in the lead inbox (Cloudflare D1, see docs/leads.md),
+//   3. an email goes to the addresses in LEADS_NOTIFY_TO.
+// The visitor gets "thank you" only once step 2 has worked, so a lead is never lost quietly.
 //
-// Without FORMS_WEBHOOK_URL the function answers 503, so the visitor sees the form's
-// error message instead of a "thank you" for a lead that went nowhere.
-
-interface Env {
-  FORMS_WEBHOOK_URL?: string;
-  FORMS_WEBHOOK_SECRET?: string;
-  TURNSTILE_SECRET_KEY?: string;
-}
-
-interface Context {
-  request: Request;
-  env: Env;
-}
+// Suspicious submissions (sent without the page script, sent within a second of the
+// page opening, or with the hidden trap field filled) are still saved, under "Spam",
+// and nobody is emailed. Nothing is thrown away.
+//
+// Settings live on the Cloudflare Pages project: see server/types.ts for the list.
+import { overLimit, markEmailed, saveLead, summarise } from '../../server/leads.ts';
+import { addresses, leadMail, sendMail } from '../../server/mail.ts';
+import type { Context, Env, Lead } from '../../server/types.ts';
 
 const MAX_BODY_BYTES = 20_000;
 const MAX_FIELDS = 30;
 const MAX_VALUE_LENGTH = 5_000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Hidden field the page script adds. People never see it; form-filling robots fill it. */
+const TRAP_FIELD = 'ml_extra';
+/** Nobody fills a form in less than this many milliseconds after the page opens. */
+const TOO_FAST_MS = 800;
 
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
@@ -51,6 +49,7 @@ async function readSubmission(request: Request) {
   let form = '';
   let page = '';
   let token = '';
+  let elapsed: number | null = null;
   let entries: [string, unknown][] = [];
 
   if (type.includes('application/json')) {
@@ -64,6 +63,7 @@ async function readSubmission(request: Request) {
     form = String(data.form ?? '');
     page = String(data.page ?? '');
     token = String(data.token ?? '');
+    elapsed = typeof data.elapsed === 'number' ? data.elapsed : null;
     entries = Object.entries(data.fields);
   } else if (type.includes('application/x-www-form-urlencoded')) {
     // plain HTML post, used when the page script did not run
@@ -88,7 +88,17 @@ async function readSubmission(request: Request) {
     if (typeof value !== 'string' || value.length > MAX_VALUE_LENGTH || key.length > 100) return null;
     fields[key] = value.trim();
   }
-  return { form: form.slice(0, 100), page: page.slice(0, 300), token, fields, plainPost: !type.includes('application/json') };
+  const trapped = Boolean(fields[TRAP_FIELD]);
+  delete fields[TRAP_FIELD];
+  const plainPost = !type.includes('application/json');
+  return {
+    form: form.slice(0, 100),
+    page: (page.startsWith('/') ? page : '/').slice(0, 300),
+    token,
+    fields,
+    plainPost,
+    suspicious: plainPost || trapped || (elapsed !== null && elapsed < TOO_FAST_MS),
+  };
 }
 
 async function turnstileOk(secret: string, token: string, request: Request): Promise<boolean> {
@@ -105,7 +115,33 @@ async function turnstileOk(secret: string, token: string, request: Request): Pro
   }
 }
 
-export async function onRequestPost({ request, env }: Context): Promise<Response> {
+async function postToWebhook(env: Env, lead: Lead): Promise<boolean> {
+  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  if (env.FORMS_WEBHOOK_SECRET) headers.authorization = `Bearer ${env.FORMS_WEBHOOK_SECRET}`;
+  try {
+    const response = await fetch(env.FORMS_WEBHOOK_URL as string, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ form: lead.form || 'unknown', page: lead.page, email: lead.email, fields: lead.fields, submittedAt: new Date().toISOString() }),
+    });
+    if (!response.ok) console.error(`Form webhook answered ${response.status}.`);
+    return response.ok;
+  } catch (error) {
+    console.error('Form webhook could not be reached.', error);
+    return false;
+  }
+}
+
+async function notify(env: Env, lead: Lead, id: number, origin: string): Promise<void> {
+  const mail = leadMail(lead, id, origin);
+  let sent = 0;
+  // one message per person, so that one bad address does not hold back the others
+  for (const to of addresses(env.LEADS_NOTIFY_TO)) if (await sendMail(env, { ...mail, to })) sent++;
+  if (env.LEADS_DB && sent) await markEmailed(env.LEADS_DB, id, sent);
+  if (!sent) console.error(`Lead ${id} was saved but no notification email went out.`);
+}
+
+export async function onRequestPost({ request, env, waitUntil }: Context): Promise<Response> {
   if (!sameOrigin(request)) return json(403, { ok: false, error: 'forbidden' });
 
   const submission = await readSubmission(request);
@@ -119,33 +155,40 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
     return json(403, { ok: false, error: 'verification_failed' });
   }
 
-  if (!env.FORMS_WEBHOOK_URL) {
-    console.error('Form submission dropped: FORMS_WEBHOOK_URL is not set.');
+  if (!env.LEADS_DB && !env.FORMS_WEBHOOK_URL) {
+    console.error('Form submission dropped: neither LEADS_DB nor FORMS_WEBHOOK_URL is set.');
     return json(503, { ok: false, error: 'not_configured' });
   }
 
-  const headers: Record<string, string> = { 'content-type': 'application/json' };
-  if (env.FORMS_WEBHOOK_SECRET) headers.authorization = `Bearer ${env.FORMS_WEBHOOK_SECRET}`;
+  const url = new URL(request.url);
+  const lead: Lead = {
+    form: submission.form,
+    site: url.host,
+    page: submission.page,
+    email: email.toLowerCase(),
+    ...summarise(submission.fields, email),
+    fields: submission.fields,
+    country: String((request as any).cf?.country ?? ''),
+    status: submission.suspicious ? 'spam' : 'new',
+  };
 
-  let delivered = false;
-  try {
-    const response = await fetch(env.FORMS_WEBHOOK_URL, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        form: submission.form || 'unknown',
-        page: submission.page,
-        email,
-        fields: submission.fields,
-        submittedAt: new Date().toISOString(),
-      }),
-    });
-    delivered = response.ok;
-    if (!delivered) console.error(`Form webhook answered ${response.status}.`);
-  } catch (error) {
-    console.error('Form webhook could not be reached.', error);
+  if (env.LEADS_DB) {
+    const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+    try {
+      if (await overLimit(env.LEADS_DB, `form:${ip}`, 10, 600)) return json(429, { ok: false, error: 'slow_down' });
+      const id = await saveLead(env.LEADS_DB, lead);
+      if (lead.status === 'new') {
+        waitUntil(notify(env, lead, id, url.origin));
+        if (env.FORMS_WEBHOOK_URL) waitUntil(postToWebhook(env, lead));
+      }
+    } catch (error) {
+      console.error('Lead could not be saved.', error);
+      return json(500, { ok: false, error: 'storage_failed' });
+    }
+  } else if (!(await postToWebhook(env, lead))) {
+    // no inbox configured: the webhook is the only place the lead can go, so it has to work
+    return json(502, { ok: false, error: 'delivery_failed' });
   }
-  if (!delivered) return json(502, { ok: false, error: 'delivery_failed' });
 
   if (submission.plainPost) {
     // no script on the page: send the browser somewhere sensible

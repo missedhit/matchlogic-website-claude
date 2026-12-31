@@ -163,17 +163,25 @@ function initHeroVisual() {
 /* Forms: an address is needed before a lead can be sent                */
 /* ------------------------------------------------------------------ */
 
-// On Webflow no field was required, so an empty form could be submitted.
-function initRequiredEmail() {
-  document.querySelectorAll("form[action=\"/api/forms\"] input[type=\"email\"]").forEach((input) => {
-    input.required = true;
+// On Webflow no field was required, so an empty form could be submitted, although the
+// labels say "First Name *". Every field whose label carries an asterisk, and every
+// email field, is now required.
+function initRequiredFields() {
+  document.querySelectorAll('form[action="/api/forms"]').forEach((form) => {
+    form.querySelectorAll('input[type="email"]').forEach((input) => {
+      input.required = true;
+    });
+    form.querySelectorAll('.ft-label').forEach((label) => {
+      const field = label.parentElement?.querySelector('input, select, textarea');
+      if (field && label.textContent.trim().endsWith('*')) field.required = true;
+    });
   });
 }
 
 function start() {
   initTestimonials();
   initHeroVisual();
-  initRequiredEmail();
+  initRequiredFields();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

@@ -124,3 +124,29 @@
     transform: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Demo request form on /get-demo (a native form; it used to be a Fillout embed)
+   --------------------------------------------------------------------------- */
+select.ft-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: auto;
+  padding-right: 42px;
+  color-scheme: dark;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1aa' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+/* nothing chosen yet: looks like a placeholder */
+select.ft-input:invalid {
+  color: #7d7d86;
+}
+
+.ft-input:focus-visible {
+  outline: 2px solid #9d4edd;
+  outline-offset: 1px;
+}

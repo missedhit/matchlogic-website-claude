@@ -524,6 +524,16 @@ function initForms() {
 
     if (turnstileKey) form.addEventListener('focusin', () => loadTurnstile().catch(() => {}), { once: true });
 
+    // a field people never see; a robot that fills every input gives itself away (functions/api/forms.ts)
+    const trap = document.createElement('input');
+    trap.type = 'text';
+    trap.name = 'ml_extra';
+    trap.tabIndex = -1;
+    trap.autocomplete = 'off';
+    trap.hidden = true;
+    trap.setAttribute('aria-hidden', 'true');
+    form.appendChild(trap);
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (form.dataset.busy) return;
@@ -539,7 +549,7 @@ function initForms() {
         const response = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({ form: form.dataset.name || form.name || '', page: location.pathname, fields, token }),
+          body: JSON.stringify({ form: form.dataset.name || form.name || '', page: location.pathname, fields, token, elapsed: Math.round(performance.now()) }),
         });
         ok = response.ok;
       } catch {
