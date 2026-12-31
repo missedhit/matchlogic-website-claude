@@ -70,7 +70,9 @@ This one is not behind the switch, because it changes file size only.
 ### 5. Small things
 
 - **Article titles are a real `h1`.** None of the 54 articles had one; the title was a paragraph styled large. It looks identical, search engines and screen readers now see a heading.
-- **The email field is required** on the trial, contact and newsletter forms. On Webflow no field was required, so an empty form could be sent.
+- **Fields marked with an asterisk are required**, as their labels say, and so is every email field. On Webflow no field was required, so an empty form could be sent.
+- **The demo form is native.** `/get-demo` embedded a Fillout form in a frame 140% as wide as its column. It is now a form of the site itself, styled like the trial form, with the same five fields and the same choices. This one is not behind the switch: Fillout is gone for good.
+- **Leads have a home.** Submissions are saved, emailed and listed in a private inbox at `/leads` instead of living in Webflow and Fillout. See [leads.md](leads.md).
 
 ## Repairs to things that were broken on the live site
 
@@ -98,7 +100,7 @@ Nothing here was changed. Each is a judgement about your business, not about cod
 4. **The FAQ on 13 pages does not open and close.** On those pages (the six `/get-matchlogic/*` landing pages, `/get-demo`, `/trial-thank-you`, `/platform/matchsense`, `/platform/pricing-page`, `/matchlogic-mcp-server`, two feature pages) every answer is always open and the plus icon does nothing. Kept as it is. Making them work like the FAQ on the home page is a small change, but it makes those pages much shorter, which you may not want on landing pages.
 5. **`/camber-health` duplicates `/case-studies/camber-health`.** Two addresses with the same story compete with each other in search. Recommendation: redirect the first to the second.
 6. **A spelling mistake inside artwork:** "Outlier Detetction" in the first tab illustration on the home page. The text is drawn as shapes, so it has to be corrected in the design file.
-7. **Agrandir licence** for self-hosting, and **where form leads should go**: see deploy-cloudflare.md.
+7. **Agrandir licence** for self-hosting, and **who should receive lead emails**: see deploy-cloudflare.md and leads.md.
 
 ## Suggested next, not done
 

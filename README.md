@@ -30,7 +30,8 @@ npm run build
 | `npm run build` | Production build into `dist/`. |
 | `PUBLIC_TRACKING=off npm run build` | Build without analytics, chat and cookie scripts (use this for test builds). |
 | `PUBLIC_ENHANCE=off npm run build` | Build the pages exactly as they were on Webflow, without the design improvements. |
-| `node tools/serve.mjs` | Serve `dist/` the way Cloudflare Pages does (clean URLs, redirects, 404 page). |
+| `node tools/serve.mjs` | Serve `dist/` the way Cloudflare Pages does (clean URLs, redirects, 404 page), with working forms and a local lead inbox. |
+| `npm run test:functions` | Tests for the forms function and the lead inbox. |
 | `npm run check:links` | Check every internal link, image and stylesheet reference in `dist/`. |
 | `npm run visual:diff` | Screenshot two hosts and report the pixel difference (see the header of `tools/visual-diff.mjs`). |
 | `npm run optimize:svg` | Recompress photos embedded in SVG artwork after adding new artwork. |
@@ -54,9 +55,15 @@ public/
   _redirects        redirects (Cloudflare Pages format)
   _headers          cache and security headers
   robots.txt, llms.txt
-functions/api/forms.ts   receives the lead forms and forwards them
+functions/
+  api/forms.ts      receives every form: saves the lead, sends the notification email
+  leads/            the private lead inbox at /leads
+server/             code the functions share: lead store, mail, sign-in
+migrations/         the database tables
+workers/mailer/     the small Worker that sends email (deployed separately)
 tools/              checks and one-off helpers
-docs/               deployment, connections, improvements
+docs/               hosting, lead inbox, connections, improvements
+CLAUDE.md           standing instructions for anyone (or any AI) working here
 ```
 
 ## Changing content
@@ -73,7 +80,7 @@ docs/               deployment, connections, improvements
 
 Every analytics, chat and cookie script is listed with its id in `src/config/site.ts`; set `enabled` to `false` to stop loading one. The full inventory, including the subdomains and embeds that do not live in this repository, is in [docs/connections.md](docs/connections.md).
 
-The trial, contact and newsletter forms post to `/api/forms` (`functions/api/forms.ts`), which checks the submission and forwards it as JSON to the address in `FORMS_WEBHOOK_URL`. Until that variable is set the forms answer with an error on purpose, so that a lead is never dropped silently. See [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
+The trial, demo, contact and newsletter forms post to `/api/forms` (`functions/api/forms.ts`). Each submission is saved in a Cloudflare D1 database, emailed to the people in `LEADS_NOTIFY_TO`, and listed in a private inbox at `/leads`. There is no outside form tool or CRM. See [docs/leads.md](docs/leads.md).
 
 ## Checks before a release
 
@@ -83,6 +90,10 @@ PUBLIC_TRACKING=off npm run build
 
 ```bash
 npm run check:links
+```
+
+```bash
+npm run test:functions
 ```
 
 ```bash
@@ -107,7 +118,7 @@ Run the visual diff from a normal network connection. Some proxies rewrite `%2B`
 
 ## Deploying
 
-Cloudflare Pages, build command `npm run build`, output directory `dist`. The step by step guide and the checklist for moving the domain are in [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
+The Cloudflare Pages project `matchlogic` builds this repository on every push: `npm run build`, output directory `dist`. The prototype is at `https://matchlogic.pages.dev`. What is set up and the steps for switching the domain are in [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
 ## Known limits
 
