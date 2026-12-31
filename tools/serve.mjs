@@ -1,4 +1,4 @@
-// Serves ./dist the way Cloudflare Pages does: /about-us -> about-us.html, unknown -> 404.html.
+// Serves ./dist the way Cloudflare Pages does: /about-us -> about-us.html, _redirects, unknown -> 404.html.
 //   node tools/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -29,6 +29,13 @@ createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
       return res.end(await readFile(file));
     }
+  }
+  // public/_redirects: "<from> <to> <status>" per line, exact paths only
+  const rules = (await readFile(join(root, '_redirects'), 'utf8').catch(() => '')).split('\n').map((line) => line.trim().split(/\s+/));
+  const rule = rules.find(([from]) => from === path);
+  if (rule) {
+    res.writeHead(Number(rule[2]) || 302, { location: rule[1] });
+    return res.end();
   }
   res.writeHead(404, { 'content-type': types['.html'] });
   res.end(await readFile(join(root, '404.html')).catch(() => 'Not found'));
